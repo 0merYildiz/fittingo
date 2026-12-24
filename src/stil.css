@@ -1,0 +1,130 @@
+:root {
+  color-scheme: light dark;
+  --zemin: #f4f6f5;
+  --yuzey: #ffffff;
+  --yazi: #17201b;
+  --soluk: #56635b;
+  --cizgi: #d5ddd8;
+  --vurgu: #146c43;
+  --vurgu-yazi: #ffffff;
+  --hata: #b3261e;
+  font-family: -apple-system, system-ui, sans-serif;
+  background: var(--zemin);
+  color: var(--yazi);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --zemin: #121614;
+    --yuzey: #1c221f;
+    --yazi: #e8eeea;
+    --soluk: #a3b0a8;
+    --cizgi: #343d38;
+    --vurgu: #6fd6a0;
+    --vurgu-yazi: #0b2417;
+    --hata: #ffb4ab;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.uygulama {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+main {
+  flex: 1;
+  overflow-y: auto;
+  padding: calc(env(safe-area-inset-top) + 1.25rem) 1.25rem 1.25rem;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: 1.75rem;
+}
+
+.bos {
+  color: var(--soluk);
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--cizgi);
+  font-size: 1.0625rem;
+  overflow-wrap: anywhere;
+}
+
+/* Kayıt alanı altta durur ki başparmakla erişilsin. */
+form {
+  padding: 0.9rem 1.25rem calc(env(safe-area-inset-bottom) + 0.9rem);
+  background: var(--yuzey);
+  border-top: 1px solid var(--cizgi);
+}
+
+label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--soluk);
+  font-size: 0.875rem;
+}
+
+.satir {
+  display: flex;
+  gap: 0.6rem;
+}
+
+input,
+button {
+  min-height: 3rem;
+  border-radius: 0.75rem;
+  /* 16 pikselden küçük yazıda iPhone ekranı yakınlaştırır. */
+  font: inherit;
+  font-size: 1.0625rem;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 0.9rem;
+  border: 1px solid var(--cizgi);
+  background: var(--zemin);
+  color: var(--yazi);
+}
+
+button {
+  padding: 0 1.25rem;
+  border: 0;
+  background: var(--vurgu);
+  color: var(--vurgu-yazi);
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.45;
+}
+
+:focus-visible {
+  outline: 2px solid var(--vurgu);
+  outline-offset: 2px;
+}
+
+.hata {
+  margin: 0 0 0.6rem;
+  color: var(--hata);
+}

@@ -1,0 +1,11 @@
+# İndirilen kütüphaneler ve derleme çıktısı
+node_modules/
+dist/
+*.log
+
+# Kişisel veriler ve gizli bilgiler
+*yedek*.json
+.env*
+
+# Bu bilgisayara özel ayarlar
+.claude/settings.local.json
