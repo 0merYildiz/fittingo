@@ -25,6 +25,7 @@ export interface BesinVerisi {
 
 export interface Besin extends BesinVerisi {
   id: string
+  favori: boolean
 }
 
 export type OgunTuru = 'kahvalti' | 'ogle' | 'aksam' | 'ara'
@@ -68,7 +69,7 @@ interface FittingoSemasi extends DBSchema {
 
 // Tablo yapısı değişince bu sayı artırılır ve upgrade içine yeni bir adım eklenir.
 // Yayınlanmış adımlar değiştirilmez; telefondaki kayıtlar böyle korunur.
-export const SURUM = 4
+export const SURUM = 5
 
 let baglanti: Promise<IDBPDatabase<FittingoSemasi>> | undefined
 
@@ -91,6 +92,14 @@ function veritabaniniAc() {
       }
       if (eskiSurum < 4) {
         db.createObjectStore('hedefler', { keyPath: 'baslangic' })
+      }
+      if (eskiSurum < 5) {
+        // Besinlere favori alanını ekler, başka hiçbir şeyi değiştirmez.
+        let imlec = await islem.objectStore('besinler').openCursor()
+        while (imlec) {
+          await imlec.update({ ...imlec.value, favori: false })
+          imlec = await imlec.continue()
+        }
       }
     },
     // Uygulamanın yeni sürümü tabloları güncellemek isterse ona engel olma.
@@ -117,12 +126,20 @@ export async function besinleriGetir(): Promise<Besin[]> {
 
 export async function besinEkle(veri: BesinVerisi): Promise<void> {
   const db = await veritabaniniAc()
-  await db.add('besinler', { ...veri, id: crypto.randomUUID() })
+  await db.add('besinler', { ...veri, id: crypto.randomUUID(), favori: false })
 }
 
 export async function besinGuncelle(besin: Besin): Promise<void> {
   const db = await veritabaniniAc()
   await db.put('besinler', besin)
+}
+
+export async function favoriYap(id: string, favori: boolean): Promise<void> {
+  const db = await veritabaniniAc()
+  const islem = db.transaction('besinler', 'readwrite')
+  const besin = await islem.store.get(id)
+  if (besin) await islem.store.put({ ...besin, favori })
+  await islem.done
 }
 
 export async function besinSil(id: string): Promise<void> {

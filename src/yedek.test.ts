@@ -9,8 +9,8 @@ const yulaf = { ad: 'Yulaf ığüşöç', birim: 'g' as const, degerler, porsiyo
 function ornek(): TumVeriler {
   return structuredClone({
     besinler: [
-      { ...yulaf, id: 'a' },
-      { id: 'b', ad: 'tavuk', birim: 'g', degerler: null, porsiyon: null },
+      { ...yulaf, id: 'a', favori: true },
+      { id: 'b', ad: 'tavuk', birim: 'g', degerler: null, porsiyon: null, favori: false },
     ],
     ogunKayitlari: [
       {
@@ -79,7 +79,7 @@ test('yükleme yarıda hata verirse eski veri aynen kalır', async () => {
   const { vt } = await yukle()
   await vt.verileriDegistir(ornek())
   const bozuk = ornek()
-  bozuk.besinler = [{ ...yulaf, id: 'yeni' }]
+  bozuk.besinler = [{ ...yulaf, id: 'yeni', favori: false }]
   // Aynı başlangıç günü iki kez: hata, diğer tablolar yazıldıktan sonra çıkar.
   bozuk.hedefler.push(bozuk.hedefler[0]!)
   await expect(vt.verileriDegistir(bozuk)).rejects.toThrow()
@@ -111,6 +111,7 @@ test('tek hatalı kayıt bile yedeğin tamamını reddettirir', async () => {
     (d) => (d.veriler.besinler[0].birim = 'kg'),
     (d) => (d.veriler.besinler[0].porsiyon.miktar = 0),
     (d) => (d.veriler.besinler[1].id = 'a'),
+    (d) => delete d.veriler.besinler[0].favori,
     (d) => (d.veriler.ogunKayitlari[0].gun = '2026-02-30'),
     (d) => (d.veriler.ogunKayitlari[0].ogun = 'brunch'),
     (d) => (d.veriler.ogunKayitlari[0].kopya.degerler = null),
@@ -119,4 +120,19 @@ test('tek hatalı kayıt bile yedeğin tamamını reddettirir', async () => {
     (d) => (d.veriler.hedefler[0].baslangic = 'bugün'),
   ]
   for (const boz of bozmalar) expect(await hataVer(boz), boz.toString()).toContain('hatalı kayıt')
+})
+
+test('favorilerden önce alınmış yedek yüklenir, besinler yıldızsız gelir', async () => {
+  const { vt, y } = await yukle()
+  const eski = JSON.parse(y.yedekOlustur(ornek(), simdi).icerik)
+  // Önceki sürümün yazdığı dosya birebir böyleydi.
+  eski.surum = 4
+  for (const besin of eski.veriler.besinler) delete besin.favori
+
+  const sonuc = y.yedegiOku(JSON.stringify(eski))
+  if ('hata' in sonuc) throw new Error(sonuc.hata)
+  await vt.verileriDegistir(sonuc.yedek.veriler)
+  const beklenen = ornek()
+  for (const besin of beklenen.besinler) besin.favori = false
+  expect(await vt.tumVerileriGetir()).toEqual(beklenen)
 })

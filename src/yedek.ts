@@ -44,7 +44,10 @@ const besinVerisiMi = (x: unknown): x is Nesne =>
   nesneMi(x) && yaziMi(x.ad) && (x.birim === 'g' || x.birim === 'ml') && porsiyonMu(x.porsiyon)
 
 const besinMi = (x: unknown) =>
-  besinVerisiMi(x) && yaziMi(x.id) && (x.degerler === null || degerlerMi(x.degerler))
+  besinVerisiMi(x) &&
+  yaziMi(x.id) &&
+  typeof x.favori === 'boolean' &&
+  (x.degerler === null || degerlerMi(x.degerler))
 
 function ogunKaydiMi(x: unknown): boolean {
   if (!nesneMi(x) || !nesneMi(x.miktar)) return false
@@ -74,6 +77,16 @@ function tabloMu(tablo: unknown, kayitMi: (x: unknown) => boolean, anahtar: stri
   )
 }
 
+/** Eski sürümde alınmış yedeği bugünkü yapıya çevirir; veritabanındaki geçişlerin karşılığıdır. */
+function bugunkuYapiyaCevir(veriler: unknown, surum: unknown): unknown {
+  if (!nesneMi(veriler) || typeof surum !== 'number') return veriler
+  let { besinler } = veriler
+  if (surum < 5 && Array.isArray(besinler)) {
+    besinler = besinler.map((besin) => (nesneMi(besin) ? { ...besin, favori: false } : besin))
+  }
+  return { ...veriler, besinler }
+}
+
 /** Dosyayı veritabanına dokunmadan denetler. */
 export function yedegiOku(icerik: string): { yedek: Yedek } | { hata: string } {
   let x: unknown
@@ -91,7 +104,7 @@ export function yedegiOku(icerik: string): { yedek: Yedek } | { hata: string } {
       hata: 'Bu yedek, uygulamanın daha yeni bir sürümüyle alınmış. Önce uygulamayı güncelle: internet açıkken kapatıp yeniden aç.',
     }
   }
-  const { veriler } = x
+  const veriler = bugunkuYapiyaCevir(x.veriler, x.surum)
   const gecerli =
     Number.isInteger(x.surum) &&
     (x.surum as number) >= ILK_YEDEK_SURUMU &&
@@ -102,7 +115,7 @@ export function yedegiOku(icerik: string): { yedek: Yedek } | { hata: string } {
     tabloMu(veriler.ogunKayitlari, ogunKaydiMi, 'id') &&
     tabloMu(veriler.hedefler, hedefMi, 'baslangic')
   if (!gecerli) return { hata: 'Yedekte eksik veya hatalı kayıt var, bu yüzden yüklenmedi.' }
-  return { yedek: x as unknown as Yedek }
+  return { yedek: { ...x, veriler } as unknown as Yedek }
 }
 
 export function veriOzeti({ besinler, ogunKayitlari, hedefler }: TumVeriler): string {

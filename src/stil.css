@@ -443,3 +443,53 @@ dd {
 .ayar {
   margin-top: 0.75rem;
 }
+
+/* Favoriler */
+.besin-satiri {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.besin-satiri .besin {
+  flex: 1;
+  min-width: 0;
+  border-bottom: 0;
+}
+
+.yildiz {
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: stretch;
+  width: 3.25rem;
+  margin-right: -0.85rem;
+  padding: 0;
+  background: none;
+  color: var(--soluk);
+}
+
+.yildiz path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.yildiz[aria-pressed='true'] {
+  color: var(--vurgu);
+}
+
+.yildiz[aria-pressed='true'] path {
+  fill: currentColor;
+}
+
+.liste-basligi {
+  margin: 1.25rem 0 0.25rem;
+  color: var(--soluk);
+  font-size: 0.9375rem;
+}
+
+.liste-basligi:first-child {
+  margin-top: 0.25rem;
+}

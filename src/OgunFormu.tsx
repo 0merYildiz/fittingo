@@ -81,7 +81,7 @@ export function OgunEkle({ gun, ogun, ogunAdi, kapat, degisti }: EklemeOzellikle
                 {hata}
               </p>
             )}
-            <BesinListesi besinler={besinler} arama={arama} sec={sec} />
+            <BesinListesi besinler={besinler} arama={arama} sec={sec} favorilerUstte />
           </div>
           <div className="alt-islem alt-kenar ikili">
             <button type="button" className="ikincil" onClick={kapat}>

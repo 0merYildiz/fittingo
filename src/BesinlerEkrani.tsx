@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { BesinFormu } from './BesinFormu'
 import { AramaKutusu, BesinListesi } from './BesinListesi'
-import { besinleriGetir, type Besin } from './veritabani'
+import { besinleriGetir, favoriYap, type Besin } from './veritabani'
 
 export function BesinlerEkrani({ acik }: { acik: boolean }) {
   const [besinler, setBesinler] = useState<Besin[]>()
@@ -17,6 +17,16 @@ export function BesinlerEkrani({ acik }: { acik: boolean }) {
     } catch {
       setHata('Kayıtlar okunamadı. Uygulamayı kapatıp yeniden aç.')
     }
+  }
+
+  async function favoriDegistir(besin: Besin) {
+    try {
+      await favoriYap(besin.id, !besin.favori)
+    } catch {
+      setHata('Favori değiştirilemedi. Yeniden dene.')
+      return
+    }
+    await yenile()
   }
 
   // Öğüne eklerken de besin girilebildiği için sekme her açıldığında liste yenilenir.
@@ -37,7 +47,12 @@ export function BesinlerEkrani({ acik }: { acik: boolean }) {
             {hata}
           </p>
         )}
-        <BesinListesi besinler={besinler} arama={arama} sec={setFormdaki} />
+        <BesinListesi
+          besinler={besinler}
+          arama={arama}
+          sec={setFormdaki}
+          favoriDegistir={(besin) => void favoriDegistir(besin)}
+        />
       </div>
 
       <div className="alt-islem">

@@ -30,8 +30,8 @@ test('ilk sürümde kaydedilen besinler güncellemede korunur', async () => {
 
   const { besinleriGetir } = await import('./veritabani')
   expect(await besinleriGetir()).toEqual([
-    { id: 'b', ad: 'Çilek', birim: 'g', degerler: null, porsiyon: null },
-    { id: 'a', ad: 'yulaf', birim: 'g', degerler: null, porsiyon: null },
+    { id: 'b', ad: 'Çilek', birim: 'g', degerler: null, porsiyon: null, favori: false },
+    { id: 'a', ad: 'yulaf', birim: 'g', degerler: null, porsiyon: null, favori: false },
   ])
 })
 
@@ -41,7 +41,7 @@ test('eklenen besin uygulama yeniden açılınca aynen durur', async () => {
 
   vi.resetModules()
   const sonra = await import('./veritabani')
-  expect(await sonra.besinleriGetir()).toEqual([{ ...yulaf, id: expect.any(String) }])
+  expect(await sonra.besinleriGetir()).toEqual([{ ...yulaf, id: expect.any(String), favori: false }])
 })
 
 test('düzenleme ve silme yalnızca seçilen besini etkiler', async () => {
@@ -70,7 +70,10 @@ test('ikinci sürümdeki besinler değerleriyle birlikte korunur', async () => {
   eski.close()
 
   const vt = await import('./veritabani')
-  expect(await vt.besinleriGetir()).toEqual([eksik, { ...yulaf, id: 'a' }])
+  expect(await vt.besinleriGetir()).toEqual([
+    { ...eksik, favori: false },
+    { ...yulaf, id: 'a', favori: false },
+  ])
   expect(await vt.ogunKayitlariniGetir('2026-12-24')).toEqual([])
 })
 
@@ -131,7 +134,7 @@ test('üçüncü sürümdeki besinler ve öğün kayıtları korunur', async () 
   eski.close()
 
   const vt = await import('./veritabani')
-  expect(await vt.besinleriGetir()).toEqual([{ ...yulaf, id: 'a' }])
+  expect(await vt.besinleriGetir()).toEqual([{ ...yulaf, id: 'a', favori: false }])
   expect(await vt.ogunKayitlariniGetir('2026-12-24')).toEqual([kayit])
   expect(await vt.hedefGetir('2026-12-24')).toBeNull()
 })
@@ -153,4 +156,61 @@ test('yeni hedef geçmiş günleri değiştirmez', async () => {
   await vt.hedefKaydet({ ...ocak15, kalori: 1900 })
   expect((await vt.hedefGetir('2027-01-15'))?.kalori).toBe(1900)
   expect((await vt.hedefGetir('2027-01-14'))?.kalori).toBe(2200)
+})
+
+test('dördüncü sürümdeki besin, öğün ve hedefler korunur', async () => {
+  // Favorilerden önce yayınlanan sürümün veritabanı birebir böyleydi.
+  const eski = await openDB('fittingo', 4, {
+    upgrade(db) {
+      db.createObjectStore('besinler', { keyPath: 'id' })
+      db.createObjectStore('ogunKayitlari', { keyPath: 'id' }).createIndex('gun', 'gun')
+      db.createObjectStore('hedefler', { keyPath: 'baslangic' })
+    },
+  })
+  const eksik = { id: 'b', ad: 'tavuk', birim: 'g', degerler: null, porsiyon: null }
+  const kayit = {
+    id: 'k',
+    eklenme: 1,
+    gun: '2026-12-24',
+    ogun: 'kahvalti',
+    besinId: 'a',
+    kopya: yulaf,
+    miktar: { tur: 'birim', sayi: 100 },
+    toplam: yulaf.degerler,
+  }
+  const hedef = { baslangic: '2026-12-24', kalori: 2200, protein: 150, karbonhidrat: 220, yag: 70 }
+  await eski.add('besinler', { ...yulaf, id: 'a' })
+  await eski.add('besinler', eksik)
+  await eski.add('ogunKayitlari', kayit)
+  await eski.add('hedefler', hedef)
+  eski.close()
+
+  const vt = await import('./veritabani')
+  expect(await vt.tumVerileriGetir()).toEqual({
+    besinler: [
+      { ...yulaf, id: 'a', favori: false },
+      { ...eksik, favori: false },
+    ],
+    ogunKayitlari: [kayit],
+    hedefler: [hedef],
+  })
+})
+
+test('yıldız kalıcıdır ve besin düzenlenince kaybolmaz', async () => {
+  const vt = await import('./veritabani')
+  await vt.besinEkle(yulaf)
+  await vt.besinEkle({ ...yulaf, ad: 'Süt' })
+  const [sut, ilkYulaf] = await vt.besinleriGetir()
+  await vt.favoriYap(ilkYulaf!.id, true)
+
+  vi.resetModules()
+  const sonra = await import('./veritabani')
+  const yildizli = { ...ilkYulaf, favori: true }
+  expect(await sonra.besinleriGetir()).toEqual([sut, yildizli])
+
+  // Form, besinin üstüne yalnızca kendi alanlarını yazar.
+  await sonra.besinGuncelle({ ...(await sonra.besinleriGetir())[1]!, ...yulaf, ad: 'Yulaf ezmesi' })
+  expect((await sonra.besinleriGetir())[1]).toEqual({ ...yildizli, ad: 'Yulaf ezmesi' })
+  await sonra.favoriYap(ilkYulaf!.id, false)
+  expect((await sonra.besinleriGetir())[1]!.favori).toBe(false)
 })

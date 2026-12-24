@@ -5,6 +5,7 @@ import type { Besin } from './veritabani'
 
 const yumurta: Besin = {
   id: 'y',
+  favori: false,
   ad: 'Yumurta',
   birim: 'g',
   degerler: { kalori: 143, protein: 12.6, karbonhidrat: 0.7, yag: 9.5 },
