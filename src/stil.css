@@ -58,7 +58,8 @@ ul {
 
 /* Yerleşim: üstte başlık, ortada kayan bölüm, altta başparmakla erişilen düğmeler. */
 .uygulama,
-.form-penceresi form {
+.form-penceresi form,
+.pencere-ici {
   display: flex;
   flex-direction: column;
   height: 100dvh;
@@ -282,6 +283,13 @@ legend {
   background: var(--yuzey);
 }
 
+.secenek-yazisi {
+  max-width: 100%;
+  padding: 0 0.5rem;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
 .secenekler label:has(:checked) {
   border-color: var(--vurgu);
   box-shadow: inset 0 0 0 1px var(--vurgu);
@@ -298,4 +306,118 @@ legend {
   position: absolute;
   inset: 0;
   opacity: 0;
+}
+
+/* Bugün ekranı */
+.gun-secimi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.gun-secimi p {
+  margin: 0.2rem 0 0;
+}
+
+.gun-secimi button {
+  width: 3rem;
+  padding: 0;
+  background: none;
+  color: var(--vurgu);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.gun-toplami {
+  padding: 0.5rem 0 1rem;
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.gun-kalorisi {
+  margin: 0 0 0.75rem;
+  text-align: center;
+}
+
+.gun-kalorisi strong {
+  font-size: 2.75rem;
+  line-height: 1.1;
+}
+
+dl {
+  margin: 0;
+}
+
+dt {
+  color: var(--soluk);
+  font-size: 0.875rem;
+}
+
+dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.makrolar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+}
+
+.ogun {
+  margin-top: 0.75rem;
+}
+
+.ogun-basligi {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ogun-basligi h2 {
+  flex: 1;
+  margin: 0;
+}
+
+.ogun-basligi button {
+  padding: 0 0 0 0.75rem;
+  background: none;
+  color: var(--vurgu);
+  font-weight: 600;
+}
+
+.ogun-kaydi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--cizgi);
+  border-radius: 0;
+  background: none;
+  text-align: left;
+}
+
+.ogun-kaydi > :first-child {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.ogun-kaydi > :last-child {
+  flex: none;
+}
+
+/* Miktar formu */
+.secilen-besin {
+  margin-top: 0;
+  overflow-wrap: anywhere;
+}
+
+.degerler > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--cizgi);
 }

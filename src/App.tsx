@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { BesinlerEkrani } from './BesinlerEkrani'
+import { BugunEkrani } from './BugunEkrani'
 
 const SEKMELER = [
-  { kimlik: 'bugun', ad: 'Bugün', yakinda: 'Öğün kaydı ve günlük toplam burada olacak.' },
+  { kimlik: 'bugun', ad: 'Bugün' },
   { kimlik: 'besinler', ad: 'Besinler' },
   { kimlik: 'antrenman', ad: 'Antrenman', yakinda: 'Şablonlar ve antrenman kaydı burada olacak.' },
   { kimlik: 'diger', ad: 'Diğer', yakinda: 'Kilo, hedef ve yedekleme burada olacak.' },
@@ -11,16 +12,17 @@ const SEKMELER = [
 type Sekme = (typeof SEKMELER)[number]['kimlik']
 
 export function App() {
-  // Bugün ekranı gelene kadar uygulama Besinler sekmesiyle açılır.
-  const [acikSekme, setAcikSekme] = useState<Sekme>('besinler')
+  const [acikSekme, setAcikSekme] = useState<Sekme>('bugun')
 
   return (
     <div className="uygulama">
       {/* Ekranlar gizlenir ama kapanmaz; sekme değişince arama yazısı kaybolmaz. */}
       {SEKMELER.map((sekme) => (
         <main key={sekme.kimlik} hidden={sekme.kimlik !== acikSekme}>
-          {sekme.kimlik === 'besinler' ? (
-            <BesinlerEkrani />
+          {sekme.kimlik === 'bugun' ? (
+            <BugunEkrani />
+          ) : sekme.kimlik === 'besinler' ? (
+            <BesinlerEkrani acik={acikSekme === 'besinler'} />
           ) : (
             <div className="kaydirilan">
               <h1>{sekme.ad}</h1>

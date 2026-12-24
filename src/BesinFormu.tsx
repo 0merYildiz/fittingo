@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { taslagiDenetle, taslakOlustur, type BesinTaslagi, type Hatalar } from './besinTaslagi'
+import { Pencere, Soru } from './Pencere'
 import { besinEkle, besinGuncelle, besinSil, type Besin } from './veritabani'
 
 interface Ozellikler {
@@ -18,10 +19,6 @@ export function BesinFormu({ besin, kapat, degisti }: Ozellikler) {
   const [genelHata, setGenelHata] = useState('')
   const [soru, setSoru] = useState<'sil' | 'vazgec'>()
   const [mesgul, setMesgul] = useState(false)
-
-  useEffect(() => {
-    if (!pencere.current?.open) pencere.current?.showModal()
-  }, [])
 
   // Hatalı bir kayıt denemesinden sonra ilk hatalı kutuya götürür.
   useEffect(() => {
@@ -92,19 +89,10 @@ export function BesinFormu({ besin, kapat, degisti }: Ozellikler) {
   }
 
   return (
-    <dialog
-      ref={pencere}
-      className="form-penceresi"
-      aria-labelledby="form-basligi"
-      onCancel={(olay) => {
-        olay.preventDefault()
-        vazgec()
-      }}
-      onClose={kapat}
-    >
+    <Pencere ref={pencere} baslikKimligi="besin-formu-basligi" vazgec={vazgec}>
       <form onSubmit={kaydet} noValidate>
         <header className="ust">
-          <h1 id="form-basligi">{besin ? 'Besini düzenle' : 'Yeni besin'}</h1>
+          <h1 id="besin-formu-basligi">{besin ? 'Besini düzenle' : 'Yeni besin'}</h1>
         </header>
 
         <div className="kaydirilan">
@@ -153,31 +141,22 @@ export function BesinFormu({ besin, kapat, degisti }: Ozellikler) {
               {genelHata}
             </p>
           )}
-          {soru ? (
-            <div role="alertdialog" aria-labelledby="form-sorusu">
-              <p id="form-sorusu">
-                {soru === 'sil'
-                  ? `"${besin?.ad}" silinsin mi? Geri alınamaz.`
-                  : 'Yazdıkların kaydedilmeden kapatılsın mı?'}
-              </p>
-              <div className="ikili">
-                <button type="button" className="ikincil" onClick={() => setSoru(undefined)}>
-                  Geri dön
-                </button>
-                <button
-                  type="button"
-                  className="tehlikeli"
-                  disabled={mesgul}
-                  onClick={() =>
-                    soru === 'sil'
-                      ? void calistir(() => besinSil(besin!.id), 'Silinemedi. Yeniden dene.')
-                      : kapat()
-                  }
-                >
-                  {soru === 'sil' ? 'Sil' : 'Kapat'}
-                </button>
-              </div>
-            </div>
+          {soru === 'sil' && besin ? (
+            <Soru
+              yazi={`"${besin.ad}" silinsin mi? Geri alınamaz.`}
+              onayYazisi="Sil"
+              mesgul={mesgul}
+              geriDon={() => setSoru(undefined)}
+              onayla={() => void calistir(() => besinSil(besin.id), 'Silinemedi. Yeniden dene.')}
+            />
+          ) : soru === 'vazgec' ? (
+            <Soru
+              yazi="Yazdıkların kaydedilmeden kapatılsın mı?"
+              onayYazisi="Kapat"
+              mesgul={mesgul}
+              geriDon={() => setSoru(undefined)}
+              onayla={kapat}
+            />
           ) : (
             <div className="ikili">
               <button type="button" className="ikincil" onClick={vazgec}>
@@ -190,6 +169,6 @@ export function BesinFormu({ besin, kapat, degisti }: Ozellikler) {
           )}
         </div>
       </form>
-    </dialog>
+    </Pencere>
   )
 }

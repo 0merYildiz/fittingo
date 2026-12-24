@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
 import { BesinFormu } from './BesinFormu'
-import { aramayaUyar, sayiGoster } from './metin'
+import { AramaKutusu, BesinListesi } from './BesinListesi'
 import { besinleriGetir, type Besin } from './veritabani'
 
-export function BesinlerEkrani() {
-  // undefined: kayıtlar henüz okunmadı
+export function BesinlerEkrani({ acik }: { acik: boolean }) {
   const [besinler, setBesinler] = useState<Besin[]>()
   const [arama, setArama] = useState('')
   // undefined: form kapalı, null: yeni besin, Besin: düzenleme
@@ -20,26 +19,16 @@ export function BesinlerEkrani() {
     }
   }
 
+  // Öğüne eklerken de besin girilebildiği için sekme her açıldığında liste yenilenir.
   useEffect(() => {
-    void yenile()
-  }, [])
-
-  const gorunenler = besinler?.filter((besin) => aramayaUyar(besin.ad, arama)) ?? []
+    if (acik) void yenile()
+  }, [acik])
 
   return (
     <>
       <header className="ust">
         <h1>Besinler</h1>
-        <input
-          type="search"
-          aria-label="Besin ara"
-          placeholder="Besin ara"
-          value={arama}
-          onChange={(olay) => setArama(olay.target.value)}
-          autoComplete="off"
-          autoCorrect="off"
-          enterKeyHint="search"
-        />
+        <AramaKutusu arama={arama} degistir={setArama} />
       </header>
 
       <div className="kaydirilan">
@@ -48,20 +37,7 @@ export function BesinlerEkrani() {
             {hata}
           </p>
         )}
-        {besinler?.length === 0 && <p className="soluk">Henüz besin yok. İlkini aşağıdan ekle.</p>}
-        {besinler && besinler.length > 0 && gorunenler.length === 0 && (
-          <p className="soluk">Bu aramaya uyan besin yok.</p>
-        )}
-        <ul>
-          {gorunenler.map((besin) => (
-            <li key={besin.id}>
-              <button type="button" className="besin" onClick={() => setFormdaki(besin)}>
-                <span className="besin-adi">{besin.ad}</span>
-                <BesinOzeti besin={besin} />
-              </button>
-            </li>
-          ))}
-        </ul>
+        <BesinListesi besinler={besinler} arama={arama} sec={setFormdaki} />
       </div>
 
       <div className="alt-islem">
@@ -81,20 +57,5 @@ export function BesinlerEkrani() {
         />
       )}
     </>
-  )
-}
-
-function BesinOzeti({ besin: { degerler, birim, porsiyon } }: { besin: Besin }) {
-  if (!degerler) return <span className="eksik">Değerleri eksik, tamamlamak için dokun</span>
-  return (
-    <span className="soluk">
-      100 {birim}: {sayiGoster(degerler.kalori)} kcal, P {sayiGoster(degerler.protein)}, K{' '}
-      {sayiGoster(degerler.karbonhidrat)}, Y {sayiGoster(degerler.yag)}
-      {porsiyon && (
-        <>
-          <br />1 {porsiyon.ad} = {sayiGoster(porsiyon.miktar)} {birim}
-        </>
-      )}
-    </span>
   )
 }

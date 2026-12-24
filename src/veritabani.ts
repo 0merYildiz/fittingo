@@ -27,13 +27,42 @@ export interface Besin extends BesinVerisi {
   id: string
 }
 
+export type OgunTuru = 'kahvalti' | 'ogle' | 'aksam' | 'ara'
+
+/** Besinin öğüne eklendiği andaki hâli. */
+export interface BesinKopyasi extends BesinVerisi {
+  degerler: BesinDegerleri
+}
+
+export interface Miktar {
+  /** birim: gram veya mililitre */
+  tur: 'birim' | 'porsiyon'
+  sayi: number
+}
+
+export interface OgunKaydiVerisi {
+  gun: string
+  ogun: OgunTuru
+  besinId: string
+  kopya: BesinKopyasi
+  miktar: Miktar
+  toplam: BesinDegerleri
+}
+
+export interface OgunKaydi extends OgunKaydiVerisi {
+  id: string
+  /** Eklenme anı; kayıtlar öğün içinde buna göre sıralanır. */
+  eklenme: number
+}
+
 interface FittingoSemasi extends DBSchema {
   besinler: { key: string; value: Besin }
+  ogunKayitlari: { key: string; value: OgunKaydi; indexes: { gun: string } }
 }
 
 // Tablo yapısı değişince bu sayı artırılır ve upgrade içine yeni bir adım eklenir.
 // Yayınlanmış adımlar değiştirilmez; telefondaki kayıtlar böyle korunur.
-const SURUM = 2
+const SURUM = 3
 
 let baglanti: Promise<IDBPDatabase<FittingoSemasi>> | undefined
 
@@ -50,6 +79,9 @@ function veritabaniniAc() {
           await imlec.update({ ...imlec.value, birim: 'g', degerler: null, porsiyon: null })
           imlec = await imlec.continue()
         }
+      }
+      if (eskiSurum < 3) {
+        db.createObjectStore('ogunKayitlari', { keyPath: 'id' }).createIndex('gun', 'gun')
       }
     },
     // Uygulamanın yeni sürümü tabloları güncellemek isterse ona engel olma.
@@ -87,4 +119,25 @@ export async function besinGuncelle(besin: Besin): Promise<void> {
 export async function besinSil(id: string): Promise<void> {
   const db = await veritabaniniAc()
   await db.delete('besinler', id)
+}
+
+export async function ogunKayitlariniGetir(gun: string): Promise<OgunKaydi[]> {
+  const db = await veritabaniniAc()
+  const kayitlar = await db.getAllFromIndex('ogunKayitlari', 'gun', gun)
+  return kayitlar.sort((a, b) => a.eklenme - b.eklenme)
+}
+
+export async function ogunKaydiEkle(veri: OgunKaydiVerisi): Promise<void> {
+  const db = await veritabaniniAc()
+  await db.add('ogunKayitlari', { ...veri, id: crypto.randomUUID(), eklenme: Date.now() })
+}
+
+export async function ogunKaydiGuncelle(kayit: OgunKaydi): Promise<void> {
+  const db = await veritabaniniAc()
+  await db.put('ogunKayitlari', kayit)
+}
+
+export async function ogunKaydiSil(id: string): Promise<void> {
+  const db = await veritabaniniAc()
+  await db.delete('ogunKayitlari', id)
 }

@@ -16,6 +16,13 @@ export function sayiGoster(sayi: number): string {
   return bicim.format(sayi)
 }
 
+const tamSayiBicimi = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 })
+
+/** Yenen kaloriyi ve toplamları tam sayıyla yazar. */
+export function kaloriGoster(kalori: number): string {
+  return tamSayiBicimi.format(kalori)
+}
+
 /** Büyük-küçük harf ve Türkçe harf farkını kaldırır: "Çilek" ile "cilek" eşleşir. */
 function sadelestir(yazi: string): string {
   return yazi

@@ -56,3 +56,54 @@ test('düzenleme ve silme yalnızca seçilen besini etkiler', async () => {
   await vt.besinSil(ilkYulaf!.id)
   expect(await vt.besinleriGetir()).toEqual([sut])
 })
+
+test('ikinci sürümdeki besinler değerleriyle birlikte korunur', async () => {
+  // Öğün kaydından önce yayınlanan sürümün veritabanı birebir böyleydi.
+  const eski = await openDB('fittingo', 2, {
+    upgrade(db) {
+      db.createObjectStore('besinler', { keyPath: 'id' })
+    },
+  })
+  const eksik = { id: 'b', ad: 'tavuk', birim: 'g', degerler: null, porsiyon: null }
+  await eski.add('besinler', { ...yulaf, id: 'a' })
+  await eski.add('besinler', eksik)
+  eski.close()
+
+  const vt = await import('./veritabani')
+  expect(await vt.besinleriGetir()).toEqual([eksik, { ...yulaf, id: 'a' }])
+  expect(await vt.ogunKayitlariniGetir('2026-12-24')).toEqual([])
+})
+
+test('besin değişse ve silinse de eski öğün kaydı aynı kalır', async () => {
+  const vt = await import('./veritabani')
+  const { besinKopyala, ogunKaydiOlustur } = await import('./hesap')
+  await vt.besinEkle(yulaf)
+  const besin = (await vt.besinleriGetir())[0]!
+  await vt.ogunKaydiEkle(
+    ogunKaydiOlustur('2026-12-24', 'kahvalti', besin.id, besinKopyala(besin)!, { tur: 'porsiyon', sayi: 1 }),
+  )
+  const once = await vt.ogunKayitlariniGetir('2026-12-24')
+  expect(once[0]!.toplam.kalori).toBeCloseTo(148)
+
+  await vt.besinGuncelle({ ...besin, ad: 'Başka', degerler: { ...besin.degerler!, kalori: 1 } })
+  expect(await vt.ogunKayitlariniGetir('2026-12-24')).toEqual(once)
+  await vt.besinSil(besin.id)
+  expect(await vt.ogunKayitlariniGetir('2026-12-24')).toEqual(once)
+})
+
+test('kayıtlar yalnızca kendi gününde görünür, düzeltilir ve silinir', async () => {
+  const vt = await import('./veritabani')
+  const { ogunKaydiOlustur } = await import('./hesap')
+  const kopya = { ...yulaf, degerler: yulaf.degerler! }
+  const veri = ogunKaydiOlustur('2026-12-24', 'ogle', 'a', kopya, { tur: 'birim', sayi: 50 })
+  await vt.ogunKaydiEkle(veri)
+  await vt.ogunKaydiEkle({ ...veri, gun: '2026-12-23' })
+
+  const kayit = (await vt.ogunKayitlariniGetir('2026-12-24'))[0]!
+  await vt.ogunKaydiGuncelle({ ...kayit, miktar: { tur: 'birim', sayi: 80 } })
+  expect((await vt.ogunKayitlariniGetir('2026-12-24')).map((k) => k.miktar.sayi)).toEqual([80])
+
+  await vt.ogunKaydiSil(kayit.id)
+  expect(await vt.ogunKayitlariniGetir('2026-12-24')).toEqual([])
+  expect(await vt.ogunKayitlariniGetir('2026-12-23')).toHaveLength(1)
+})
