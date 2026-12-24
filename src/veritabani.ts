@@ -68,7 +68,7 @@ interface FittingoSemasi extends DBSchema {
 
 // Tablo yapısı değişince bu sayı artırılır ve upgrade içine yeni bir adım eklenir.
 // Yayınlanmış adımlar değiştirilmez; telefondaki kayıtlar böyle korunur.
-const SURUM = 4
+export const SURUM = 4
 
 let baglanti: Promise<IDBPDatabase<FittingoSemasi>> | undefined
 
@@ -164,4 +164,48 @@ export async function hedefGetir(gun: string): Promise<Hedef | null> {
 export async function hedefKaydet(hedef: Hedef): Promise<void> {
   const db = await veritabaniniAc()
   await db.put('hedefler', hedef)
+}
+
+/** Yedeğe giren her şey. Yeni tablo eklenince buraya, yedek.ts'ye ve testine de eklenir. */
+export interface TumVeriler {
+  besinler: Besin[]
+  ogunKayitlari: OgunKaydi[]
+  hedefler: Hedef[]
+}
+
+const TABLOLAR = ['besinler', 'ogunKayitlari', 'hedefler'] as const satisfies (keyof TumVeriler)[]
+
+export async function tumVerileriGetir(): Promise<TumVeriler> {
+  const db = await veritabaniniAc()
+  // Tek işlemde okunur ki tablolar aynı ana ait olsun.
+  const islem = db.transaction(TABLOLAR)
+  const [besinler, ogunKayitlari, hedefler] = await Promise.all([
+    islem.objectStore('besinler').getAll(),
+    islem.objectStore('ogunKayitlari').getAll(),
+    islem.objectStore('hedefler').getAll(),
+  ])
+  return { besinler, ogunKayitlari, hedefler }
+}
+
+/** Bütün verileri siler ve yenilerini yazar. Hata çıkarsa hiçbir şey değişmemiş olur. */
+export async function verileriDegistir(veriler: TumVeriler): Promise<void> {
+  const db = await veritabaniniAc()
+  const islem = db.transaction(TABLOLAR, 'readwrite')
+  const bitti = islem.done
+  bitti.catch(() => {})
+  try {
+    for (const tablo of TABLOLAR) await islem.objectStore(tablo).clear()
+    for (const besin of veriler.besinler) await islem.objectStore('besinler').add(besin)
+    for (const kayit of veriler.ogunKayitlari) await islem.objectStore('ogunKayitlari').add(kayit)
+    for (const hedef of veriler.hedefler) await islem.objectStore('hedefler').add(hedef)
+    await bitti
+  } catch (hata) {
+    try {
+      islem.abort()
+    } catch {
+      // İşlem hata yüzünden zaten geri alınmış.
+    }
+    await bitti.catch(() => {})
+    throw hata
+  }
 }

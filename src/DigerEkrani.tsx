@@ -3,6 +3,7 @@ import { gunYaz } from './gun'
 import { HedefFormu } from './HedefFormu'
 import { kaloriGoster, sayiGoster } from './metin'
 import { hedefGetir, type Hedef } from './veritabani'
+import { YedekBolumu } from './YedekBolumu'
 
 export function DigerEkrani({ acik }: { acik: boolean }) {
   // undefined: henüz okunmadı, null: hedef girilmemiş
@@ -41,7 +42,7 @@ export function DigerEkrani({ acik }: { acik: boolean }) {
           </span>
         </button>
       )}
-      <p className="soluk">Kilo ve yedekleme de burada olacak.</p>
+      <YedekBolumu yuklendi={() => void yenile()} />
 
       {formAcik && hedef !== undefined && (
         <HedefFormu
