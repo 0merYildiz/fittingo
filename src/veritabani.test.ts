@@ -107,3 +107,50 @@ test('kayıtlar yalnızca kendi gününde görünür, düzeltilir ve silinir', a
   expect(await vt.ogunKayitlariniGetir('2026-12-24')).toEqual([])
   expect(await vt.ogunKayitlariniGetir('2026-12-23')).toHaveLength(1)
 })
+
+test('üçüncü sürümdeki besinler ve öğün kayıtları korunur', async () => {
+  // Hedeften önce yayınlanan sürümün veritabanı birebir böyleydi.
+  const eski = await openDB('fittingo', 3, {
+    upgrade(db) {
+      db.createObjectStore('besinler', { keyPath: 'id' })
+      db.createObjectStore('ogunKayitlari', { keyPath: 'id' }).createIndex('gun', 'gun')
+    },
+  })
+  const kayit = {
+    id: 'k',
+    eklenme: 1,
+    gun: '2026-12-24',
+    ogun: 'kahvalti',
+    besinId: 'a',
+    kopya: yulaf,
+    miktar: { tur: 'birim', sayi: 100 },
+    toplam: yulaf.degerler,
+  }
+  await eski.add('besinler', { ...yulaf, id: 'a' })
+  await eski.add('ogunKayitlari', kayit)
+  eski.close()
+
+  const vt = await import('./veritabani')
+  expect(await vt.besinleriGetir()).toEqual([{ ...yulaf, id: 'a' }])
+  expect(await vt.ogunKayitlariniGetir('2026-12-24')).toEqual([kayit])
+  expect(await vt.hedefGetir('2026-12-24')).toBeNull()
+})
+
+test('yeni hedef geçmiş günleri değiştirmez', async () => {
+  const vt = await import('./veritabani')
+  const ocak1 = { baslangic: '2027-01-01', kalori: 2200, protein: 150, karbonhidrat: 220, yag: 70 }
+  const ocak15 = { ...ocak1, baslangic: '2027-01-15', kalori: 2000 }
+  await vt.hedefKaydet(ocak1)
+  await vt.hedefKaydet(ocak15)
+
+  expect(await vt.hedefGetir('2026-12-31')).toBeNull()
+  expect(await vt.hedefGetir('2027-01-01')).toEqual(ocak1)
+  expect(await vt.hedefGetir('2027-01-14')).toEqual(ocak1)
+  expect(await vt.hedefGetir('2027-01-15')).toEqual(ocak15)
+  expect(await vt.hedefGetir('2027-03-01')).toEqual(ocak15)
+
+  // Aynı gün ikinci değişiklikte sonuncusu geçerlidir.
+  await vt.hedefKaydet({ ...ocak15, kalori: 1900 })
+  expect((await vt.hedefGetir('2027-01-15'))?.kalori).toBe(1900)
+  expect((await vt.hedefGetir('2027-01-14'))?.kalori).toBe(2200)
+})

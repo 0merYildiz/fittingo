@@ -421,3 +421,25 @@ dd {
   padding: 0.55rem 0;
   border-bottom: 1px solid var(--cizgi);
 }
+
+/* Hedef */
+.hedef-durumu {
+  margin: -0.25rem 0 0.9rem;
+  text-align: center;
+}
+
+.hedef-gir {
+  display: block;
+  margin: -0.5rem auto 0.4rem;
+  background: none;
+  color: var(--vurgu);
+  font-weight: 600;
+}
+
+.form-aciklamasi {
+  margin: 0 0 1.25rem;
+}
+
+.ayar {
+  margin-top: 0.75rem;
+}

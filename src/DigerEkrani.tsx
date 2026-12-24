@@ -1,0 +1,58 @@
+import { useEffect, useState } from 'react'
+import { gunYaz } from './gun'
+import { HedefFormu } from './HedefFormu'
+import { kaloriGoster, sayiGoster } from './metin'
+import { hedefGetir, type Hedef } from './veritabani'
+
+export function DigerEkrani({ acik }: { acik: boolean }) {
+  // undefined: henüz okunmadı, null: hedef girilmemiş
+  const [hedef, setHedef] = useState<Hedef | null>()
+  const [formAcik, setFormAcik] = useState(false)
+  const [hata, setHata] = useState('')
+
+  async function yenile() {
+    try {
+      setHedef(await hedefGetir(gunYaz(new Date())))
+      setHata('')
+    } catch {
+      setHata('Hedef okunamadı. Uygulamayı kapatıp yeniden aç.')
+    }
+  }
+
+  useEffect(() => {
+    if (acik) void yenile()
+  }, [acik])
+
+  return (
+    <div className="kaydirilan">
+      <h1>Diğer</h1>
+      {hata && (
+        <p className="hata" role="alert">
+          {hata}
+        </p>
+      )}
+      {hedef !== undefined && (
+        <button type="button" className="besin ayar" onClick={() => setFormAcik(true)}>
+          <span>Günlük hedef</span>
+          <span className="soluk">
+            {hedef
+              ? `${kaloriGoster(hedef.kalori)} kcal, P ${sayiGoster(hedef.protein)}, K ${sayiGoster(hedef.karbonhidrat)}, Y ${sayiGoster(hedef.yag)}`
+              : 'Henüz yok, girmek için dokun'}
+          </span>
+        </button>
+      )}
+      <p className="soluk">Kilo ve yedekleme de burada olacak.</p>
+
+      {formAcik && hedef !== undefined && (
+        <HedefFormu
+          hedef={hedef}
+          kapat={() => setFormAcik(false)}
+          degisti={() => {
+            setFormAcik(false)
+            void yenile()
+          }}
+        />
+      )}
+    </div>
+  )
+}

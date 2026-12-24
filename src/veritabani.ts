@@ -55,14 +55,20 @@ export interface OgunKaydi extends OgunKaydiVerisi {
   eklenme: number
 }
 
+/** Günlük hedef; başlangıç gününden, sonraki hedefin başladığı güne kadar geçerlidir. */
+export interface Hedef extends BesinDegerleri {
+  baslangic: string
+}
+
 interface FittingoSemasi extends DBSchema {
   besinler: { key: string; value: Besin }
   ogunKayitlari: { key: string; value: OgunKaydi; indexes: { gun: string } }
+  hedefler: { key: string; value: Hedef }
 }
 
 // Tablo yapısı değişince bu sayı artırılır ve upgrade içine yeni bir adım eklenir.
 // Yayınlanmış adımlar değiştirilmez; telefondaki kayıtlar böyle korunur.
-const SURUM = 3
+const SURUM = 4
 
 let baglanti: Promise<IDBPDatabase<FittingoSemasi>> | undefined
 
@@ -82,6 +88,9 @@ function veritabaniniAc() {
       }
       if (eskiSurum < 3) {
         db.createObjectStore('ogunKayitlari', { keyPath: 'id' }).createIndex('gun', 'gun')
+      }
+      if (eskiSurum < 4) {
+        db.createObjectStore('hedefler', { keyPath: 'baslangic' })
       }
     },
     // Uygulamanın yeni sürümü tabloları güncellemek isterse ona engel olma.
@@ -140,4 +149,19 @@ export async function ogunKaydiGuncelle(kayit: OgunKaydi): Promise<void> {
 export async function ogunKaydiSil(id: string): Promise<void> {
   const db = await veritabaniniAc()
   await db.delete('ogunKayitlari', id)
+}
+
+/** O gün geçerli olan hedef: başlangıcı o gün veya öncesi olan en yeni hedef. */
+export async function hedefGetir(gun: string): Promise<Hedef | null> {
+  const db = await veritabaniniAc()
+  const imlec = await db
+    .transaction('hedefler')
+    .store.openCursor(IDBKeyRange.upperBound(gun), 'prev')
+  return imlec?.value ?? null
+}
+
+/** Aynı gün ikinci kez kaydedilen hedef öncekinin yerine geçer. */
+export async function hedefKaydet(hedef: Hedef): Promise<void> {
+  const db = await veritabaniniAc()
+  await db.put('hedefler', hedef)
 }
