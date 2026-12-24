@@ -8,6 +8,7 @@
   --vurgu: #146c43;
   --vurgu-yazi: #ffffff;
   --hata: #b3261e;
+  --hata-yazi: #ffffff;
   font-family: -apple-system, system-ui, sans-serif;
   background: var(--zemin);
   color: var(--yazi);
@@ -23,6 +24,7 @@
     --vurgu: #6fd6a0;
     --vurgu-yazi: #0b2417;
     --hata: #ffb4ab;
+    --hata-yazi: #4a0905;
   }
 }
 
@@ -30,11 +32,33 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
 }
 
-.uygulama {
+h1 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+h2 {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1.0625rem;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Yerleşim: üstte başlık, ortada kayan bölüm, altta başparmakla erişilen düğmeler. */
+.uygulama,
+.form-penceresi form {
   display: flex;
   flex-direction: column;
   height: 100dvh;
@@ -44,51 +68,71 @@ body {
 
 main {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.ust {
+  padding: calc(env(safe-area-inset-top) + 1.25rem) 1.25rem 0.75rem;
+}
+
+.ust input {
+  width: 100%;
+  margin-top: 0.9rem;
+}
+
+.kaydirilan {
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
-  padding: calc(env(safe-area-inset-top) + 1.25rem) 1.25rem 1.25rem;
+  padding: 0.25rem 1.25rem 1.25rem;
 }
 
-h1 {
-  margin: 0 0 1rem;
-  font-size: 1.75rem;
+.kaydirilan:first-child {
+  padding-top: calc(env(safe-area-inset-top) + 1.25rem);
 }
 
-.bos {
-  color: var(--soluk);
-}
-
-ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-li {
-  padding: 0.9rem 0;
-  border-bottom: 1px solid var(--cizgi);
-  font-size: 1.0625rem;
-  overflow-wrap: anywhere;
-}
-
-/* Kayıt alanı altta durur ki başparmakla erişilsin. */
-form {
-  padding: 0.9rem 1.25rem calc(env(safe-area-inset-bottom) + 0.9rem);
-  background: var(--yuzey);
+.alt-islem {
+  padding: 0.75rem 1.25rem;
   border-top: 1px solid var(--cizgi);
+  background: var(--yuzey);
 }
 
-label {
-  display: block;
-  margin-bottom: 0.4rem;
+.alt-kenar {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 0.75rem);
+}
+
+.alt-islem p {
+  margin: 0 0 0.75rem;
+}
+
+/* Sekmeler */
+.sekmeler {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--cizgi);
+  background: var(--yuzey);
+}
+
+.sekmeler button {
+  min-height: 3.25rem;
+  padding: 0;
+  border-top: 3px solid transparent;
+  border-radius: 0;
+  background: none;
   color: var(--soluk);
   font-size: 0.875rem;
 }
 
-.satir {
-  display: flex;
-  gap: 0.6rem;
+.sekmeler [aria-current] {
+  border-top-color: var(--vurgu);
+  color: var(--vurgu);
+  font-weight: 600;
 }
 
+/* Kutular ve düğmeler */
 input,
 button {
   min-height: 3rem;
@@ -99,24 +143,54 @@ button {
 }
 
 input {
-  flex: 1;
   min-width: 0;
   padding: 0 0.9rem;
   border: 1px solid var(--cizgi);
-  background: var(--zemin);
+  background: var(--yuzey);
   color: var(--yazi);
+  appearance: none;
+}
+
+input[aria-invalid] {
+  border-color: var(--hata);
 }
 
 button {
-  padding: 0 1.25rem;
+  padding: 0 1rem;
   border: 0;
+  color: var(--yazi);
+  /* İki kez hızlı dokununca iPhone ekranı yakınlaştırmasın. */
+  touch-action: manipulation;
+}
+
+button:disabled {
+  opacity: 0.45;
+}
+
+.ana-dugme,
+.tehlikeli {
+  width: 100%;
   background: var(--vurgu);
   color: var(--vurgu-yazi);
   font-weight: 600;
 }
 
-button:disabled {
-  opacity: 0.45;
+.tehlikeli {
+  background: var(--hata);
+  color: var(--hata-yazi);
+}
+
+.ikincil {
+  width: 100%;
+  border: 1px solid var(--cizgi);
+  background: none;
+}
+
+.sil-dugmesi {
+  margin-top: 1.5rem;
+  padding: 0;
+  background: none;
+  color: var(--hata);
 }
 
 :focus-visible {
@@ -124,7 +198,104 @@ button:disabled {
   outline-offset: 2px;
 }
 
+/* Besin listesi */
+.besin {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--cizgi);
+  border-radius: 0;
+  background: none;
+  text-align: left;
+}
+
+.besin-adi {
+  overflow-wrap: anywhere;
+}
+
+.soluk,
+.eksik {
+  color: var(--soluk);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.eksik,
 .hata {
-  margin: 0 0 0.6rem;
   color: var(--hata);
+}
+
+/* Besin formu tam ekran açılır. */
+.form-penceresi {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--zemin);
+  color: var(--yazi);
+}
+
+.alan {
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.alan > label,
+legend {
+  display: block;
+  margin-bottom: 0.4rem;
+  padding: 0;
+  color: var(--soluk);
+  font-size: 0.875rem;
+}
+
+.alan > input {
+  width: 100%;
+}
+
+.alan .hata {
+  margin: 0.35rem 0 0;
+  font-size: 0.875rem;
+}
+
+.ikili,
+.secenekler {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 0.75rem;
+}
+
+.secenekler label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 3rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 0.75rem;
+  background: var(--yuzey);
+}
+
+.secenekler label:has(:checked) {
+  border-color: var(--vurgu);
+  box-shadow: inset 0 0 0 1px var(--vurgu);
+  color: var(--vurgu);
+  font-weight: 600;
+}
+
+.secenekler label:has(:focus-visible) {
+  outline: 2px solid var(--vurgu);
+  outline-offset: 2px;
+}
+
+.secenekler input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
 }

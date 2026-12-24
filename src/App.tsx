@@ -1,73 +1,47 @@
-import { useEffect, useState, type FormEvent } from 'react'
-import { besinEkle, besinleriGetir, type Besin } from './veritabani'
+import { useState } from 'react'
+import { BesinlerEkrani } from './BesinlerEkrani'
+
+const SEKMELER = [
+  { kimlik: 'bugun', ad: 'Bugün', yakinda: 'Öğün kaydı ve günlük toplam burada olacak.' },
+  { kimlik: 'besinler', ad: 'Besinler' },
+  { kimlik: 'antrenman', ad: 'Antrenman', yakinda: 'Şablonlar ve antrenman kaydı burada olacak.' },
+  { kimlik: 'diger', ad: 'Diğer', yakinda: 'Kilo, hedef ve yedekleme burada olacak.' },
+] as const
+
+type Sekme = (typeof SEKMELER)[number]['kimlik']
 
 export function App() {
-  // undefined: kayıtlar henüz okunmadı
-  const [besinler, setBesinler] = useState<Besin[]>()
-  const [ad, setAd] = useState('')
-  const [kaydediliyor, setKaydediliyor] = useState(false)
-  const [hata, setHata] = useState('')
-
-  useEffect(() => {
-    besinleriGetir()
-      .then(setBesinler)
-      .catch(() => setHata('Kayıtlar okunamadı. Uygulamayı kapatıp yeniden aç.'))
-  }, [])
-
-  async function kaydet(olay: FormEvent) {
-    olay.preventDefault()
-    const temizAd = ad.trim()
-    if (!temizAd || kaydediliyor) return
-
-    setKaydediliyor(true)
-    setHata('')
-    try {
-      await besinEkle(temizAd)
-      setAd('')
-      setBesinler(await besinleriGetir())
-    } catch {
-      setHata('Kaydedilemedi. Yeniden dene.')
-    } finally {
-      setKaydediliyor(false)
-    }
-  }
+  // Bugün ekranı gelene kadar uygulama Besinler sekmesiyle açılır.
+  const [acikSekme, setAcikSekme] = useState<Sekme>('besinler')
 
   return (
     <div className="uygulama">
-      <main>
-        <h1>Besinler</h1>
-        {besinler?.length === 0 && <p className="bos">Henüz besin yok. İlkini aşağıya yaz.</p>}
-        {besinler && besinler.length > 0 && (
-          <ul>
-            {besinler.map((besin) => (
-              <li key={besin.id}>{besin.ad}</li>
-            ))}
-          </ul>
-        )}
-      </main>
+      {/* Ekranlar gizlenir ama kapanmaz; sekme değişince arama yazısı kaybolmaz. */}
+      {SEKMELER.map((sekme) => (
+        <main key={sekme.kimlik} hidden={sekme.kimlik !== acikSekme}>
+          {sekme.kimlik === 'besinler' ? (
+            <BesinlerEkrani />
+          ) : (
+            <div className="kaydirilan">
+              <h1>{sekme.ad}</h1>
+              <p className="soluk">{sekme.yakinda}</p>
+            </div>
+          )}
+        </main>
+      ))}
 
-      <form onSubmit={kaydet}>
-        {hata && (
-          <p className="hata" role="alert">
-            {hata}
-          </p>
-        )}
-        <label htmlFor="besin-adi">Besin adı</label>
-        <div className="satir">
-          <input
-            id="besin-adi"
-            value={ad}
-            onChange={(olay) => setAd(olay.target.value)}
-            placeholder="Örneğin yulaf"
-            maxLength={80}
-            autoComplete="off"
-            enterKeyHint="done"
-          />
-          <button type="submit" disabled={!ad.trim() || kaydediliyor}>
-            Kaydet
+      <nav className="sekmeler" aria-label="Ana bölümler">
+        {SEKMELER.map((sekme) => (
+          <button
+            key={sekme.kimlik}
+            type="button"
+            aria-current={sekme.kimlik === acikSekme ? 'page' : undefined}
+            onClick={() => setAcikSekme(sekme.kimlik)}
+          >
+            {sekme.ad}
           </button>
-        </div>
-      </form>
+        ))}
+      </nav>
     </div>
   )
 }
