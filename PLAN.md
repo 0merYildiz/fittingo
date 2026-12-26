@@ -37,7 +37,7 @@ Bunlar sorulmadı; yanlış olan varsa ilgili adımdan önce değiştirilir.
 - Günde tek kilo kaydı tutulur; ikincisi öncekinin yerine geçer.
 - Dambılda tek dambılın ağırlığı yazılır.
 - "Geçen sefer", o hareketin bulunduğu son bitmiş antrenmandır.
-- Açık veya koyu renk, telefonun ayarını izler.
+- Açık veya koyu tema Diğer sekmesinden seçilir, başlangıçta telefonun ayarını izler. Seçim telefona özeldir, yedeğe girmez.
 
 ## Ekranlar
 
@@ -46,7 +46,7 @@ Altta, başparmakla erişilen dört sekme:
 1. **Bugün:** kalori ve makro toplamı, hedefe kalan, dört öğün, önceki günlere geçiş. Öğüne ekleme buradan yapılır; favoriler üstte çıkar.
 2. **Besinler:** besinler ve tarifler; arama, ekleme, düzenleme, favori işareti.
 3. **Antrenman:** şablonlar, hareketler, süren antrenman, geçmiş.
-4. **Diğer:** hedef, yedekleme ve geri yükleme.
+4. **Diğer:** tema, hedef, yedekleme ve geri yükleme.
 
 Sonradan: 4. adımda Antrenman sekmesi **Spor** olur ve takvimi alır, 5. adımda **Vücut** sekmesi eklenir. Günlük hedefler Bugün'de durur.
 

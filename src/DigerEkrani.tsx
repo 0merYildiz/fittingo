@@ -2,10 +2,21 @@ import { useEffect, useState } from 'react'
 import { gunYaz } from './gun'
 import { HedefFormu } from './HedefFormu'
 import { kaloriGoster, sayiGoster } from './metin'
+import type { Tema } from './tema'
 import { hedefGetir, type Hedef } from './veritabani'
 import { YedekBolumu } from './YedekBolumu'
 
-export function DigerEkrani({ acik }: { acik: boolean }) {
+const TEMALAR: Record<Tema, string> = { otomatik: 'Otomatik', acik: 'Açık', koyu: 'Koyu' }
+
+export function DigerEkrani({
+  acik,
+  tema,
+  temaSec,
+}: {
+  acik: boolean
+  tema: Tema
+  temaSec: (tema: Tema) => void
+}) {
   // undefined: henüz okunmadı, null: hedef girilmemiş
   const [hedef, setHedef] = useState<Hedef | null>()
   const [formAcik, setFormAcik] = useState(false)
@@ -27,6 +38,21 @@ export function DigerEkrani({ acik }: { acik: boolean }) {
   return (
     <div className="kaydirilan">
       <h1>Diğer</h1>
+      <h2 id="tema-basligi">Görünüm</h2>
+      <div className="secenekler uclu" role="radiogroup" aria-labelledby="tema-basligi">
+        {(Object.keys(TEMALAR) as Tema[]).map((secenek) => (
+          <label key={secenek}>
+            <input
+              type="radio"
+              name="tema"
+              checked={tema === secenek}
+              onChange={() => temaSec(secenek)}
+            />
+            {TEMALAR[secenek]}
+          </label>
+        ))}
+      </div>
+      {tema === 'otomatik' && <p className="soluk">Telefonun açık veya koyu ayarını izler.</p>}
       {hata && (
         <p className="hata" role="alert">
           {hata}

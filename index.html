@@ -4,12 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#ffe3d1" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#212327" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffe3d1" />
     <meta name="apple-mobile-web-app-title" content="Fittingo" />
     <link rel="icon" type="image/png" href="/simge-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>Fittingo</title>
+    <script>
+      // Tema, ekran çizilmeden önce uygulanır; yoksa açılışta bir an yanlış renk görünür.
+      // Asıl tema kodu: src/tema.ts
+      {
+        let tema
+        try {
+          tema = localStorage.getItem('fittingo-tema')
+        } catch {}
+        const koyu =
+          tema === 'koyu' ||
+          (tema !== 'acik' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.tema = koyu ? 'koyu' : 'acik'
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

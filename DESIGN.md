@@ -4,7 +4,7 @@ Seçilen tasarım: **Dolan gün.** Bugün ekranının üst alanı bir bardaktır
 
 ## Renkler
 
-Tema telefonun ayarını izler. Renkler `src/stil.css` içinde değişken olarak bir kez tanımlanır, başka yere renk kodu yazılmaz.
+Tema Diğer sekmesinden seçilir: Otomatik (telefonun ayarını izler), Açık veya Koyu. Renkler `src/stil.css` içinde değişken olarak bir kez tanımlanır, başka yere renk kodu yazılmaz.
 
 | Değişken | Görevi | Açık | Koyu |
 |---|---|---|---|

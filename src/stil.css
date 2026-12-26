@@ -17,7 +17,7 @@
 
 /* Renklerin görevleri ve kuralları: DESIGN.md */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --zemin: #ffffff;
   --alan: #ffe3d1;
   --kart: #fff3ea;
@@ -42,24 +42,24 @@
   color: var(--yazi);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --zemin: #0c0d0e;
-    --alan: #212327;
-    --kart: #191b1e;
-    --sonuk: #3a3d43;
-    --kenar: #757a83;
-    --yazi: #f4f5f6;
-    --soluk: #a8adb4;
-    --vurgu: #ff9a63;
-    --dugme: #f4f5f6;
-    --dugme-yazi: #141517;
-    --hata: #ffb4ab;
-    --hata-yazi: #4a0905;
-    --kahvalti: #f5c03a;
-    --ogle: #f98a52;
-    --ogun-yazi: #141517;
-  }
+/* Hangi temanın geçerli olduğunu tema.ts belirler. */
+:root[data-tema='koyu'] {
+  color-scheme: dark;
+  --zemin: #0c0d0e;
+  --alan: #212327;
+  --kart: #191b1e;
+  --sonuk: #3a3d43;
+  --kenar: #757a83;
+  --yazi: #f4f5f6;
+  --soluk: #a8adb4;
+  --vurgu: #ff9a63;
+  --dugme: #f4f5f6;
+  --dugme-yazi: #141517;
+  --hata: #ffb4ab;
+  --hata-yazi: #4a0905;
+  --kahvalti: #f5c03a;
+  --ogle: #f98a52;
+  --ogun-yazi: #141517;
 }
 
 * {

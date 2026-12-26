@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { AntrenmanEkrani } from './AntrenmanEkrani'
 import { BesinlerEkrani } from './BesinlerEkrani'
 import { BugunEkrani } from './BugunEkrani'
 import { DigerEkrani } from './DigerEkrani'
 import { Ikon } from './Ikon'
+import { useTema } from './tema'
 
 const SEKMELER = [
   { kimlik: 'bugun', ad: 'Bugün' },
@@ -16,14 +17,7 @@ type Sekme = (typeof SEKMELER)[number]['kimlik']
 
 export function App() {
   const [acikSekme, setAcikSekme] = useState<Sekme>('bugun')
-
-  // Telefonun saat ve pil satırı, ekranın en üstündeki renkle birleşsin.
-  useEffect(() => {
-    const renkler = acikSekme === 'bugun' ? ['#ffe3d1', '#212327'] : ['#ffffff', '#0c0d0e']
-    document
-      .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
-      .forEach((etiket, sira) => (etiket.content = renkler[sira]))
-  }, [acikSekme])
+  const { tema, temaSec } = useTema(acikSekme === 'bugun' ? '--alan' : '--zemin')
 
   return (
     <div className="uygulama">
@@ -37,7 +31,7 @@ export function App() {
           ) : sekme.kimlik === 'antrenman' ? (
             <AntrenmanEkrani acik={acikSekme === 'antrenman'} />
           ) : (
-            <DigerEkrani acik={acikSekme === 'diger'} />
+            <DigerEkrani acik={acikSekme === 'diger'} tema={tema} temaSec={temaSec} />
           )}
         </main>
       ))}
