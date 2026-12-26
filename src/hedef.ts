@@ -42,11 +42,14 @@ export function hedefiDenetle(
   return Object.keys(hatalar).length > 0 ? { hatalar } : { degerler }
 }
 
-/** "Hedef 2.200, kalan 650 kcal" gibi, toplam kalorinin altında görünen yazı. */
-export function hedefDurumu(toplamKalori: number, hedefKalori: number): string {
+/** Bardaktaki büyük sayı ve altındaki yazı: "650" ve "kcal kaldı" gibi. */
+export function hedefDurumu(
+  toplamKalori: number,
+  hedefKalori: number | undefined,
+): { sayi: string; yazi: string } {
+  if (hedefKalori === undefined) return { sayi: kaloriGoster(toplamKalori), yazi: 'kcal yendi' }
   const kalan = Math.round(hedefKalori - toplamKalori)
-  const hedef = `Hedef ${kaloriGoster(hedefKalori)}`
-  if (kalan > 0) return `${hedef}, kalan ${kaloriGoster(kalan)} kcal`
-  if (kalan < 0) return `${hedef}, ${kaloriGoster(-kalan)} kcal aştın`
-  return `${hedef} kcal, tamamladın`
+  if (kalan > 0) return { sayi: kaloriGoster(kalan), yazi: 'kcal kaldı' }
+  if (kalan < 0) return { sayi: kaloriGoster(-kalan), yazi: 'kcal fazla' }
+  return { sayi: kaloriGoster(hedefKalori), yazi: 'kcal, hedef tamam' }
 }

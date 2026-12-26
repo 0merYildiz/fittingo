@@ -1,0 +1,97 @@
+# Fittingo tasarımı
+
+Seçilen tasarım: **Dolan gün.** Bugün ekranının üst alanı bir bardaktır; yenen her öğün kendi rengiyle alttan yükselir. Yeni ve değişen her ekran bu kurallara uyar.
+
+## Renkler
+
+Tema telefonun ayarını izler. Renkler `src/stil.css` içinde değişken olarak bir kez tanımlanır, başka yere renk kodu yazılmaz.
+
+| Değişken | Görevi | Açık | Koyu |
+|---|---|---|---|
+| `--zemin` | Sayfa ve sekme çubuğu | `#ffffff` | `#0c0d0e` |
+| `--alan` | Bugün'ün üst alanı, bardağın boş kısmı | `#ffe3d1` | `#212327` |
+| `--kart` | Kartlar | `#fff3ea` | `#191b1e` |
+| `--sonuk` | Boş ikon kutusu, çubukların boş kısmı | `#f6dccd` | `#3a3d43` |
+| `--kenar` | Yazı kutularının kenarı | `#a88373` | `#757a83` |
+| `--yazi` | Yazı, dolu çubuk | `#2b130a` | `#f4f5f6` |
+| `--soluk` | İkinci derece yazı | `#75564a` | `#a8adb4` |
+| `--vurgu` | Etkin sekme, bağlantı, odak çizgisi | `#b23c06` | `#ff9a63` |
+| `--dugme` | Ana düğmenin zemini | `#2b130a` | `#f4f5f6` |
+| `--dugme-yazi` | Ana düğmenin yazısı | `#ffffff` | `#141517` |
+| `--hata` | Hata ve silme | `#b3261e` | `#ffb4ab` |
+
+**Koyu temada kahverengi kullanılmaz.** Zeminler siyah ve nötr gridir; rengi yalnızca öğünler ve vurgu verir.
+
+### Öğün renkleri
+
+| Öğün | Değişken | Açık | Koyu | İkon |
+|---|---|---|---|---|
+| Kahvaltı | `--kahvalti` | `#ffc93c` | `#f5c03a` | Gün doğumu |
+| Öğle | `--ogle` | `#ff8a4c` | `#f98a52` | Güneş |
+| Akşam | `--aksam` | `#8fb8ff` | `#8fb8ff` | Ay |
+| Ara öğün | `--ara` | `#ff9ec0` | `#ff9ec0` | Elma |
+
+- Öğün renginin üstündeki yazı ve ikon iki temada da koyudur (`--ogun-yazi`): açıkta `#2b130a`, koyuda `#141517`.
+- Bu dört renk yalnızca öğünü anlatır; süs, uyarı veya başka bir anlam için kullanılmaz.
+- Öğün hiçbir yerde yalnızca renkle anlatılmaz, yanında ikonu veya adı bulunur.
+
+### Okunurluk
+
+Yazı ile zemini arasındaki kontrast en az 4,5:1, kutu kenarı ve anlamlı ikonlarda en az 3:1 olur. Kapalı düğmeler bunun dışındadır. Tablodaki renkler ölçüldü; bir renk değişirse yeniden ölçülür.
+
+## Yazı
+
+**Nunito**; yüklenemezse iPhone'un kendi yazı tipi. İnternetsiz çalışması için dosyası uygulamanın içinde durur, dışarıdan yüklenmez.
+
+| Kullanım | Boyut | Kalınlık |
+|---|---|---|
+| Bugün'ün büyük sayısı | 62 px | 800 |
+| Ekran başlığı | 28 px (Bugün'de 22 px) | 800 |
+| Kart ve bölüm başlığı | 17 px | 800 |
+| Gövde, düğme, yazı kutusu | 16–17 px | 600; ana düğmede 800 |
+| İkinci derece yazı | 14–15 px | 500–600 |
+| Sekme adı ve en küçük yazı | 13 px | 500; etkin sekmede 700 |
+
+- 13 px'ten küçük yazı yoktur. Yazı kutuları en az 16 px'tir; yoksa iPhone sayfayı kendiliğinden yakınlaştırır.
+- Rakamlar eşit genişliktedir (`tabular-nums`), değişince yerinden oynamaz.
+- Başlıklar cümle düzenindedir: "Ara öğün". Bütünü büyük harf yazılmaz.
+- Sayılar Türkçe yazılır: 1.340 ve 62,5.
+
+## İkonlar
+
+- Kendi çizgi ikonlarımız: 24×24 alan, 2–2,4 px çizgi, yuvarlak uç, içi boş. Rengini yazıdan alır.
+- Emoji ve ikon kütüphanesi kullanılmaz.
+- Sekmede 23 px, öğün kutusunda 24 px, düğmede 22 px.
+- Yalnızca ikon olan düğmenin ekran okuyucu için adı olur: "Kahvaltı için ekle".
+
+## Ölçüler ve parçalar
+
+- Sayfanın yan boşluğu 16–20 px, kartların arası 9 px.
+- Dokunulan her şey en az 44×44 px'tir.
+- Köşeler: üst alanın altı 36 px, kart 20 px, ikon kutusu 14 px, yazı kutusu 12 px; düğmeler tam yuvarlak.
+- Gölge ve renk geçişi yoktur; parçaları renk alanları ayırır.
+- **Kart:** solda renkli ikon kutusu, ortada ad ve ayrıntı, sağda yuvarlak **+** düğmesi. Ayrıntı sığmazsa üç noktayla kesilir.
+- **Ana düğme** dolu, ikinci derece düğme 2 px çerçevelidir. Ekranda tek ana düğme bulunur; kartlardaki **+** düğmeleri ayrıdır.
+- Formlarda düğmeler altta, başparmağın yanında durur.
+
+## Bardak
+
+- Boş üst alan hedefi, kesikli çizgi hedef çizgisini gösterir. Her öğünün yüksekliği `öğünün kalorisi ÷ hedef` kadardır.
+- Alttan yukarı sıra sabittir: kahvaltı, öğle, akşam, ara öğün. Boş öğün katman oluşturmaz.
+- Katmanların üstü hafif dalgalıdır. İkon katmana sığmıyorsa çizilmez.
+
+| Durum | Büyük sayı | Bardak |
+|---|---|---|
+| Hedefin altında | "1.060 kcal kaldı" | Çizginin altında |
+| Hedef aşıldı | "120 kcal fazla" | Çizgiyi aşar, ekranın üstünden taşmaz |
+| Hedef yok | "1.340 kcal yendi" | Çizgi yok; katmanlar yalnızca öğünlerin payını gösterir, altta "Günlük hedef gir" düğmesi |
+| Hiç kayıt yok | Hedefin tamamı | Boş |
+
+- Çizginin altında, sağda hedef ve yenen toplam yazar. Kendi zemini vardır, dalga gelince de okunur.
+- Aşma bir uyarı veya hata değildir; kırmızı kullanılmaz.
+- Dalga büyük sayının arkasına yükseldiğinde, sayının dalga üstünde kalan kısmı `--ogun-yazi` rengine döner. Koyu temada bu şarttır.
+- Yemek eklenince dalga kısa ve yumuşak biçimde yükselir. iPhone'da "Hareketi Azalt" açıksa doğrudan yeni yerinde görünür.
+
+## Sekmeler
+
+Altta en çok beş sekme: Bugün, Besinler, Spor, Vücut, Diğer. Spor ve Vücut kendi adımlarında eklenir; o zamana kadar bugünkü dört sekme kalır. Etkin sekme vurgu rengi ve kalın yazıyla gösterilir.

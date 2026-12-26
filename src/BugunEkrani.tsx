@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Bardak } from './BardakCizimi'
+import type { OgunKalorileri } from './bardak'
 import { gunEkle, gunTarihi, gunYaz } from './gun'
-import { hedefDurumu } from './hedef'
 import { HedefFormu } from './HedefFormu'
 import { degerleriTopla } from './hesap'
-import { kaloriGoster, sayiGoster } from './metin'
-import { miktarYazisi } from './MiktarFormu'
+import { Ikon } from './Ikon'
+import { sayiGoster } from './metin'
 import { OgunDuzenle, OgunEkle } from './OgunFormu'
+import { OgunKarti } from './OgunKarti'
 import {
   hedefGetir,
   ogunKayitlariniGetir,
@@ -86,108 +88,69 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
 
   return (
     <>
-      <header className="ust gun-secimi">
-        <button type="button" aria-label="Önceki gün" onClick={() => gunSec(gunEkle(gun, -1))}>
-          ‹
-        </button>
-        <div>
-          <h1>{baslik}</h1>
-          <p className="soluk">{gunTarihi(gun, bugun)}</p>
-        </div>
-        <button
-          type="button"
-          aria-label="Sonraki gün"
-          disabled={gun >= bugun}
-          onClick={() => gunSec(gunEkle(gun, 1))}
-        >
-          ›
-        </button>
-      </header>
+      <div className="kaydirilan bugun">
+        <section className="gun-alani" aria-label="Günün toplamı">
+          <header className="gun-secimi">
+            <button type="button" aria-label="Önceki gün" onClick={() => gunSec(gunEkle(gun, -1))}>
+              <Ikon ad="sol" />
+            </button>
+            <div>
+              <h1>{baslik}</h1>
+              <p>{gunTarihi(gun, bugun)}</p>
+            </div>
+            <button
+              type="button"
+              aria-label="Sonraki gün"
+              disabled={gun >= bugun}
+              onClick={() => gunSec(gunEkle(gun, 1))}
+            >
+              <Ikon ad="sag" />
+            </button>
+          </header>
+          {/* Gün değişirken bardak boşalıp dolmasın diye okunana kadar önceki gün durur. */}
+          {okunan && (
+            <Bardak
+              kaloriler={ogunKalorileri(okunan.kayitlar)}
+              hedefKalori={okunan.hedef?.kalori}
+            />
+          )}
+        </section>
 
-      <div className="kaydirilan">
-        {hata && (
-          <p className="hata" role="alert">
-            {hata}
-          </p>
-        )}
-        {gun !== bugun && (
-          <button type="button" className="ikincil" onClick={() => gunSec(bugun)}>
-            Bugüne dön
-          </button>
-        )}
-
-        {toplam && (
-          <section className="gun-toplami" aria-label="Günün toplamı">
-            <p className="gun-kalorisi">
-              <strong>{kaloriGoster(toplam.kalori)}</strong> kcal
+        <div className="gun-icerigi">
+          {hata && (
+            <p className="hata" role="alert">
+              {hata}
             </p>
-            {hedef ? (
-              <p className="hedef-durumu">{hedefDurumu(toplam.kalori, hedef.kalori)}</p>
-            ) : (
-              gun === bugun && (
-                <button
-                  type="button"
-                  className="hedef-gir"
-                  onClick={() => setForm({ tur: 'hedef' })}
-                >
-                  Günlük hedef gir
-                </button>
-              )
-            )}
+          )}
+          {toplam && (
             <dl className="makrolar">
-              <div>
-                <dt>Protein</dt>
-                <dd>{makroYazisi(toplam.protein, hedef?.protein)}</dd>
-              </div>
-              <div>
-                <dt>Karbonhidrat</dt>
-                <dd>{makroYazisi(toplam.karbonhidrat, hedef?.karbonhidrat)}</dd>
-              </div>
-              <div>
-                <dt>Yağ</dt>
-                <dd>{makroYazisi(toplam.yag, hedef?.yag)}</dd>
-              </div>
+              <Makro ad="Protein" yenen={toplam.protein} hedef={hedef?.protein} />
+              <Makro ad="Karbonhidrat" yenen={toplam.karbonhidrat} hedef={hedef?.karbonhidrat} />
+              <Makro ad="Yağ" yenen={toplam.yag} hedef={hedef?.yag} />
             </dl>
-          </section>
-        )}
-
-        {kayitlar &&
-          OGUNLER.map((ogun) => {
-            const ogundekiler = kayitlar.filter((kayit) => kayit.ogun === ogun.tur)
-            const kalori = degerleriTopla(ogundekiler.map((kayit) => kayit.toplam)).kalori
-            return (
-              <section key={ogun.tur} className="ogun" aria-label={ogun.ad}>
-                <div className="ogun-basligi">
-                  <h2>{ogun.ad}</h2>
-                  {ogundekiler.length > 0 && <span>{kaloriGoster(kalori)} kcal</span>}
-                  <button
-                    type="button"
-                    aria-label={`${ogun.ad} için ekle`}
-                    onClick={() => setForm({ tur: 'ekle', gun, ogun })}
-                  >
-                    Ekle
-                  </button>
-                </div>
-                <ul>
-                  {ogundekiler.map((kayit) => (
-                    <li key={kayit.id}>
-                      <button
-                        type="button"
-                        className="ogun-kaydi"
-                        onClick={() => setForm({ tur: 'duzenle', kayit })}
-                      >
-                        <span>
-                          <span className="besin-adi">{kayit.kopya.ad}</span>
-                          <span className="soluk">{miktarYazisi(kayit.kopya, kayit.miktar)}</span>
-                        </span>
-                        <span>{kaloriGoster(kayit.toplam.kalori)} kcal</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )
-          })}
+          )}
+          {gun !== bugun && (
+            <button type="button" className="ikincil" onClick={() => gunSec(bugun)}>
+              Bugüne dön
+            </button>
+          )}
+          {kayitlar && !hedef && gun === bugun && (
+            <button type="button" className="ikincil" onClick={() => setForm({ tur: 'hedef' })}>
+              Günlük hedef gir
+            </button>
+          )}
+          {kayitlar &&
+            OGUNLER.map((ogun) => (
+              <OgunKarti
+                key={gun + ogun.tur}
+                tur={ogun.tur}
+                ad={ogun.ad}
+                kayitlar={kayitlar.filter((kayit) => kayit.ogun === ogun.tur)}
+                ekle={() => setForm({ tur: 'ekle', gun, ogun })}
+                duzenle={(kayit) => setForm({ tur: 'duzenle', kayit })}
+              />
+            ))}
+        </div>
       </div>
 
       {form?.tur === 'ekle' && (
@@ -209,7 +172,31 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
   )
 }
 
-/** "85 / 150 g"; hedef yoksa yalnızca "85 g" */
-function makroYazisi(yenen: number, hedef: number | undefined): string {
-  return hedef === undefined ? `${sayiGoster(yenen)} g` : `${sayiGoster(yenen)} / ${sayiGoster(hedef)} g`
+function ogunKalorileri(kayitlar: OgunKaydi[]): OgunKalorileri {
+  const kalori = (tur: OgunTuru) =>
+    degerleriTopla(kayitlar.filter((kayit) => kayit.ogun === tur).map((kayit) => kayit.toplam)).kalori
+  return {
+    kahvalti: kalori('kahvalti'),
+    ogle: kalori('ogle'),
+    aksam: kalori('aksam'),
+    ara: kalori('ara'),
+  }
+}
+
+/** "85 / 150 g" ve çubuğu; hedef yoksa yalnızca "85 g" */
+function Makro({ ad, yenen, hedef }: { ad: string; yenen: number; hedef: number | undefined }) {
+  return (
+    <div>
+      <dt>{ad}</dt>
+      <dd>
+        <strong>{sayiGoster(yenen)}</strong>
+        {hedef === undefined ? ' g' : ` / ${sayiGoster(hedef)} g`}
+        {hedef !== undefined && (
+          <span className="cubuk">
+            <span style={{ width: `${Math.min(100, (yenen / hedef) * 100)}%` }} />
+          </span>
+        )}
+      </dd>
+    </div>
+  )
 }

@@ -24,10 +24,11 @@ test('boş, eksi, bozuk ve çok büyük hedef reddedilir', () => {
 })
 
 test('kalan, aşılan ve tamamlanan hedef doğru yazılır', () => {
-  expect(hedefDurumu(0, 2200)).toBe('Hedef 2.200, kalan 2.200 kcal')
-  expect(hedefDurumu(1550, 2200)).toBe('Hedef 2.200, kalan 650 kcal')
-  expect(hedefDurumu(2320, 2200)).toBe('Hedef 2.200, 120 kcal aştın')
-  expect(hedefDurumu(2200, 2200)).toBe('Hedef 2.200 kcal, tamamladın')
-  // Yarım kaloriden küçük fark "0 kcal aştın" diye görünmez.
-  expect(hedefDurumu(2200.3, 2200)).toBe('Hedef 2.200 kcal, tamamladın')
+  expect(hedefDurumu(0, 2200)).toEqual({ sayi: '2.200', yazi: 'kcal kaldı' })
+  expect(hedefDurumu(1550, 2200)).toEqual({ sayi: '650', yazi: 'kcal kaldı' })
+  expect(hedefDurumu(2320, 2200)).toEqual({ sayi: '120', yazi: 'kcal fazla' })
+  expect(hedefDurumu(2200, 2200)).toEqual({ sayi: '2.200', yazi: 'kcal, hedef tamam' })
+  // Yarım kaloriden küçük fark "0 kcal fazla" diye görünmez.
+  expect(hedefDurumu(2200.3, 2200)).toEqual({ sayi: '2.200', yazi: 'kcal, hedef tamam' })
+  expect(hedefDurumu(1550, undefined)).toEqual({ sayi: '1.550', yazi: 'kcal yendi' })
 })
