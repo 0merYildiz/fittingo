@@ -193,6 +193,8 @@ test('dördüncü sürümdeki besin, öğün ve hedefler korunur', async () => {
     ],
     tarifler: [],
     ogunKayitlari: [kayit],
+    hareketler: [],
+    sablonlar: [],
     hedefler: [hedef],
   })
 })
@@ -247,6 +249,8 @@ test('beşinci sürümdeki besin, öğün ve hedefler korunur', async () => {
     besinler: [besin],
     tarifler: [],
     ogunKayitlari: [kayit],
+    hareketler: [],
+    sablonlar: [],
     hedefler: [hedef],
   })
 })
@@ -285,4 +289,80 @@ test('tarif kalıcıdır; değişse ve silinse de eski öğün kaydı aynı kal�
   await vt.tarifSil(tarif!.id)
   expect(await vt.tarifleriGetir()).toEqual([])
   expect(await vt.ogunKayitlariniGetir('2026-12-27')).toEqual(onceki)
+})
+
+test('altıncı sürümdeki besin, tarif, öğün ve hedefler korunur', async () => {
+  // Hareketlerden önce yayınlanan sürümün veritabanı birebir böyleydi.
+  const eski = await openDB('fittingo', 6, {
+    upgrade(db) {
+      db.createObjectStore('besinler', { keyPath: 'id' })
+      db.createObjectStore('ogunKayitlari', { keyPath: 'id' }).createIndex('gun', 'gun')
+      db.createObjectStore('hedefler', { keyPath: 'baslangic' })
+      db.createObjectStore('tarifler', { keyPath: 'id' })
+    },
+  })
+  const besin = { ...yulaf, id: 'a', favori: true }
+  const tarif = {
+    id: 't',
+    ad: 'Lapa',
+    malzemeler: [{ besinId: 'a', kopya: yulaf, miktar: { tur: 'birim', sayi: 80 } }],
+    porsiyonSayisi: 2,
+    pismisAgirlik: 400,
+    favori: true,
+  }
+  const kayit = {
+    id: 'k',
+    eklenme: 1,
+    gun: '2026-12-27',
+    ogun: 'ara',
+    besinId: 't',
+    kopya: { ad: 'Lapa', porsiyonDegerleri: yulaf.degerler, porsiyonAgirligi: 200 },
+    miktar: { tur: 'porsiyon', sayi: 1 },
+    toplam: yulaf.degerler,
+  }
+  const hedef = { baslangic: '2026-12-24', kalori: 2200, protein: 150, karbonhidrat: 220, yag: 70 }
+  await eski.add('besinler', besin)
+  await eski.add('tarifler', tarif)
+  await eski.add('ogunKayitlari', kayit)
+  await eski.add('hedefler', hedef)
+  eski.close()
+
+  const vt = await import('./veritabani')
+  expect(await vt.tumVerileriGetir()).toEqual({
+    besinler: [besin],
+    tarifler: [tarif],
+    ogunKayitlari: [kayit],
+    hareketler: [],
+    sablonlar: [],
+    hedefler: [hedef],
+  })
+})
+
+test('şablon sırası kalıcıdır; hareket silinince yalnızca onu içeren şablonlar değişir', async () => {
+  const vt = await import('./veritabani')
+  const bench = await vt.hareketEkle({ ad: 'Bench press', tur: 'agirlikli' })
+  const sinav = await vt.hareketEkle({ ad: 'Şınav', tur: 'vucut' })
+  const barfiks = await vt.hareketEkle({ ad: 'Barfiks', tur: 'vucut' })
+  await vt.sablonEkle({ ad: 'İtiş', hareketler: [sinav, bench] })
+  await vt.sablonEkle({ ad: 'Çekiş', hareketler: [barfiks] })
+  await vt.sablonEkle({ ad: 'Yalnız şınav', hareketler: [sinav] })
+
+  vi.resetModules()
+  const sonra = await import('./veritabani')
+  const [cekis, itis, yalniz] = await sonra.sablonlariGetir()
+  expect(itis!.hareketler).toEqual([sinav, bench])
+  await sonra.sablonGuncelle({ ...itis!, hareketler: [bench, sinav] })
+  await sonra.hareketGuncelle({ id: bench, ad: 'Göğüs press', tur: 'agirlikli' })
+
+  await sonra.hareketSil(sinav)
+  expect((await sonra.hareketleriGetir()).map((h) => h.ad)).toEqual(['Barfiks', 'Göğüs press'])
+  expect(await sonra.sablonlariGetir()).toEqual([
+    cekis,
+    { ...itis, hareketler: [bench] },
+    { ...yalniz, hareketler: [] },
+  ])
+
+  await sonra.sablonSil(itis!.id)
+  expect(await sonra.sablonlariGetir()).toHaveLength(2)
+  expect(await sonra.hareketleriGetir()).toHaveLength(2)
 })

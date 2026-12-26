@@ -515,3 +515,59 @@ dd {
 button[aria-invalid] {
   border-color: var(--hata);
 }
+
+/* Antrenman */
+.hareket,
+.sirali li {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.hareket {
+  padding: 0.7rem 0;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+}
+
+.hareket > :first-child,
+.sirali li > :first-child {
+  display: grid;
+  flex: 1;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.isaret {
+  padding: 0 0.5rem;
+  color: var(--vurgu);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.sirali {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.sirali li {
+  padding: 0.4rem 0;
+}
+
+.sirali button {
+  flex: none;
+  width: 2.9rem;
+  padding: 0;
+  background: none;
+  color: var(--vurgu);
+  font-size: 1.375rem;
+}
+
+.sirali .cikar {
+  margin-right: -0.75rem;
+  color: var(--hata);
+  font-size: 1.125rem;
+}

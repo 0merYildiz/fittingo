@@ -24,7 +24,7 @@ export function kaloriGoster(kalori: number): string {
 }
 
 /** Büyük-küçük harf ve Türkçe harf farkını kaldırır: "Çilek" ile "cilek" eşleşir. */
-function sadelestir(yazi: string): string {
+export function sadelestir(yazi: string): string {
   return yazi
     .toLocaleLowerCase('tr')
     .normalize('NFD')

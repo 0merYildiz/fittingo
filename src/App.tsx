@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { AntrenmanEkrani } from './AntrenmanEkrani'
 import { BesinlerEkrani } from './BesinlerEkrani'
 import { BugunEkrani } from './BugunEkrani'
 import { DigerEkrani } from './DigerEkrani'
@@ -6,7 +7,7 @@ import { DigerEkrani } from './DigerEkrani'
 const SEKMELER = [
   { kimlik: 'bugun', ad: 'Bugün' },
   { kimlik: 'besinler', ad: 'Besinler' },
-  { kimlik: 'antrenman', ad: 'Antrenman', yakinda: 'Şablonlar ve antrenman kaydı burada olacak.' },
+  { kimlik: 'antrenman', ad: 'Antrenman' },
   { kimlik: 'diger', ad: 'Diğer' },
 ] as const
 
@@ -24,13 +25,10 @@ export function App() {
             <BugunEkrani acik={acikSekme === 'bugun'} />
           ) : sekme.kimlik === 'besinler' ? (
             <BesinlerEkrani acik={acikSekme === 'besinler'} />
-          ) : sekme.kimlik === 'diger' ? (
-            <DigerEkrani acik={acikSekme === 'diger'} />
+          ) : sekme.kimlik === 'antrenman' ? (
+            <AntrenmanEkrani acik={acikSekme === 'antrenman'} />
           ) : (
-            <div className="kaydirilan">
-              <h1>{sekme.ad}</h1>
-              <p className="soluk">{sekme.yakinda}</p>
-            </div>
+            <DigerEkrani acik={acikSekme === 'diger'} />
           )}
         </main>
       ))}

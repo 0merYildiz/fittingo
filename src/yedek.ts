@@ -98,6 +98,23 @@ function ogunKaydiMi(x: unknown): boolean {
 
 const hedefMi = (x: unknown) => nesneMi(x) && gunMu(x.baslangic) && degerlerMi(x)
 
+const hareketMi = (x: unknown) =>
+  nesneMi(x) && yaziMi(x.id) && yaziMi(x.ad) && (x.tur === 'agirlikli' || x.tur === 'vucut')
+
+/** Şablondaki hareketler yedekte bulunmalı ve tekrarlanmamalı. */
+function sablonlarMi(sablonlar: unknown, hareketler: unknown): boolean {
+  if (!tabloMu(hareketler, hareketMi, 'id')) return false
+  const idler = new Set((hareketler as Nesne[]).map((hareket) => hareket.id))
+  const sablonMu = (x: unknown) =>
+    nesneMi(x) &&
+    yaziMi(x.id) &&
+    yaziMi(x.ad) &&
+    Array.isArray(x.hareketler) &&
+    x.hareketler.every((id) => idler.has(id)) &&
+    new Set(x.hareketler).size === x.hareketler.length
+  return tabloMu(sablonlar, sablonMu, 'id')
+}
+
 /** Tablodaki her kayıt geçerli ve anahtarları birbirinden farklı olmalı. */
 function tabloMu(tablo: unknown, kayitMi: (x: unknown) => boolean, anahtar: string): boolean {
   return (
@@ -110,12 +127,16 @@ function tabloMu(tablo: unknown, kayitMi: (x: unknown) => boolean, anahtar: stri
 /** Eski sürümde alınmış yedeği bugünkü yapıya çevirir; veritabanındaki geçişlerin karşılığıdır. */
 function bugunkuYapiyaCevir(veriler: unknown, surum: unknown): unknown {
   if (!nesneMi(veriler) || typeof surum !== 'number') return veriler
-  let { besinler, tarifler } = veriler
+  let { besinler, tarifler, hareketler, sablonlar } = veriler
   if (surum < 5 && Array.isArray(besinler)) {
     besinler = besinler.map((besin) => (nesneMi(besin) ? { ...besin, favori: false } : besin))
   }
   if (surum < 6) tarifler = []
-  return { ...veriler, besinler, tarifler }
+  if (surum < 7) {
+    hareketler = []
+    sablonlar = []
+  }
+  return { ...veriler, besinler, tarifler, hareketler, sablonlar }
 }
 
 /** Dosyayı veritabanına dokunmadan denetler. */
@@ -145,12 +166,19 @@ export function yedegiOku(icerik: string): { yedek: Yedek } | { hata: string } {
     tabloMu(veriler.besinler, besinMi, 'id') &&
     tabloMu(veriler.tarifler, tarifMi, 'id') &&
     tabloMu(veriler.ogunKayitlari, ogunKaydiMi, 'id') &&
+    sablonlarMi(veriler.sablonlar, veriler.hareketler) &&
     tabloMu(veriler.hedefler, hedefMi, 'baslangic')
   if (!gecerli) return { hata: 'Yedekte eksik veya hatalı kayıt var, bu yüzden yüklenmedi.' }
   return { yedek: { ...x, veriler } as unknown as Yedek }
 }
 
 export function veriOzeti(veriler: TumVeriler): string {
-  const { besinler, tarifler, ogunKayitlari, hedefler } = veriler
-  return `${besinler.length} besin, ${tarifler.length} tarif, ${ogunKayitlari.length} öğün kaydı, ${hedefler.length} hedef`
+  return [
+    `${veriler.besinler.length} besin`,
+    `${veriler.tarifler.length} tarif`,
+    `${veriler.ogunKayitlari.length} öğün kaydı`,
+    `${veriler.hedefler.length} hedef`,
+    `${veriler.hareketler.length} hareket`,
+    `${veriler.sablonlar.length} şablon`,
+  ].join(', ')
 }

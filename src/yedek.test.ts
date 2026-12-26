@@ -45,6 +45,14 @@ function ornek(): TumVeriler {
         toplam: degerler,
       },
     ],
+    hareketler: [
+      { id: 'h1', ad: 'Bench press', tur: 'agirlikli' },
+      { id: 'h2', ad: 'Şınav', tur: 'vucut' },
+    ],
+    sablonlar: [
+      { id: 's1', ad: 'İtiş günü', hareketler: ['h2', 'h1'] },
+      { id: 's2', ad: 'Boş kalan', hareketler: [] },
+    ],
     hedefler: [{ baslangic: '2026-12-24', kalori: 2200, protein: 150, karbonhidrat: 220, yag: 70 }],
   } satisfies TumVeriler)
 }
@@ -79,7 +87,14 @@ test('yedek, boş uygulamaya yüklenince bütün kayıtlar birebir döner', asyn
   globalThis.indexedDB = new IDBFactory()
   vi.resetModules()
   const yeni = await yukle()
-  const bos = { besinler: [], tarifler: [], ogunKayitlari: [], hedefler: [] }
+  const bos = {
+    besinler: [],
+    tarifler: [],
+    ogunKayitlari: [],
+    hareketler: [],
+    sablonlar: [],
+    hedefler: [],
+  }
   expect(await yeni.vt.tumVerileriGetir()).toEqual(bos)
   const sonuc = yeni.y.yedegiOku(icerik)
   if ('hata' in sonuc) throw new Error(sonuc.hata)
@@ -148,41 +163,59 @@ test('tek hatalı kayıt bile yedeğin tamamını reddettirir', async () => {
     // Ağırlığı bilinmeyen tarif gramla yenmiş olamaz.
     (d) => (d.veriler.ogunKayitlari[1].miktar.tur = 'birim'),
     (d) => (d.veriler.ogunKayitlari[1].kopya.porsiyonAgirligi = 0),
+    (d) => delete d.veriler.hareketler,
+    (d) => delete d.veriler.sablonlar,
+    (d) => (d.veriler.hareketler[0].tur = 'kardiyo'),
+    (d) => (d.veriler.hareketler[0].ad = ''),
+    // Şablondaki hareket yedekte yok.
+    (d) => d.veriler.hareketler.pop(),
+    (d) => (d.veriler.sablonlar[0].hareketler = ['h1', 'h1']),
   ]
   for (const boz of bozmalar) expect(await hataVer(boz), boz.toString()).toContain('hatalı kayıt')
 })
 
-test('favorilerden önce alınmış yedek yüklenir, besinler yıldızsız gelir', async () => {
+/** Önceki bir sürümün yazdığı dosyayı yükler; sonradan eklenen her şey dosyadan çıkarılır. */
+async function eskiYedegiYukle(surum: number, eskit: (veriler: any) => void) {
   const { vt, y } = await yukle()
   const eski = JSON.parse(y.yedekOlustur(ornek(), simdi).icerik)
-  // Önceki sürümün yazdığı dosya birebir böyleydi.
-  eski.surum = 4
-  delete eski.veriler.tarifler
-  eski.veriler.ogunKayitlari.pop()
-  for (const besin of eski.veriler.besinler) delete besin.favori
-
+  eski.surum = surum
+  eskit(eski.veriler)
   const sonuc = y.yedegiOku(JSON.stringify(eski))
   if ('hata' in sonuc) throw new Error(sonuc.hata)
   await vt.verileriDegistir(sonuc.yedek.veriler)
-  const beklenen = ornek()
+  return vt.tumVerileriGetir()
+}
+
+test('favorilerden önce alınmış yedek yüklenir, besinler yıldızsız gelir', async () => {
+  const yuklenen = await eskiYedegiYukle(4, (veriler) => {
+    delete veriler.tarifler
+    delete veriler.hareketler
+    delete veriler.sablonlar
+    veriler.ogunKayitlari.pop()
+    for (const besin of veriler.besinler) delete besin.favori
+  })
+  const beklenen = { ...ornek(), tarifler: [], hareketler: [], sablonlar: [] }
   for (const besin of beklenen.besinler) besin.favori = false
-  beklenen.tarifler = []
   beklenen.ogunKayitlari.pop()
-  expect(await vt.tumVerileriGetir()).toEqual(beklenen)
+  expect(yuklenen).toEqual(beklenen)
 })
 
 test('tariflerden önce alınmış yedek yıldızlarıyla birlikte yüklenir', async () => {
-  const { vt, y } = await yukle()
-  const eski = JSON.parse(y.yedekOlustur(ornek(), simdi).icerik)
-  // Önceki sürümün yazdığı dosya birebir böyleydi.
-  eski.surum = 5
-  delete eski.veriler.tarifler
-  eski.veriler.ogunKayitlari.pop()
-
-  const sonuc = y.yedegiOku(JSON.stringify(eski))
-  if ('hata' in sonuc) throw new Error(sonuc.hata)
-  await vt.verileriDegistir(sonuc.yedek.veriler)
-  const beklenen = { ...ornek(), tarifler: [] }
+  const yuklenen = await eskiYedegiYukle(5, (veriler) => {
+    delete veriler.tarifler
+    delete veriler.hareketler
+    delete veriler.sablonlar
+    veriler.ogunKayitlari.pop()
+  })
+  const beklenen = { ...ornek(), tarifler: [], hareketler: [], sablonlar: [] }
   beklenen.ogunKayitlari.pop()
-  expect(await vt.tumVerileriGetir()).toEqual(beklenen)
+  expect(yuklenen).toEqual(beklenen)
+})
+
+test('hareketlerden önce alınmış yedek tarifleriyle birlikte yüklenir', async () => {
+  const yuklenen = await eskiYedegiYukle(6, (veriler) => {
+    delete veriler.hareketler
+    delete veriler.sablonlar
+  })
+  expect(yuklenen).toEqual({ ...ornek(), hareketler: [], sablonlar: [] })
 })
