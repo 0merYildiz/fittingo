@@ -6,10 +6,8 @@ import {
   TUR_ADLARI,
   type SablonHatalari,
 } from './antrenman'
-import { AramaKutusu } from './BesinListesi'
 import { FormAlti, useFormIslemi } from './FormAlti'
-import { HareketFormu } from './HareketFormu'
-import { HareketListesi } from './HareketListesi'
+import { HareketSecimi } from './HareketSecimi'
 import { Pencere } from './Pencere'
 import {
   sablonEkle,
@@ -192,70 +190,6 @@ export function SablonFormu(ozellikler: Ozellikler) {
           }
           hareketEklendi={hareketEklendi}
           kapat={() => setSeciliyor(false)}
-        />
-      )}
-    </>
-  )
-}
-
-interface SecimOzellikleri {
-  hareketler: Hareket[]
-  secililer: string[]
-  /** Seçili değilse ekler, seçiliyse çıkarır. */
-  degistir: (id: string) => void
-  hareketEklendi: () => Promise<void>
-  kapat: () => void
-}
-
-/** Şablona girecek hareketler art arda işaretlenir. */
-function HareketSecimi({
-  hareketler,
-  secililer,
-  degistir,
-  hareketEklendi,
-  kapat,
-}: SecimOzellikleri) {
-  const [arama, setArama] = useState('')
-  const [yeni, setYeni] = useState(false)
-
-  return (
-    <>
-      <Pencere baslikKimligi="hareket-secme-basligi" vazgec={kapat}>
-        <div className="pencere-ici">
-          <header className="ust">
-            <h1 id="hareket-secme-basligi">Hareket seç</h1>
-            <AramaKutusu arama={arama} degistir={setArama} yazi="Hareket ara" />
-          </header>
-          <div className="kaydirilan">
-            <HareketListesi
-              hareketler={hareketler}
-              arama={arama}
-              secililer={secililer}
-              sec={(hareket) => degistir(hareket.id)}
-            />
-          </div>
-          <div className="alt-islem alt-kenar ikili">
-            <button type="button" className="ikincil" onClick={() => setYeni(true)}>
-              Yeni hareket
-            </button>
-            <button type="button" className="ana-dugme" onClick={kapat}>
-              Tamam ({secililer.length})
-            </button>
-          </div>
-        </div>
-      </Pencere>
-      {yeni && (
-        <HareketFormu
-          hareket={null}
-          hareketler={hareketler}
-          sablonlar={[]}
-          kapat={() => setYeni(false)}
-          degisti={(id) => {
-            // Şablon hazırlarken eklenen hareket işaretli gelir.
-            void hareketEklendi().then(() => degistir(id))
-            setArama('')
-            setYeni(false)
-          }}
         />
       )}
     </>

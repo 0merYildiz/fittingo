@@ -195,6 +195,7 @@ test('dördüncü sürümdeki besin, öğün ve hedefler korunur', async () => {
     ogunKayitlari: [kayit],
     hareketler: [],
     sablonlar: [],
+    antrenmanlar: [],
     hedefler: [hedef],
   })
 })
@@ -251,6 +252,7 @@ test('beşinci sürümdeki besin, öğün ve hedefler korunur', async () => {
     ogunKayitlari: [kayit],
     hareketler: [],
     sablonlar: [],
+    antrenmanlar: [],
     hedefler: [hedef],
   })
 })
@@ -334,6 +336,7 @@ test('altıncı sürümdeki besin, tarif, öğün ve hedefler korunur', async ()
     ogunKayitlari: [kayit],
     hareketler: [],
     sablonlar: [],
+    antrenmanlar: [],
     hedefler: [hedef],
   })
 })
@@ -365,4 +368,102 @@ test('şablon sırası kalıcıdır; hareket silinince yalnızca onu içeren şa
   await sonra.sablonSil(itis!.id)
   expect(await sonra.sablonlariGetir()).toHaveLength(2)
   expect(await sonra.hareketleriGetir()).toHaveLength(2)
+})
+
+test('yedinci sürümdeki bütün kayıtlar korunur', async () => {
+  // Antrenman kaydından önce yayınlanan sürümün veritabanı birebir böyleydi.
+  const eski = await openDB('fittingo', 7, {
+    upgrade(db) {
+      db.createObjectStore('besinler', { keyPath: 'id' })
+      db.createObjectStore('ogunKayitlari', { keyPath: 'id' }).createIndex('gun', 'gun')
+      db.createObjectStore('hedefler', { keyPath: 'baslangic' })
+      for (const ad of ['tarifler', 'hareketler', 'sablonlar']) {
+        db.createObjectStore(ad, { keyPath: 'id' })
+      }
+    },
+  })
+  const veriler = {
+    besinler: [{ ...yulaf, id: 'a', favori: true }],
+    tarifler: [
+      {
+        id: 't',
+        ad: 'Lapa',
+        malzemeler: [{ besinId: 'a', kopya: yulaf, miktar: { tur: 'birim', sayi: 80 } }],
+        porsiyonSayisi: 2,
+        pismisAgirlik: null,
+        favori: false,
+      },
+    ],
+    ogunKayitlari: [
+      {
+        id: 'k',
+        eklenme: 1,
+        gun: '2026-12-27',
+        ogun: 'ara',
+        besinId: 'a',
+        kopya: yulaf,
+        miktar: { tur: 'birim', sayi: 100 },
+        toplam: yulaf.degerler,
+      },
+    ],
+    hareketler: [{ id: 'h', ad: 'Bench press', tur: 'agirlikli' }],
+    sablonlar: [{ id: 's', ad: 'İtiş günü', hareketler: ['h'] }],
+    hedefler: [{ baslangic: '2026-12-24', kalori: 2200, protein: 150, karbonhidrat: 220, yag: 70 }],
+  }
+  for (const [tablo, kayitlar] of Object.entries(veriler)) {
+    for (const kayit of kayitlar) await eski.add(tablo, kayit)
+  }
+  eski.close()
+
+  const vt = await import('./veritabani')
+  expect(await vt.tumVerileriGetir()).toEqual({ ...veriler, antrenmanlar: [] })
+})
+
+test('yarıda kapanan antrenman bütün setleriyle geri gelir, ikincisi başlatılamaz', async () => {
+  const vt = await import('./veritabani')
+  const { setEkle } = await import('./antrenmanKaydi')
+  const id = await vt.hareketEkle({ ad: 'Bench press', tur: 'agirlikli' })
+  const antrenman = await vt.antrenmanBaslat('İtiş günü', await vt.hareketleriGetir())
+  // Beklenmeden art arda eklenen iki set de kaydedilmeli.
+  await Promise.all(
+    [60, 62.5].map((agirlik) =>
+      vt.antrenmanDegistir(antrenman.id, (onceki) =>
+        setEkle(onceki, id, { agirlik, tekrar: 8, zaman: 1 }),
+      ),
+    ),
+  )
+
+  vi.resetModules()
+  const sonra = await import('./veritabani')
+  const [suren] = await sonra.antrenmanlariGetir()
+  expect(suren).toMatchObject({ id: antrenman.id, ad: 'İtiş günü', bitis: null })
+  expect(suren!.hareketler[0]!.setler.map(({ agirlik }) => agirlik)).toEqual([60, 62.5])
+  await expect(sonra.antrenmanBaslat('Başka', [])).rejects.toThrow()
+  expect(await sonra.antrenmanlariGetir()).toEqual([suren])
+})
+
+test('hareket ve şablon değişse de silinse de eski antrenman aynı kalır', async () => {
+  const vt = await import('./veritabani')
+  const { antrenmaniBitir, setEkle } = await import('./antrenmanKaydi')
+  const id = await vt.hareketEkle({ ad: 'Şınav', tur: 'vucut' })
+  await vt.sablonEkle({ ad: 'Ev', hareketler: [id] })
+  const { id: antrenmanId } = await vt.antrenmanBaslat('Ev', await vt.hareketleriGetir())
+  const biten = await vt.antrenmanDegistir(antrenmanId, (onceki) =>
+    antrenmaniBitir(
+      setEkle(onceki, id, { agirlik: null, tekrar: 12, zaman: onceki.baslangic }),
+      onceki.baslangic + 60_000,
+    ),
+  )
+  const [sablon] = await vt.sablonlariGetir()
+  await vt.hareketGuncelle({ id, ad: 'Başka', tur: 'agirlikli' })
+  await vt.sablonGuncelle({ ...sablon!, ad: 'Başka gün' })
+  await vt.hareketSil(id)
+  await vt.sablonSil(sablon!.id)
+  expect(await vt.antrenmanlariGetir()).toEqual([biten])
+  expect(biten.hareketler[0]!.ad).toBe('Şınav')
+
+  // Biten antrenmandan sonra yenisi başlatılabilir.
+  const yeni = await vt.antrenmanBaslat('Yeni', [])
+  await vt.antrenmanSil(antrenmanId)
+  expect(await vt.antrenmanlariGetir()).toEqual([yeni])
 })

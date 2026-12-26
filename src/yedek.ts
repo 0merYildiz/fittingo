@@ -98,8 +98,9 @@ function ogunKaydiMi(x: unknown): boolean {
 
 const hedefMi = (x: unknown) => nesneMi(x) && gunMu(x.baslangic) && degerlerMi(x)
 
-const hareketMi = (x: unknown) =>
-  nesneMi(x) && yaziMi(x.id) && yaziMi(x.ad) && (x.tur === 'agirlikli' || x.tur === 'vucut')
+const turMu = (x: unknown) => x === 'agirlikli' || x === 'vucut'
+
+const hareketMi = (x: unknown) => nesneMi(x) && yaziMi(x.id) && yaziMi(x.ad) && turMu(x.tur)
 
 /** Şablondaki hareketler yedekte bulunmalı ve tekrarlanmamalı. */
 function sablonlarMi(sablonlar: unknown, hareketler: unknown): boolean {
@@ -115,6 +116,34 @@ function sablonlarMi(sablonlar: unknown, hareketler: unknown): boolean {
   return tabloMu(sablonlar, sablonMu, 'id')
 }
 
+const setMi = (x: unknown, tur: unknown) =>
+  nesneMi(x) &&
+  artiMi(x.tekrar) &&
+  Number.isInteger(x.tekrar) &&
+  sayiMi(x.zaman) &&
+  (tur === 'vucut' ? x.agirlik === null : artiMi(x.agirlik))
+
+const antrenmanHareketiMi = (x: unknown) =>
+  nesneMi(x) &&
+  yaziMi(x.hareketId) &&
+  yaziMi(x.ad) &&
+  turMu(x.tur) &&
+  Array.isArray(x.setler) &&
+  x.setler.every((set) => setMi(set, x.tur))
+
+const antrenmanMi = (x: unknown) =>
+  nesneMi(x) &&
+  yaziMi(x.id) &&
+  yaziMi(x.ad) &&
+  sayiMi(x.baslangic) &&
+  (x.bitis === null || (sayiMi(x.bitis) && x.bitis >= x.baslangic)) &&
+  tabloMu(x.hareketler, antrenmanHareketiMi, 'hareketId')
+
+/** Aynı anda en çok bir antrenman sürebilir. */
+const antrenmanlarMi = (x: unknown) =>
+  tabloMu(x, antrenmanMi, 'id') &&
+  (x as Nesne[]).filter((antrenman) => antrenman.bitis === null).length <= 1
+
 /** Tablodaki her kayıt geçerli ve anahtarları birbirinden farklı olmalı. */
 function tabloMu(tablo: unknown, kayitMi: (x: unknown) => boolean, anahtar: string): boolean {
   return (
@@ -127,7 +156,7 @@ function tabloMu(tablo: unknown, kayitMi: (x: unknown) => boolean, anahtar: stri
 /** Eski sürümde alınmış yedeği bugünkü yapıya çevirir; veritabanındaki geçişlerin karşılığıdır. */
 function bugunkuYapiyaCevir(veriler: unknown, surum: unknown): unknown {
   if (!nesneMi(veriler) || typeof surum !== 'number') return veriler
-  let { besinler, tarifler, hareketler, sablonlar } = veriler
+  let { besinler, tarifler, hareketler, sablonlar, antrenmanlar } = veriler
   if (surum < 5 && Array.isArray(besinler)) {
     besinler = besinler.map((besin) => (nesneMi(besin) ? { ...besin, favori: false } : besin))
   }
@@ -136,7 +165,8 @@ function bugunkuYapiyaCevir(veriler: unknown, surum: unknown): unknown {
     hareketler = []
     sablonlar = []
   }
-  return { ...veriler, besinler, tarifler, hareketler, sablonlar }
+  if (surum < 8) antrenmanlar = []
+  return { ...veriler, besinler, tarifler, hareketler, sablonlar, antrenmanlar }
 }
 
 /** Dosyayı veritabanına dokunmadan denetler. */
@@ -167,6 +197,7 @@ export function yedegiOku(icerik: string): { yedek: Yedek } | { hata: string } {
     tabloMu(veriler.tarifler, tarifMi, 'id') &&
     tabloMu(veriler.ogunKayitlari, ogunKaydiMi, 'id') &&
     sablonlarMi(veriler.sablonlar, veriler.hareketler) &&
+    antrenmanlarMi(veriler.antrenmanlar) &&
     tabloMu(veriler.hedefler, hedefMi, 'baslangic')
   if (!gecerli) return { hata: 'Yedekte eksik veya hatalı kayıt var, bu yüzden yüklenmedi.' }
   return { yedek: { ...x, veriler } as unknown as Yedek }
@@ -180,5 +211,6 @@ export function veriOzeti(veriler: TumVeriler): string {
     `${veriler.hedefler.length} hedef`,
     `${veriler.hareketler.length} hareket`,
     `${veriler.sablonlar.length} şablon`,
+    `${veriler.antrenmanlar.length} antrenman`,
   ].join(', ')
 }

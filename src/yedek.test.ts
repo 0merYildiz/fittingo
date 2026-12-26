@@ -53,6 +53,29 @@ function ornek(): TumVeriler {
       { id: 's1', ad: 'İtiş günü', hareketler: ['h2', 'h1'] },
       { id: 's2', ad: 'Boş kalan', hareketler: [] },
     ],
+    antrenmanlar: [
+      {
+        id: 'a1',
+        ad: 'İtiş günü',
+        baslangic: 1000,
+        bitis: 5000,
+        hareketler: [
+          {
+            hareketId: 'silinmis-hareket',
+            ad: 'Eski adıyla press',
+            tur: 'agirlikli',
+            setler: [{ agirlik: 22.5, tekrar: 8, zaman: 2000 }],
+          },
+          {
+            hareketId: 'h2',
+            ad: 'Şınav',
+            tur: 'vucut',
+            setler: [{ agirlik: null, tekrar: 12, zaman: 3000 }],
+          },
+        ],
+      },
+      { id: 'a2', ad: 'Süren', baslangic: 9000, bitis: null, hareketler: [] },
+    ],
     hedefler: [{ baslangic: '2026-12-24', kalori: 2200, protein: 150, karbonhidrat: 220, yag: 70 }],
   } satisfies TumVeriler)
 }
@@ -93,6 +116,7 @@ test('yedek, boş uygulamaya yüklenince bütün kayıtlar birebir döner', asyn
     ogunKayitlari: [],
     hareketler: [],
     sablonlar: [],
+    antrenmanlar: [],
     hedefler: [],
   }
   expect(await yeni.vt.tumVerileriGetir()).toEqual(bos)
@@ -170,6 +194,14 @@ test('tek hatalı kayıt bile yedeğin tamamını reddettirir', async () => {
     // Şablondaki hareket yedekte yok.
     (d) => d.veriler.hareketler.pop(),
     (d) => (d.veriler.sablonlar[0].hareketler = ['h1', 'h1']),
+    (d) => delete d.veriler.antrenmanlar,
+    (d) => (d.veriler.antrenmanlar[0].bitis = 999),
+    // İki antrenman aynı anda süremez.
+    (d) => (d.veriler.antrenmanlar[0].bitis = null),
+    (d) => (d.veriler.antrenmanlar[0].hareketler[0].setler[0].agirlik = null),
+    (d) => (d.veriler.antrenmanlar[0].hareketler[0].setler[0].tekrar = 7.5),
+    (d) => (d.veriler.antrenmanlar[0].hareketler[1].setler[0].agirlik = 10),
+    (d) => (d.veriler.antrenmanlar[0].hareketler[1].hareketId = 'silinmis-hareket'),
   ]
   for (const boz of bozmalar) expect(await hataVer(boz), boz.toString()).toContain('hatalı kayıt')
 })
@@ -191,10 +223,11 @@ test('favorilerden önce alınmış yedek yüklenir, besinler yıldızsız gelir
     delete veriler.tarifler
     delete veriler.hareketler
     delete veriler.sablonlar
+    delete veriler.antrenmanlar
     veriler.ogunKayitlari.pop()
     for (const besin of veriler.besinler) delete besin.favori
   })
-  const beklenen = { ...ornek(), tarifler: [], hareketler: [], sablonlar: [] }
+  const beklenen = { ...ornek(), tarifler: [], hareketler: [], sablonlar: [], antrenmanlar: [] }
   for (const besin of beklenen.besinler) besin.favori = false
   beklenen.ogunKayitlari.pop()
   expect(yuklenen).toEqual(beklenen)
@@ -205,9 +238,10 @@ test('tariflerden önce alınmış yedek yıldızlarıyla birlikte yüklenir', a
     delete veriler.tarifler
     delete veriler.hareketler
     delete veriler.sablonlar
+    delete veriler.antrenmanlar
     veriler.ogunKayitlari.pop()
   })
-  const beklenen = { ...ornek(), tarifler: [], hareketler: [], sablonlar: [] }
+  const beklenen = { ...ornek(), tarifler: [], hareketler: [], sablonlar: [], antrenmanlar: [] }
   beklenen.ogunKayitlari.pop()
   expect(yuklenen).toEqual(beklenen)
 })
@@ -216,6 +250,12 @@ test('hareketlerden önce alınmış yedek tarifleriyle birlikte yüklenir', asy
   const yuklenen = await eskiYedegiYukle(6, (veriler) => {
     delete veriler.hareketler
     delete veriler.sablonlar
+    delete veriler.antrenmanlar
   })
-  expect(yuklenen).toEqual({ ...ornek(), hareketler: [], sablonlar: [] })
+  expect(yuklenen).toEqual({ ...ornek(), hareketler: [], sablonlar: [], antrenmanlar: [] })
+})
+
+test('antrenmanlardan önce alınmış yedek şablonlarıyla birlikte yüklenir', async () => {
+  const yuklenen = await eskiYedegiYukle(7, (veriler) => delete veriler.antrenmanlar)
+  expect(yuklenen).toEqual({ ...ornek(), antrenmanlar: [] })
 })

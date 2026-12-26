@@ -58,7 +58,7 @@ ul {
 
 /* Yerleşim: üstte başlık, ortada kayan bölüm, altta başparmakla erişilen düğmeler. */
 .uygulama,
-.form-penceresi form,
+.form-penceresi > form,
 .pencere-ici {
   display: flex;
   flex-direction: column;
@@ -570,4 +570,64 @@ button[aria-invalid] {
   margin-right: -0.75rem;
   color: var(--hata);
   font-size: 1.125rem;
+}
+
+.secenekler.uclu {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 0.5rem;
+}
+
+.devam-et {
+  margin-bottom: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+h1:focus {
+  outline: none;
+}
+
+.antrenman-zamani {
+  margin: 0.3rem 0 0;
+}
+
+.hareket-karti {
+  margin-bottom: 1.75rem;
+}
+
+.hareket-karti h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.setler {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.set-girisi {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+.set-girisi > * {
+  flex: 1;
+  min-width: 0;
+}
+
+.set-girisi label {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--soluk);
+  font-size: 0.875rem;
+}
+
+.set-girisi input {
+  width: 100%;
+}
+
+.set-girisi .ana-dugme {
+  padding: 0 0.5rem;
 }

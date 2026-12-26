@@ -8,13 +8,18 @@ interface Ozellikler {
   sec: (hareket: Hareket) => void
   /** Verilirse satırlar işaretlenebilir; işaretli hareketlerin id'leri. */
   secililer?: string[]
+  bosYazisi?: string
 }
 
 /** Aramaya uyan hareketler. Hareketler bölümünde ve şablon hazırlarken kullanılır. */
-export function HareketListesi({ hareketler, arama, sec, secililer }: Ozellikler) {
-  if (hareketler.length === 0) {
-    return <p className="soluk">Henüz hareket yok. İlkini aşağıdan ekle.</p>
-  }
+export function HareketListesi({
+  hareketler,
+  arama,
+  sec,
+  secililer,
+  bosYazisi = 'Henüz hareket yok. İlkini aşağıdan ekle.',
+}: Ozellikler) {
+  if (hareketler.length === 0) return <p className="soluk">{bosYazisi}</p>
   const uyanlar = hareketler.filter((hareket) => aramayaUyar(hareket.ad, arama))
   if (uyanlar.length === 0) return <p className="soluk">Bu aramaya uyan hareket yok.</p>
   return (

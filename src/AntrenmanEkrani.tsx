@@ -1,27 +1,54 @@
 import { useEffect, useState } from 'react'
-import { sablonunHareketleri } from './antrenman'
+import { sablonunHareketleri, TUR_ADLARI } from './antrenman'
+import { setSayisi, sureYazisi } from './antrenmanKaydi'
+import { AntrenmanPenceresi } from './AntrenmanPenceresi'
 import { AramaKutusu } from './BesinListesi'
+import { gunTarihi, gunYaz } from './gun'
 import { HareketFormu } from './HareketFormu'
 import { HareketListesi } from './HareketListesi'
+import { Pencere } from './Pencere'
 import { SablonFormu } from './SablonFormu'
-import { hareketleriGetir, sablonlariGetir, type Hareket, type Sablon } from './veritabani'
+import {
+  antrenmanBaslat,
+  antrenmanlariGetir,
+  hareketleriGetir,
+  sablonlariGetir,
+  type Antrenman,
+  type Hareket,
+  type Sablon,
+} from './veritabani'
 
-// null: yeni kayıt
+const BOLUMLER = { sablon: 'Şablonlar', hareket: 'Hareketler', gecmis: 'Geçmiş' }
+type Bolum = keyof typeof BOLUMLER
+
 type AcikForm =
+  | { tur: 'sablonSecildi'; sablon: Sablon }
+  // null: yeni kayıt
   | { tur: 'sablon'; sablon: Sablon | null }
   | { tur: 'hareket'; hareket: Hareket | null }
+  | { tur: 'antrenman'; antrenman: Antrenman }
+
+interface Okunan {
+  sablonlar: Sablon[]
+  hareketler: Hareket[]
+  antrenmanlar: Antrenman[]
+}
 
 export function AntrenmanEkrani({ acik }: { acik: boolean }) {
-  const [bolum, setBolum] = useState<'sablon' | 'hareket'>('sablon')
-  const [okunan, setOkunan] = useState<{ sablonlar: Sablon[]; hareketler: Hareket[] }>()
+  const [bolum, setBolum] = useState<Bolum>('sablon')
+  const [okunan, setOkunan] = useState<Okunan>()
   const [arama, setArama] = useState('')
   const [form, setForm] = useState<AcikForm>()
   const [hata, setHata] = useState('')
 
   async function yenile() {
     try {
-      const [sablonlar, hareketler] = await Promise.all([sablonlariGetir(), hareketleriGetir()])
-      setOkunan({ sablonlar, hareketler })
+      const [sablonlar, hareketler, antrenmanlar] = await Promise.all([
+        sablonlariGetir(),
+        hareketleriGetir(),
+        antrenmanlariGetir(),
+      ])
+      setOkunan({ sablonlar, hareketler, antrenmanlar })
       setHata('')
     } catch {
       setHata('Kayıtlar okunamadı. Uygulamayı kapatıp yeniden aç.')
@@ -39,12 +66,25 @@ export function AntrenmanEkrani({ acik }: { acik: boolean }) {
     void yenile()
   }
 
+  async function baslat(ad: string, hareketler: Hareket[]) {
+    try {
+      setForm({ tur: 'antrenman', antrenman: await antrenmanBaslat(ad, hareketler) })
+      setHata('')
+    } catch {
+      setForm(undefined)
+      await yenile()
+      setHata('Antrenman başlatılamadı. Süren antrenman varsa önce onu bitir.')
+    }
+  }
+
+  const suren = okunan?.antrenmanlar.find(({ bitis }) => bitis === null)
+
   return (
     <>
       <header className="ust">
         <h1>Antrenman</h1>
-        <div className="secenekler bolum-secimi" role="radiogroup" aria-label="Bölüm">
-          {(['sablon', 'hareket'] as const).map((secenek) => (
+        <div className="secenekler uclu bolum-secimi" role="radiogroup" aria-label="Bölüm">
+          {(Object.keys(BOLUMLER) as Bolum[]).map((secenek) => (
             <label key={secenek}>
               <input
                 type="radio"
@@ -52,7 +92,7 @@ export function AntrenmanEkrani({ acik }: { acik: boolean }) {
                 checked={bolum === secenek}
                 onChange={() => setBolum(secenek)}
               />
-              {secenek === 'sablon' ? 'Şablonlar' : 'Hareketler'}
+              {BOLUMLER[secenek]}
             </label>
           ))}
         </div>
@@ -67,33 +107,79 @@ export function AntrenmanEkrani({ acik }: { acik: boolean }) {
             {hata}
           </p>
         )}
-        {okunan &&
-          (bolum === 'sablon' ? (
-            <SablonListesi {...okunan} sec={(sablon) => setForm({ tur: 'sablon', sablon })} />
-          ) : (
-            <HareketListesi
-              hareketler={okunan.hareketler}
-              arama={arama}
-              sec={(hareket) => setForm({ tur: 'hareket', hareket })}
-            />
-          ))}
+        {suren && (
+          <button
+            type="button"
+            className="ana-dugme devam-et"
+            onClick={() => setForm({ tur: 'antrenman', antrenman: suren })}
+          >
+            Devam et: {suren.ad}
+          </button>
+        )}
+        {okunan && bolum === 'sablon' && (
+          <SablonListesi
+            {...okunan}
+            sec={(sablon) => setForm({ tur: 'sablonSecildi', sablon })}
+          />
+        )}
+        {okunan && bolum === 'hareket' && (
+          <HareketListesi
+            hareketler={okunan.hareketler}
+            arama={arama}
+            sec={(hareket) => setForm({ tur: 'hareket', hareket })}
+          />
+        )}
+        {okunan && bolum === 'gecmis' && (
+          <Gecmis
+            antrenmanlar={okunan.antrenmanlar.filter(({ bitis }) => bitis !== null)}
+            sec={(antrenman) => setForm({ tur: 'antrenman', antrenman })}
+          />
+        )}
       </div>
 
-      <div className="alt-islem">
-        <button
-          type="button"
-          className="ana-dugme"
-          disabled={!okunan}
-          onClick={() =>
-            setForm(
-              bolum === 'sablon' ? { tur: 'sablon', sablon: null } : { tur: 'hareket', hareket: null },
-            )
-          }
-        >
-          {bolum === 'sablon' ? 'Şablon ekle' : 'Hareket ekle'}
-        </button>
-      </div>
+      {bolum === 'sablon' && (
+        <div className="alt-islem ikili">
+          <button
+            type="button"
+            className="ikincil"
+            disabled={!okunan || !!suren}
+            onClick={() => void baslat('Antrenman', [])}
+          >
+            Boş antrenman
+          </button>
+          <button
+            type="button"
+            className="ana-dugme"
+            disabled={!okunan}
+            onClick={() => setForm({ tur: 'sablon', sablon: null })}
+          >
+            Şablon ekle
+          </button>
+        </div>
+      )}
+      {bolum === 'hareket' && (
+        <div className="alt-islem">
+          <button
+            type="button"
+            className="ana-dugme"
+            disabled={!okunan}
+            onClick={() => setForm({ tur: 'hareket', hareket: null })}
+          >
+            Hareket ekle
+          </button>
+        </div>
+      )}
 
+      {okunan && form?.tur === 'sablonSecildi' && (
+        <SablonPenceresi
+          sablon={form.sablon}
+          hareketler={sablonunHareketleri(form.sablon.hareketler, okunan.hareketler)}
+          suren={suren}
+          kapat={kapat}
+          duzenle={() => setForm({ tur: 'sablon', sablon: form.sablon })}
+          baslat={baslat}
+        />
+      )}
       {okunan && form?.tur === 'sablon' && (
         <SablonFormu
           {...okunan}
@@ -105,6 +191,14 @@ export function AntrenmanEkrani({ acik }: { acik: boolean }) {
       )}
       {okunan && form?.tur === 'hareket' && (
         <HareketFormu {...okunan} hareket={form.hareket} kapat={kapat} degisti={degisti} />
+      )}
+      {okunan && form?.tur === 'antrenman' && (
+        <AntrenmanPenceresi
+          antrenman={form.antrenman}
+          hareketler={okunan.hareketler}
+          hareketEklendi={yenile}
+          kapat={degisti}
+        />
       )}
     </>
   )
@@ -133,6 +227,95 @@ function SablonListesi({ sablonlar, hareketler, sec }: ListeOzellikleri) {
           </li>
         )
       })}
+    </ul>
+  )
+}
+
+interface SablonOzellikleri {
+  sablon: Sablon
+  hareketler: Hareket[]
+  suren: Antrenman | undefined
+  kapat: () => void
+  duzenle: () => void
+  baslat: (ad: string, hareketler: Hareket[]) => Promise<void>
+}
+
+/** Şablona dokununca açılır: antrenman başlatılır veya şablon düzenlenir. */
+function SablonPenceresi({
+  sablon,
+  hareketler,
+  suren,
+  kapat,
+  duzenle,
+  baslat,
+}: SablonOzellikleri) {
+  const [basliyor, setBasliyor] = useState(false)
+  return (
+    <Pencere baslikKimligi="sablon-basligi" vazgec={kapat}>
+      <div className="pencere-ici">
+        <header className="ust">
+          <h1 id="sablon-basligi">{sablon.ad}</h1>
+        </header>
+        <div className="kaydirilan">
+          <ol className="sirali">
+            {hareketler.map((hareket) => (
+              <li key={hareket.id}>
+                <span>
+                  <span className="besin-adi">{hareket.ad}</span>
+                  <span className="soluk">{TUR_ADLARI[hareket.tur]}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <button type="button" className="ikincil" onClick={duzenle}>
+            Şablonu düzenle
+          </button>
+        </div>
+        <div className="alt-islem alt-kenar">
+          {suren && <p className="soluk">Önce süren antrenmanı bitir: {suren.ad}</p>}
+          <div className="ikili">
+            <button type="button" className="ikincil" onClick={kapat}>
+              Vazgeç
+            </button>
+            <button
+              type="button"
+              className="ana-dugme"
+              disabled={!!suren || basliyor}
+              onClick={() => {
+                setBasliyor(true)
+                void baslat(sablon.ad, hareketler)
+              }}
+            >
+              Başlat
+            </button>
+          </div>
+        </div>
+      </div>
+    </Pencere>
+  )
+}
+
+interface GecmisOzellikleri {
+  antrenmanlar: Antrenman[]
+  sec: (antrenman: Antrenman) => void
+}
+
+function Gecmis({ antrenmanlar, sec }: GecmisOzellikleri) {
+  if (antrenmanlar.length === 0) return <p className="soluk">Henüz bitmiş antrenman yok.</p>
+  const bugun = gunYaz(new Date())
+  return (
+    <ul>
+      {antrenmanlar.map((antrenman) => (
+        <li key={antrenman.id}>
+          <button type="button" className="besin" onClick={() => sec(antrenman)}>
+            <span className="besin-adi">{antrenman.ad}</span>
+            <span className="soluk">
+              {gunTarihi(gunYaz(new Date(antrenman.baslangic)), bugun)},{' '}
+              {sureYazisi(antrenman.bitis! - antrenman.baslangic)}, {setSayisi(antrenman)} set
+            </span>
+          </button>
+        </li>
+      ))}
     </ul>
   )
 }

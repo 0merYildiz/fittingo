@@ -1,4 +1,5 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
+import { hareketKopyala } from './antrenmanKaydi'
 
 export type Birim = 'g' | 'ml'
 
@@ -113,6 +114,33 @@ export interface Sablon extends SablonVerisi {
   id: string
 }
 
+export interface SetKaydi {
+  /** kg; vücut ağırlığı hareketinde null */
+  agirlik: number | null
+  tekrar: number
+  /** Setin eklendiği an */
+  zaman: number
+}
+
+/** Hareketin antrenmandaki hâli; adı ve türü o anki kopyadır. */
+export interface AntrenmanHareketi {
+  hareketId: string
+  ad: string
+  tur: HareketTuru
+  setler: SetKaydi[]
+}
+
+export interface Antrenman {
+  id: string
+  /** Şablonun o anki adı */
+  ad: string
+  baslangic: number
+  /** null: sürüyor. Aynı anda en çok bir antrenman sürebilir. */
+  bitis: number | null
+  /** Aynı hareket iki kez bulunmaz. */
+  hareketler: AntrenmanHareketi[]
+}
+
 interface FittingoSemasi extends DBSchema {
   besinler: { key: string; value: Besin }
   tarifler: { key: string; value: Tarif }
@@ -120,11 +148,12 @@ interface FittingoSemasi extends DBSchema {
   hedefler: { key: string; value: Hedef }
   hareketler: { key: string; value: Hareket }
   sablonlar: { key: string; value: Sablon }
+  antrenmanlar: { key: string; value: Antrenman }
 }
 
 // Tablo yapısı değişince bu sayı artırılır ve upgrade içine yeni bir adım eklenir.
 // Yayınlanmış adımlar değiştirilmez; telefondaki kayıtlar böyle korunur.
-export const SURUM = 7
+export const SURUM = 8
 
 let baglanti: Promise<IDBPDatabase<FittingoSemasi>> | undefined
 
@@ -162,6 +191,9 @@ function veritabaniniAc() {
       if (eskiSurum < 7) {
         db.createObjectStore('hareketler', { keyPath: 'id' })
         db.createObjectStore('sablonlar', { keyPath: 'id' })
+      }
+      if (eskiSurum < 8) {
+        db.createObjectStore('antrenmanlar', { keyPath: 'id' })
       }
     },
     // Uygulamanın yeni sürümü tabloları güncellemek isterse ona engel olma.
@@ -326,6 +358,51 @@ export async function sablonSil(id: string): Promise<void> {
   await db.delete('sablonlar', id)
 }
 
+/** En yeni antrenman başta gelir; süren antrenman da listededir. */
+export async function antrenmanlariGetir(): Promise<Antrenman[]> {
+  const db = await veritabaniniAc()
+  const antrenmanlar = await db.getAll('antrenmanlar')
+  return antrenmanlar.sort((a, b) => b.baslangic - a.baslangic)
+}
+
+/** Yeni antrenman başlatır. Süren antrenman varsa hata verir. */
+export async function antrenmanBaslat(ad: string, hareketler: Hareket[]): Promise<Antrenman> {
+  const db = await veritabaniniAc()
+  const islem = db.transaction('antrenmanlar', 'readwrite')
+  const suren = (await islem.store.getAll()).some(({ bitis }) => bitis === null)
+  if (suren) throw new Error('Süren antrenman var')
+  const antrenman: Antrenman = {
+    id: crypto.randomUUID(),
+    ad,
+    baslangic: Date.now(),
+    bitis: null,
+    hareketler: hareketler.map(hareketKopyala),
+  }
+  await islem.store.add(antrenman)
+  await islem.done
+  return antrenman
+}
+
+/** Kayıttaki son hâli okuyup değiştirir; art arda eklenen setler birbirini ezmez. */
+export async function antrenmanDegistir(
+  id: string,
+  degistir: (onceki: Antrenman) => Antrenman,
+): Promise<Antrenman> {
+  const db = await veritabaniniAc()
+  const islem = db.transaction('antrenmanlar', 'readwrite')
+  const onceki = await islem.store.get(id)
+  if (!onceki) throw new Error('Antrenman bulunamadı')
+  const yeni = degistir(onceki)
+  await islem.store.put(yeni)
+  await islem.done
+  return yeni
+}
+
+export async function antrenmanSil(id: string): Promise<void> {
+  const db = await veritabaniniAc()
+  await db.delete('antrenmanlar', id)
+}
+
 /** Yedeğe giren her şey. Yeni tablo eklenince buraya, yedek.ts'ye ve testine de eklenir. */
 export interface TumVeriler {
   besinler: Besin[]
@@ -333,6 +410,7 @@ export interface TumVeriler {
   ogunKayitlari: OgunKaydi[]
   hareketler: Hareket[]
   sablonlar: Sablon[]
+  antrenmanlar: Antrenman[]
   hedefler: Hedef[]
 }
 
@@ -342,6 +420,7 @@ const TABLOLAR = [
   'ogunKayitlari',
   'hareketler',
   'sablonlar',
+  'antrenmanlar',
   'hedefler',
 ] as const satisfies (keyof TumVeriler)[]
 
@@ -349,15 +428,17 @@ export async function tumVerileriGetir(): Promise<TumVeriler> {
   const db = await veritabaniniAc()
   // Tek işlemde okunur ki tablolar aynı ana ait olsun.
   const islem = db.transaction(TABLOLAR)
-  const [besinler, tarifler, ogunKayitlari, hareketler, sablonlar, hedefler] = await Promise.all([
+  const [besinler, tarifler, ogunKayitlari, hareketler, sablonlar, antrenmanlar, hedefler] =
+    await Promise.all([
     islem.objectStore('besinler').getAll(),
     islem.objectStore('tarifler').getAll(),
     islem.objectStore('ogunKayitlari').getAll(),
     islem.objectStore('hareketler').getAll(),
     islem.objectStore('sablonlar').getAll(),
+    islem.objectStore('antrenmanlar').getAll(),
     islem.objectStore('hedefler').getAll(),
   ])
-  return { besinler, tarifler, ogunKayitlari, hareketler, sablonlar, hedefler }
+  return { besinler, tarifler, ogunKayitlari, hareketler, sablonlar, antrenmanlar, hedefler }
 }
 
 /** Bütün verileri siler ve yenilerini yazar. Hata çıkarsa hiçbir şey değişmemiş olur. */
@@ -373,6 +454,7 @@ export async function verileriDegistir(veriler: TumVeriler): Promise<void> {
     for (const kayit of veriler.ogunKayitlari) await islem.objectStore('ogunKayitlari').add(kayit)
     for (const hareket of veriler.hareketler) await islem.objectStore('hareketler').add(hareket)
     for (const sablon of veriler.sablonlar) await islem.objectStore('sablonlar').add(sablon)
+    for (const kayit of veriler.antrenmanlar) await islem.objectStore('antrenmanlar').add(kayit)
     for (const hedef of veriler.hedefler) await islem.objectStore('hedefler').add(hedef)
     await bitti
   } catch (hata) {
