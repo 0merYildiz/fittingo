@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { besinleriCikar, raporYaz } from './besinler.ts'
 import { SECIMLER } from './secim.ts'
+import { YEMEKLER } from './yemekler.ts'
 
 const DOSYALAR = {
   'FoodData_Central_sr_legacy_food_json_2018-04.json': 'SRLegacyFoods',
@@ -25,8 +26,8 @@ for (const [dosya, alan] of Object.entries(DOSYALAR)) {
   }
 }
 
-const sonuc = besinleriCikar(SECIMLER, kayitlar)
-writeFileSync(burada('rapor.md'), raporYaz(sonuc, kayitlar))
+const sonuc = besinleriCikar(SECIMLER, kayitlar, YEMEKLER)
+writeFileSync(burada('rapor.md'), raporYaz(sonuc, kayitlar, YEMEKLER))
 console.log(
   `${kayitlar.size} USDA kaydı okundu. Besin: ${sonuc.besinler.length}, hata: ${sonuc.hatalar.length}, büyük sapma: ${sonuc.sapmalar.length}`,
 )

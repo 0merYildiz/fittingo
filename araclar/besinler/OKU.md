@@ -5,6 +5,7 @@ Bilgisayarda çalışır, uygulamaya girmez.
 | Dosya | Görevi |
 |---|---|
 | `secim.ts` | Hangi besinlerin alınacağı: USDA numarası, Türkçe ad, kategori, porsiyon. Elle yazılır, besin değeri içermez |
+| `yemekler.ts` | Türk yemeklerinin malzeme gramları, pişme oranı ve notları. Elle yazılır |
 | `besinler.ts` | Değerleri çıkaran ve denetleyen hesaplar |
 | `calistir.mjs` | Dosyaları okur, sonucu yazar |
 | `besinler.json` | Script'in çıkardığı liste. Elle değiştirilmez |

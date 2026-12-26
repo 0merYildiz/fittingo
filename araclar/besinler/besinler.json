@@ -1,8 +1,138 @@
 [
   {
+    "kaynakId": "usda:168409",
+    "ad": "Salatalık (çiğ, kabuklu)",
+    "kategori": "Sebzeler",
+    "tahmini": false,
+    "degerler": {
+      "kalori": 15,
+      "protein": 0.65,
+      "karbonhidrat": 3.63,
+      "yag": 0.11
+    },
+    "porsiyon": null
+  },
+  {
+    "kaynakId": "usda:169756",
+    "ad": "Pirinç (çiğ)",
+    "kategori": "Ekmek, tahıl, makarna",
+    "tahmini": false,
+    "degerler": {
+      "kalori": 365,
+      "protein": 7.13,
+      "karbonhidrat": 80,
+      "yag": 0.66
+    },
+    "porsiyon": null
+  },
+  {
+    "kaynakId": "usda:169757",
+    "ad": "Pirinç (haşlanmış, yağsız)",
+    "kategori": "Ekmek, tahıl, makarna",
+    "tahmini": false,
+    "degerler": {
+      "kalori": 130,
+      "protein": 2.69,
+      "karbonhidrat": 28.2,
+      "yag": 0.28
+    },
+    "porsiyon": null
+  },
+  {
+    "kaynakId": "usda:170187",
+    "ad": "Ceviz içi",
+    "kategori": "Kuruyemiş ve tohumlar",
+    "tahmini": false,
+    "degerler": {
+      "kalori": 654,
+      "protein": 15.2,
+      "karbonhidrat": 13.7,
+      "yag": 65.2
+    },
+    "porsiyon": null
+  },
+  {
+    "kaynakId": "usda:170440",
+    "ad": "Patates (haşlanmış, soyulmuş)",
+    "kategori": "Sebzeler",
+    "tahmini": false,
+    "degerler": {
+      "kalori": 86,
+      "protein": 1.71,
+      "karbonhidrat": 20,
+      "yag": 0.1
+    },
+    "porsiyon": {
+      "ad": "orta boy",
+      "miktar": 167
+    }
+  },
+  {
+    "kaynakId": "usda:170457",
+    "ad": "Domates (çiğ)",
+    "kategori": "Sebzeler",
+    "tahmini": false,
+    "degerler": {
+      "kalori": 18,
+      "protein": 0.88,
+      "karbonhidrat": 3.89,
+      "yag": 0.2
+    },
+    "porsiyon": {
+      "ad": "orta boy",
+      "miktar": 123
+    }
+  },
+  {
+    "kaynakId": "usda:171077",
+    "ad": "Tavuk göğsü (çiğ, derisiz)",
+    "kategori": "Et ve tavuk",
+    "tahmini": false,
+    "degerler": {
+      "kalori": 120,
+      "protein": 22.5,
+      "karbonhidrat": 0,
+      "yag": 2.62
+    },
+    "porsiyon": null
+  },
+  {
+    "kaynakId": "usda:171265",
+    "ad": "Süt (tam yağlı)",
+    "kategori": "Süt, yoğurt, peynir",
+    "tahmini": false,
+    "degerler": {
+      "kalori": 61,
+      "protein": 3.15,
+      "karbonhidrat": 4.8,
+      "yag": 3.25
+    },
+    "porsiyon": {
+      "ad": "büyük bardak",
+      "miktar": 244
+    }
+  },
+  {
+    "kaynakId": "usda:171284",
+    "ad": "Yoğurt (tam yağlı, sade)",
+    "kategori": "Süt, yoğurt, peynir",
+    "tahmini": false,
+    "degerler": {
+      "kalori": 61,
+      "protein": 3.47,
+      "karbonhidrat": 4.66,
+      "yag": 3.25
+    },
+    "porsiyon": {
+      "ad": "küçük kâse",
+      "miktar": 170
+    }
+  },
+  {
     "kaynakId": "usda:171287",
     "ad": "Yumurta (çiğ)",
     "kategori": "Yumurta",
+    "tahmini": false,
     "degerler": {
       "kalori": 143,
       "protein": 12.6,
@@ -18,6 +148,7 @@
     "kaynakId": "usda:171413",
     "ad": "Zeytinyağı",
     "kategori": "Yağlar ve soslar",
+    "tahmini": false,
     "degerler": {
       "kalori": 884,
       "protein": 0,
@@ -30,26 +161,137 @@
     }
   },
   {
+    "kaynakId": "usda:171477",
+    "ad": "Tavuk göğsü (fırında pişmiş, derisiz)",
+    "kategori": "Et ve tavuk",
+    "tahmini": false,
+    "degerler": {
+      "kalori": 165,
+      "protein": 31,
+      "karbonhidrat": 0,
+      "yag": 3.57
+    },
+    "porsiyon": null
+  },
+  {
+    "kaynakId": "usda:171688",
+    "ad": "Elma (kabuklu)",
+    "kategori": "Meyveler",
+    "tahmini": false,
+    "degerler": {
+      "kalori": 52,
+      "protein": 0.26,
+      "karbonhidrat": 13.8,
+      "yag": 0.17
+    },
+    "porsiyon": {
+      "ad": "orta boy",
+      "miktar": 182
+    }
+  },
+  {
+    "kaynakId": "usda:171796",
+    "ad": "Dana kıyma (çiğ, %15 yağlı)",
+    "kategori": "Et ve tavuk",
+    "tahmini": false,
+    "degerler": {
+      "kalori": 215,
+      "protein": 18.6,
+      "karbonhidrat": 0,
+      "yag": 15
+    },
+    "porsiyon": null
+  },
+  {
     "kaynakId": "usda:172420",
     "ad": "Mercimek (çiğ)",
     "kategori": "Baklagiller",
+    "tahmini": false,
     "degerler": {
       "kalori": 352,
       "protein": 24.6,
       "karbonhidrat": 63.4,
       "yag": 1.06
     },
-    "porsiyon": null
+    "porsiyon": {
+      "ad": "yemek kaşığı",
+      "miktar": 12
+    }
   },
   {
     "kaynakId": "usda:172421",
-    "ad": "Mercimek (haşlanmış, tuzsuz)",
+    "ad": "Mercimek (haşlanmış)",
     "kategori": "Baklagiller",
+    "tahmini": false,
     "degerler": {
       "kalori": 116,
       "protein": 9.02,
       "karbonhidrat": 20.1,
       "yag": 0.38
+    },
+    "porsiyon": {
+      "ad": "yemek kaşığı",
+      "miktar": 12.3
+    }
+  },
+  {
+    "kaynakId": "usda:173420",
+    "ad": "Beyaz peynir (feta)",
+    "kategori": "Süt, yoğurt, peynir",
+    "tahmini": false,
+    "degerler": {
+      "kalori": 265,
+      "protein": 14.2,
+      "karbonhidrat": 3.88,
+      "yag": 21.5
+    },
+    "porsiyon": {
+      "ad": "dilim",
+      "miktar": 38
+    }
+  },
+  {
+    "kaynakId": "usda:173424",
+    "ad": "Yumurta (haşlanmış)",
+    "kategori": "Yumurta",
+    "tahmini": false,
+    "degerler": {
+      "kalori": 155,
+      "protein": 12.6,
+      "karbonhidrat": 1.12,
+      "yag": 10.6
+    },
+    "porsiyon": {
+      "ad": "büyük boy",
+      "miktar": 50
+    }
+  },
+  {
+    "kaynakId": "usda:173430",
+    "ad": "Tereyağı (tuzsuz)",
+    "kategori": "Yağlar ve soslar",
+    "tahmini": false,
+    "degerler": {
+      "kalori": 717,
+      "protein": 0.85,
+      "karbonhidrat": 0.06,
+      "yag": 81.1
+    },
+    "porsiyon": {
+      "ad": "yemek kaşığı",
+      "miktar": 14.2
+    }
+  },
+  {
+    "kaynakId": "usda:173757",
+    "ad": "Nohut (haşlanmış)",
+    "kategori": "Baklagiller",
+    "tahmini": false,
+    "degerler": {
+      "kalori": 164,
+      "protein": 8.86,
+      "karbonhidrat": 27.4,
+      "yag": 2.59
     },
     "porsiyon": null
   },
@@ -57,6 +299,7 @@
     "kaynakId": "usda:173944",
     "ad": "Muz",
     "kategori": "Meyveler",
+    "tahmini": false,
     "degerler": {
       "kalori": 89,
       "protein": 1.09,
@@ -69,9 +312,52 @@
     }
   },
   {
+    "kaynakId": "usda:174924",
+    "ad": "Beyaz ekmek",
+    "kategori": "Ekmek, tahıl, makarna",
+    "tahmini": false,
+    "degerler": {
+      "kalori": 266,
+      "protein": 8.85,
+      "karbonhidrat": 49.4,
+      "yag": 3.33
+    },
+    "porsiyon": {
+      "ad": "dilim",
+      "miktar": 29
+    }
+  },
+  {
+    "kaynakId": "usda:175168",
+    "ad": "Somon (pişmiş, çiftlik)",
+    "kategori": "Balık ve deniz ürünleri",
+    "tahmini": false,
+    "degerler": {
+      "kalori": 206,
+      "protein": 22.1,
+      "karbonhidrat": 0,
+      "yag": 12.4
+    },
+    "porsiyon": null
+  },
+  {
+    "kaynakId": "usda:2346396",
+    "ad": "Yulaf ezmesi (kuru)",
+    "kategori": "Ekmek, tahıl, makarna",
+    "tahmini": false,
+    "degerler": {
+      "kalori": 379,
+      "protein": 13.5,
+      "karbonhidrat": 68.7,
+      "yag": 5.89
+    },
+    "porsiyon": null
+  },
+  {
     "kaynakId": "usda:2710820",
     "ad": "Bulgur (çiğ)",
     "kategori": "Ekmek, tahıl, makarna",
+    "tahmini": false,
     "degerler": {
       "kalori": 349,
       "protein": 11.8,
@@ -79,5 +365,85 @@
       "yag": 2.42
     },
     "porsiyon": null
+  },
+  {
+    "kaynakId": "yemek:etli-kuru-fasulye",
+    "ad": "Etli kuru fasulye",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 107,
+      "protein": 8,
+      "karbonhidrat": 12.8,
+      "yag": 2.9
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 316
+    }
+  },
+  {
+    "kaynakId": "yemek:izgara-kofte",
+    "ad": "Izgara köfte",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 284.6,
+      "protein": 19,
+      "karbonhidrat": 8.1,
+      "yag": 19.1
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 110
+    }
+  },
+  {
+    "kaynakId": "yemek:karniyarik",
+    "ad": "Karnıyarık",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 147.3,
+      "protein": 4.5,
+      "karbonhidrat": 7,
+      "yag": 11.9
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 232
+    }
+  },
+  {
+    "kaynakId": "yemek:kirmizi-mercimek-corbasi",
+    "ad": "Kırmızı mercimek çorbası",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 110,
+      "protein": 4.8,
+      "karbonhidrat": 16.1,
+      "yag": 3.3
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 178
+    }
+  },
+  {
+    "kaynakId": "yemek:pirinc-pilavi",
+    "ad": "Pirinç pilavı",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 169.8,
+      "protein": 2.4,
+      "karbonhidrat": 26.5,
+      "yag": 5.7
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 181
+    }
   }
 ]

@@ -29,6 +29,26 @@ export interface Secim {
   porsiyon?: { usdaId: number; ad: string }
 }
 
+export interface Malzeme {
+  usdaId: number
+  usdaAdi: string
+  ad: string
+  gram: number
+  /** Besin değerine girer, pişmiş ağırlık oranına girmez. */
+  pisirmeYagi?: boolean
+}
+
+/** Değerleri malzemelerinden hesaplanan yemek; gramlar 1 porsiyon içindir. */
+export interface Yemek {
+  id: string
+  ad: string
+  rehberSayfasi: number
+  malzemeler: Malzeme[]
+  /** Pişmiş ağırlığın, su ve pişirme yağı dışındaki çiğ ağırlığa oranı. */
+  oran: { deger: number; satir: string }
+  notlar: string[]
+}
+
 export interface UsdaKaydi {
   fdcId: number
   description: string
@@ -42,6 +62,8 @@ export interface HazirBesin {
   kaynakId: string
   ad: string
   kategori: Kategori
+  /** Malzemelerden hesaplandıysa true. */
+  tahmini: boolean
   degerler: { kalori: number; protein: number; karbonhidrat: number; yag: number }
   porsiyon: { ad: string; miktar: number } | null
 }
@@ -88,14 +110,49 @@ function tekrarlar(degerler: (string | number)[]): (string | number)[] {
   return [...new Set(degerler.filter((deger, sira) => degerler.indexOf(deger) !== sira))]
 }
 
-export function besinleriCikar(secimler: Secim[], kayitlar: Map<number, UsdaKaydi>): Sonuc {
+/** Kaydın 100 gramlık değerlerini verir; güvenilmeyen kayıtta nedenini yazar. */
+function degerleriOku(
+  kayitlar: Map<number, UsdaKaydi>,
+  usdaId: number,
+  usdaAdi: string,
+): { kayit: UsdaKaydi; degerler: HazirBesin['degerler'] } | string {
+  const kayit = kayitlar.get(usdaId)
+  if (!kayit) return 'USDA dosyalarında bulunamadı'
+  if (kayit.description !== usdaAdi) return `USDA'daki adı farklı: "${kayit.description}"`
+
+  const kalori = KALORI.map((numara) => oku(kayit, numara, 'kcal')).find((d) => d !== null) ?? null
+  const protein = oku(kayit, PROTEIN, 'g')
+  const karbonhidrat = oku(kayit, KARBONHIDRAT, 'g')
+  const yag = oku(kayit, YAG, 'g')
+  if (kalori === null || protein === null || karbonhidrat === null || yag === null) {
+    const eksikler = Object.entries({ kalori, protein, karbonhidrat, yağ: yag })
+      .filter(([, deger]) => deger === null)
+      .map(([ad]) => ad)
+    // Eksik değer sıfır sayılmaz.
+    return `USDA'da eksik değer: ${eksikler.join(', ')}`
+  }
+  return { kayit, degerler: { kalori, protein, karbonhidrat, yag } }
+}
+
+const yuvarla = (sayi: number) => Math.round(sayi * 10) / 10
+
+/** Pişmiş porsiyonun gramı. Pişirme yağı ve su, orana girmez. */
+export function pismisAgirlik({ malzemeler, oran }: Yemek): number {
+  const cig = malzemeler.reduce((t, { gram, pisirmeYagi }) => t + (pisirmeYagi ? 0 : gram), 0)
+  return Math.round(cig * oran.deger)
+}
+
+export function besinleriCikar(
+  secimler: Secim[],
+  kayitlar: Map<number, UsdaKaydi>,
+  yemekler: Yemek[] = [],
+): Sonuc {
   const besinler: HazirBesin[] = []
-  const sapmalar: Sapma[] = []
   const hatalar = [
-    ...tekrarlar(secimler.map(({ usdaId }) => usdaId)).map(
-      (id) => `usda:${id} seçim listesinde birden çok kez var`,
+    ...tekrarlar([...secimler.map(({ usdaId }) => `usda:${usdaId}`), ...yemekler.map(({ id }) => `yemek:${id}`)]).map(
+      (id) => `${id} seçim listesinde birden çok kez var`,
     ),
-    ...tekrarlar(secimler.map(({ ad }) => ad.trim().toLocaleLowerCase('tr'))).map(
+    ...tekrarlar([...secimler, ...yemekler].map(({ ad }) => ad.trim().toLocaleLowerCase('tr'))).map(
       (ad) => `"${ad}" adı birden çok besinde kullanılmış`,
     ),
   ]
@@ -104,33 +161,16 @@ export function besinleriCikar(secimler: Secim[], kayitlar: Map<number, UsdaKayd
     const kaynakId = `usda:${secim.usdaId}`
     const hata = (yazi: string) => hatalar.push(`${secim.ad} (${kaynakId}): ${yazi}`)
 
-    const kayit = kayitlar.get(secim.usdaId)
-    if (!kayit) {
-      hata('USDA dosyalarında bulunamadı')
-      continue
-    }
-    if (kayit.description !== secim.usdaAdi) {
-      hata(`USDA'daki adı farklı: "${kayit.description}"`)
-      continue
-    }
-
-    const kalori = KALORI.map((numara) => oku(kayit, numara, 'kcal')).find((d) => d !== null) ?? null
-    const protein = oku(kayit, PROTEIN, 'g')
-    const karbonhidrat = oku(kayit, KARBONHIDRAT, 'g')
-    const yag = oku(kayit, YAG, 'g')
-    if (kalori === null || protein === null || karbonhidrat === null || yag === null) {
-      const eksikler = Object.entries({ kalori, protein, karbonhidrat, yağ: yag })
-        .filter(([, deger]) => deger === null)
-        .map(([ad]) => ad)
-      // Eksik değer sıfır sayılmaz.
-      hata(`USDA'da eksik değer: ${eksikler.join(', ')}`)
+    const okunan = degerleriOku(kayitlar, secim.usdaId, secim.usdaAdi)
+    if (typeof okunan === 'string') {
+      hata(okunan)
       continue
     }
 
     let porsiyon: HazirBesin['porsiyon'] = null
     if (secim.porsiyon) {
       const { usdaId, ad } = secim.porsiyon
-      const bulunan = kayit.foodPortions?.find(({ id }) => id === usdaId)
+      const bulunan = okunan.kayit.foodPortions?.find(({ id }) => id === usdaId)
       const adet = bulunan?.amount ?? 1
       if (!bulunan || !(bulunan.gramWeight > 0) || !(adet > 0)) {
         hata(`${usdaId} numaralı porsiyon bulunamadı`)
@@ -140,20 +180,73 @@ export function besinleriCikar(secimler: Secim[], kayitlar: Map<number, UsdaKayd
       porsiyon = { ad, miktar: bulunan.gramWeight / adet }
     }
 
-    const degerler = { kalori, protein, karbonhidrat, yag }
-    besinler.push({ kaynakId, ad: secim.ad, kategori: secim.kategori, degerler, porsiyon })
-    const makrodan = makrodanKalori(degerler)
-    if (buyukSapma(kalori, makrodan)) sapmalar.push({ ad: secim.ad, kaynakId, kalori, makrodan })
+    const { degerler } = okunan
+    besinler.push({
+      kaynakId,
+      ad: secim.ad,
+      kategori: secim.kategori,
+      tahmini: false,
+      degerler,
+      porsiyon,
+    })
   }
+
+  for (const yemek of [...yemekler].sort((a, b) => (a.id < b.id ? -1 : 1))) {
+    const kaynakId = `yemek:${yemek.id}`
+    const toplam = { kalori: 0, protein: 0, karbonhidrat: 0, yag: 0 }
+    let tamam = true
+    for (const { usdaId, usdaAdi, ad, gram } of yemek.malzemeler) {
+      const okunan = degerleriOku(kayitlar, usdaId, usdaAdi)
+      if (typeof okunan === 'string') {
+        hatalar.push(`${yemek.ad} (${kaynakId}), ${ad}: ${okunan}`)
+        tamam = false
+        continue
+      }
+      toplam.kalori += (okunan.degerler.kalori * gram) / 100
+      toplam.protein += (okunan.degerler.protein * gram) / 100
+      toplam.karbonhidrat += (okunan.degerler.karbonhidrat * gram) / 100
+      toplam.yag += (okunan.degerler.yag * gram) / 100
+    }
+    const agirlik = pismisAgirlik(yemek)
+    if (!(agirlik > 0)) {
+      hatalar.push(`${yemek.ad} (${kaynakId}): pişmiş ağırlık hesaplanamadı`)
+      tamam = false
+    }
+    if (!tamam) continue
+    const yuzde = (deger: number) => yuvarla((deger / agirlik) * 100)
+    besinler.push({
+      kaynakId,
+      ad: yemek.ad,
+      kategori: 'Türk yemekleri',
+      tahmini: true,
+      degerler: {
+        kalori: yuzde(toplam.kalori),
+        protein: yuzde(toplam.protein),
+        karbonhidrat: yuzde(toplam.karbonhidrat),
+        yag: yuzde(toplam.yag),
+      },
+      porsiyon: { ad: 'porsiyon', miktar: agirlik },
+    })
+  }
+
+  const sapmalar = besinler
+    .map(({ ad, kaynakId, degerler }) => ({
+      ad,
+      kaynakId,
+      kalori: degerler.kalori,
+      makrodan: makrodanKalori(degerler),
+    }))
+    .filter(({ kalori, makrodan }) => buyukSapma(kalori, makrodan))
   return { besinler, hatalar, sapmalar }
 }
 
-const yaz = (sayi: number) => String(Math.round(sayi * 10) / 10).replace('.', ',')
+const yaz = (sayi: number) => String(yuvarla(sayi)).replace('.', ',')
 
 /** İnsanın okuyacağı denetim raporu (Markdown). */
 export function raporYaz(
   { besinler, hatalar, sapmalar }: Sonuc,
   kayitlar: Map<number, UsdaKaydi>,
+  yemekler: Yemek[] = [],
 ): string {
   const liste = (satirlar: string[]) =>
     satirlar.length ? satirlar.map((satir) => `- ${satir}`).join('\n') : 'Yok.'
@@ -184,8 +277,38 @@ ${liste(sapmalar.map((s) => `${s.ad} (${s.kaynakId}): ${yaz(s.kalori)} kcal, mak
 ${besinler
   .map(({ ad, kategori, degerler: d, porsiyon, kaynakId }) => {
     const kayit = kayitlar.get(Number(kaynakId.replace('usda:', '')))
-    return `| ${ad} | ${kategori} | ${yaz(d.kalori)} | ${yaz(d.protein)} | ${yaz(d.karbonhidrat)} | ${yaz(d.yag)} | ${yaz(makrodanKalori(d))} | ${porsiyon ? `1 ${porsiyon.ad} = ${yaz(porsiyon.miktar)} g` : '–'} | ${kaynakId} | ${kayit?.description} (${kayit?.dataType}) |`
+    const usdaAdi = kayit ? `${kayit.description} (${kayit.dataType})` : 'Malzemelerden, tahmini'
+    return `| ${ad} | ${kategori} | ${yaz(d.kalori)} | ${yaz(d.protein)} | ${yaz(d.karbonhidrat)} | ${yaz(d.yag)} | ${yaz(makrodanKalori(d))} | ${porsiyon ? `1 ${porsiyon.ad} = ${yaz(porsiyon.miktar)} g` : '–'} | ${kaynakId} | ${usdaAdi} |`
   })
   .join('\n')}
+${yemekler.length ? yemekRaporu(besinler, yemekler) : ''}`
+}
+
+function yemekRaporu(besinler: HazirBesin[], yemekler: Yemek[]): string {
+  return `
+## Türk yemekleri
+
+Hepsi tahminidir. Malzeme gramları 1 porsiyon içindir.
+
+- Gramlar: Pansiyonlu Okullar İçin Beslenme Hizmetleri Rehberi, MEB, Sağlık Bakanlığı ve Gazi Üniversitesi, 2016
+- Pişme oranları: Antal Bognár, Tables on weight yield of food, BFE-R-02-03, Karlsruhe, 2002
+${yemekler
+  .map((yemek) => {
+    const besin = besinler.find(({ kaynakId }) => kaynakId === `yemek:${yemek.id}`)
+    const agirlik = pismisAgirlik(yemek)
+    const porsiyon = (deger: number) => yaz((deger * agirlik) / 100)
+    const d = besin?.degerler
+    return `
+### ${yemek.ad}
+
+${yemek.malzemeler
+  .map(({ ad, gram, usdaId, pisirmeYagi }) => `- ${ad}: ${yaz(gram)} g (usda:${usdaId})${pisirmeYagi ? ', orana girmez' : ''}`)
+  .join('\n')}
+
+Rehber sayfası: ${yemek.rehberSayfasi}. Pişme oranı: ${String(yemek.oran.deger).replace('.', ',')} (${yemek.oran.satir}). Pişmiş porsiyon: ${agirlik} g.
+${d ? `1 porsiyon: ${porsiyon(d.kalori)} kcal, P ${porsiyon(d.protein)}, K ${porsiyon(d.karbonhidrat)}, Y ${porsiyon(d.yag)}.` : 'Hesaplanamadı.'}
+${yemek.notlar.map((not) => `\n> ${not}`).join('\n>')}
 `
+  })
+  .join('')}`
 }

@@ -1,7 +1,16 @@
 import { expect, test } from 'vitest'
-import { besinleriCikar, buyukSapma, raporYaz, type Secim, type UsdaKaydi } from './besinler'
+import {
+  besinleriCikar,
+  buyukSapma,
+  pismisAgirlik,
+  raporYaz,
+  type Secim,
+  type UsdaKaydi,
+  type Yemek,
+} from './besinler'
 import cikti from './besinler.json'
 import { SECIMLER } from './secim'
+import { YEMEKLER } from './yemekler'
 
 // Uydurma kayıtlar; gerçek besin değeri değildir.
 const kayit = (
@@ -36,6 +45,7 @@ test('değerleri USDA kaydından okur, kaynak numarasını saklar', () => {
       kaynakId: 'usda:1',
       ad: 'Besin 1',
       kategori: 'Sebzeler',
+      tahmini: false,
       degerler: { kalori: 170, protein: 10, karbonhidrat: 10, yag: 10 },
       porsiyon: null,
     },
@@ -106,9 +116,53 @@ test('seçimlerin sırası sonucu ve raporu değiştirmez', () => {
   expect(raporYaz(ters, kayitlar)).toBe(raporYaz(ilk, kayitlar))
 })
 
+const yemek: Yemek = {
+  id: 'deneme',
+  ad: 'Deneme yemeği',
+  rehberSayfasi: 1,
+  malzemeler: [
+    { usdaId: 1, usdaAdi: 'Food 1', ad: 'Bir', gram: 50 },
+    { usdaId: 2, usdaAdi: 'Food 2', ad: 'Yağ', gram: 10, pisirmeYagi: true },
+  ],
+  oran: { deger: 3, satir: 'uydurma' },
+  notlar: [],
+}
+
+test('yemeği malzemelerden ve pişmiş ağırlıktan hesaplar', () => {
+  const kayitlar = harita(
+    kayit(1, { 1008: 300, 1003: 10, 1005: 60, 1004: 2 }),
+    kayit(2, { 1008: 900, 1003: 0, 1005: 0, 1004: 100 }),
+  )
+  // Pişirme yağı orana girmez: 50 × 3 = 150 g. Kalori 150 + 90 = 240, 100 gramda 160.
+  expect(pismisAgirlik(yemek)).toBe(150)
+  const { besinler, hatalar } = besinleriCikar([], kayitlar, [yemek])
+  expect(hatalar).toEqual([])
+  expect(besinler).toEqual([
+    {
+      kaynakId: 'yemek:deneme',
+      ad: 'Deneme yemeği',
+      kategori: 'Türk yemekleri',
+      tahmini: true,
+      degerler: { kalori: 160, protein: 3.3, karbonhidrat: 20, yag: 7.3 },
+      porsiyon: { ad: 'porsiyon', miktar: 150 },
+    },
+  ])
+})
+
+test('bir malzemesi okunamayan yemek listeye girmez', () => {
+  const { besinler, hatalar } = besinleriCikar([], harita(kayit(1, tam)), [yemek])
+  expect(besinler).toEqual([])
+  expect(hatalar).toEqual([
+    'Deneme yemeği (yemek:deneme), Yağ: USDA dosyalarında bulunamadı',
+  ])
+})
+
 test('kayıtlı liste, seçim listesiyle günceldir', () => {
   const ozet = (id: string, ad: string, kategori: string) => `${id} ${ad} ${kategori}`
   expect(cikti.map((b) => ozet(b.kaynakId, b.ad, b.kategori)).sort()).toEqual(
-    SECIMLER.map((s) => ozet(`usda:${s.usdaId}`, s.ad, s.kategori)).sort(),
+    [
+      ...SECIMLER.map((s) => ozet(`usda:${s.usdaId}`, s.ad, s.kategori)),
+      ...YEMEKLER.map((y) => ozet(`yemek:${y.id}`, y.ad, 'Türk yemekleri')),
+    ].sort(),
   )
 })
