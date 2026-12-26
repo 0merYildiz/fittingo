@@ -5,12 +5,23 @@ import type { TumVeriler } from './veritabani'
 
 const degerler = { kalori: 370.5, protein: 13.5, karbonhidrat: 59, yag: 7 }
 const yulaf = { ad: 'Yulaf ığüşöç', birim: 'g' as const, degerler, porsiyon: { ad: 'kase', miktar: 40 } }
+const tarifKopyasi = { ad: 'Lapa', porsiyonDegerleri: degerler, porsiyonAgirligi: null }
 
 function ornek(): TumVeriler {
   return structuredClone({
     besinler: [
       { ...yulaf, id: 'a', favori: true },
       { id: 'b', ad: 'tavuk', birim: 'g', degerler: null, porsiyon: null, favori: false },
+    ],
+    tarifler: [
+      {
+        id: 't',
+        ad: 'Lapa',
+        malzemeler: [{ besinId: 'a', kopya: yulaf, miktar: { tur: 'porsiyon', sayi: 2 } }],
+        porsiyonSayisi: 2.5,
+        pismisAgirlik: 400,
+        favori: true,
+      },
     ],
     ogunKayitlari: [
       {
@@ -21,6 +32,16 @@ function ornek(): TumVeriler {
         besinId: 'silinmis-besin',
         kopya: yulaf,
         miktar: { tur: 'porsiyon', sayi: 1.5 },
+        toplam: degerler,
+      },
+      {
+        id: 'l',
+        eklenme: 2,
+        gun: '2026-12-24',
+        ogun: 'ara',
+        besinId: 't',
+        kopya: tarifKopyasi,
+        miktar: { tur: 'porsiyon', sayi: 1 },
         toplam: degerler,
       },
     ],
@@ -58,7 +79,7 @@ test('yedek, boş uygulamaya yüklenince bütün kayıtlar birebir döner', asyn
   globalThis.indexedDB = new IDBFactory()
   vi.resetModules()
   const yeni = await yukle()
-  const bos = { besinler: [], ogunKayitlari: [], hedefler: [] }
+  const bos = { besinler: [], tarifler: [], ogunKayitlari: [], hedefler: [] }
   expect(await yeni.vt.tumVerileriGetir()).toEqual(bos)
   const sonuc = yeni.y.yedegiOku(icerik)
   if ('hata' in sonuc) throw new Error(sonuc.hata)
@@ -118,6 +139,15 @@ test('tek hatalı kayıt bile yedeğin tamamını reddettirir', async () => {
     (d) => (d.veriler.ogunKayitlari[0].kopya.porsiyon = null),
     (d) => delete d.veriler.ogunKayitlari[0].toplam,
     (d) => (d.veriler.hedefler[0].baslangic = 'bugün'),
+    (d) => delete d.veriler.tarifler,
+    (d) => (d.veriler.tarifler[0].malzemeler = []),
+    (d) => (d.veriler.tarifler[0].porsiyonSayisi = 0),
+    (d) => (d.veriler.tarifler[0].pismisAgirlik = '400'),
+    (d) => (d.veriler.tarifler[0].malzemeler[0].kopya.porsiyon = null),
+    (d) => delete d.veriler.tarifler[0].malzemeler[0].kopya.degerler,
+    // Ağırlığı bilinmeyen tarif gramla yenmiş olamaz.
+    (d) => (d.veriler.ogunKayitlari[1].miktar.tur = 'birim'),
+    (d) => (d.veriler.ogunKayitlari[1].kopya.porsiyonAgirligi = 0),
   ]
   for (const boz of bozmalar) expect(await hataVer(boz), boz.toString()).toContain('hatalı kayıt')
 })
@@ -127,6 +157,8 @@ test('favorilerden önce alınmış yedek yüklenir, besinler yıldızsız gelir
   const eski = JSON.parse(y.yedekOlustur(ornek(), simdi).icerik)
   // Önceki sürümün yazdığı dosya birebir böyleydi.
   eski.surum = 4
+  delete eski.veriler.tarifler
+  eski.veriler.ogunKayitlari.pop()
   for (const besin of eski.veriler.besinler) delete besin.favori
 
   const sonuc = y.yedegiOku(JSON.stringify(eski))
@@ -134,5 +166,23 @@ test('favorilerden önce alınmış yedek yüklenir, besinler yıldızsız gelir
   await vt.verileriDegistir(sonuc.yedek.veriler)
   const beklenen = ornek()
   for (const besin of beklenen.besinler) besin.favori = false
+  beklenen.tarifler = []
+  beklenen.ogunKayitlari.pop()
+  expect(await vt.tumVerileriGetir()).toEqual(beklenen)
+})
+
+test('tariflerden önce alınmış yedek yıldızlarıyla birlikte yüklenir', async () => {
+  const { vt, y } = await yukle()
+  const eski = JSON.parse(y.yedekOlustur(ornek(), simdi).icerik)
+  // Önceki sürümün yazdığı dosya birebir böyleydi.
+  eski.surum = 5
+  delete eski.veriler.tarifler
+  eski.veriler.ogunKayitlari.pop()
+
+  const sonuc = y.yedegiOku(JSON.stringify(eski))
+  if ('hata' in sonuc) throw new Error(sonuc.hata)
+  await vt.verileriDegistir(sonuc.yedek.veriler)
+  const beklenen = { ...ornek(), tarifler: [] }
+  beklenen.ogunKayitlari.pop()
   expect(await vt.tumVerileriGetir()).toEqual(beklenen)
 })

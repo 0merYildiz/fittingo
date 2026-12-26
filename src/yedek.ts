@@ -27,6 +27,7 @@ type Nesne = Record<string, unknown>
 const nesneMi = (x: unknown): x is Nesne => typeof x === 'object' && x !== null && !Array.isArray(x)
 const yaziMi = (x: unknown): x is string => typeof x === 'string' && x !== ''
 const sayiMi = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x) && x >= 0
+const artiMi = (x: unknown) => sayiMi(x) && x > 0
 
 function gunMu(x: unknown): boolean {
   if (!yaziMi(x) || !/^\d{4}-\d{2}-\d{2}$/.test(x)) return false
@@ -38,7 +39,7 @@ const degerlerMi = (x: unknown) =>
   nesneMi(x) && sayiMi(x.kalori) && sayiMi(x.protein) && sayiMi(x.karbonhidrat) && sayiMi(x.yag)
 
 const porsiyonMu = (x: unknown) =>
-  x === null || (nesneMi(x) && yaziMi(x.ad) && sayiMi(x.miktar) && x.miktar > 0)
+  x === null || (nesneMi(x) && yaziMi(x.ad) && artiMi(x.miktar))
 
 const besinVerisiMi = (x: unknown): x is Nesne =>
   nesneMi(x) && yaziMi(x.ad) && (x.birim === 'g' || x.birim === 'ml') && porsiyonMu(x.porsiyon)
@@ -49,8 +50,39 @@ const besinMi = (x: unknown) =>
   typeof x.favori === 'boolean' &&
   (x.degerler === null || degerlerMi(x.degerler))
 
+const besinKopyasiMi = (x: unknown): x is Nesne => besinVerisiMi(x) && degerlerMi(x.degerler)
+
+const tarifKopyasiMi = (x: unknown): x is Nesne =>
+  nesneMi(x) &&
+  yaziMi(x.ad) &&
+  degerlerMi(x.porsiyonDegerleri) &&
+  (x.porsiyonAgirligi === null || artiMi(x.porsiyonAgirligi))
+
+/** Miktarın türü, besinin veya tarifin izin verdiği ölçülerden olmalı. */
+const miktarMi = (x: unknown, birimle: boolean, porsiyonla: boolean) =>
+  nesneMi(x) &&
+  sayiMi(x.sayi) &&
+  ((x.tur === 'birim' && birimle) || (x.tur === 'porsiyon' && porsiyonla))
+
+const malzemeMi = (x: unknown) =>
+  nesneMi(x) &&
+  yaziMi(x.besinId) &&
+  besinKopyasiMi(x.kopya) &&
+  miktarMi(x.miktar, true, x.kopya.porsiyon !== null)
+
+const tarifMi = (x: unknown) =>
+  nesneMi(x) &&
+  yaziMi(x.id) &&
+  yaziMi(x.ad) &&
+  typeof x.favori === 'boolean' &&
+  Array.isArray(x.malzemeler) &&
+  x.malzemeler.length > 0 &&
+  x.malzemeler.every(malzemeMi) &&
+  artiMi(x.porsiyonSayisi) &&
+  (x.pismisAgirlik === null || artiMi(x.pismisAgirlik))
+
 function ogunKaydiMi(x: unknown): boolean {
-  if (!nesneMi(x) || !nesneMi(x.miktar)) return false
+  if (!nesneMi(x)) return false
   const { kopya, miktar } = x
   return (
     yaziMi(x.id) &&
@@ -58,10 +90,8 @@ function ogunKaydiMi(x: unknown): boolean {
     gunMu(x.gun) &&
     ['kahvalti', 'ogle', 'aksam', 'ara'].includes(x.ogun as string) &&
     yaziMi(x.besinId) &&
-    besinVerisiMi(kopya) &&
-    degerlerMi(kopya.degerler) &&
-    (miktar.tur === 'birim' || (miktar.tur === 'porsiyon' && kopya.porsiyon !== null)) &&
-    sayiMi(miktar.sayi) &&
+    ((besinKopyasiMi(kopya) && miktarMi(miktar, true, kopya.porsiyon !== null)) ||
+      (tarifKopyasiMi(kopya) && miktarMi(miktar, kopya.porsiyonAgirligi !== null, true))) &&
     degerlerMi(x.toplam)
   )
 }
@@ -80,11 +110,12 @@ function tabloMu(tablo: unknown, kayitMi: (x: unknown) => boolean, anahtar: stri
 /** Eski sürümde alınmış yedeği bugünkü yapıya çevirir; veritabanındaki geçişlerin karşılığıdır. */
 function bugunkuYapiyaCevir(veriler: unknown, surum: unknown): unknown {
   if (!nesneMi(veriler) || typeof surum !== 'number') return veriler
-  let { besinler } = veriler
+  let { besinler, tarifler } = veriler
   if (surum < 5 && Array.isArray(besinler)) {
     besinler = besinler.map((besin) => (nesneMi(besin) ? { ...besin, favori: false } : besin))
   }
-  return { ...veriler, besinler }
+  if (surum < 6) tarifler = []
+  return { ...veriler, besinler, tarifler }
 }
 
 /** Dosyayı veritabanına dokunmadan denetler. */
@@ -112,12 +143,14 @@ export function yedegiOku(icerik: string): { yedek: Yedek } | { hata: string } {
     !Number.isNaN(Date.parse(x.tarih)) &&
     nesneMi(veriler) &&
     tabloMu(veriler.besinler, besinMi, 'id') &&
+    tabloMu(veriler.tarifler, tarifMi, 'id') &&
     tabloMu(veriler.ogunKayitlari, ogunKaydiMi, 'id') &&
     tabloMu(veriler.hedefler, hedefMi, 'baslangic')
   if (!gecerli) return { hata: 'Yedekte eksik veya hatalı kayıt var, bu yüzden yüklenmedi.' }
   return { yedek: { ...x, veriler } as unknown as Yedek }
 }
 
-export function veriOzeti({ besinler, ogunKayitlari, hedefler }: TumVeriler): string {
-  return `${besinler.length} besin, ${ogunKayitlari.length} öğün kaydı, ${hedefler.length} hedef`
+export function veriOzeti(veriler: TumVeriler): string {
+  const { besinler, tarifler, ogunKayitlari, hedefler } = veriler
+  return `${besinler.length} besin, ${tarifler.length} tarif, ${ogunKayitlari.length} öğün kaydı, ${hedefler.length} hedef`
 }

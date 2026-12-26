@@ -4,6 +4,7 @@ import { hedefDurumu } from './hedef'
 import { HedefFormu } from './HedefFormu'
 import { degerleriTopla } from './hesap'
 import { kaloriGoster, sayiGoster } from './metin'
+import { miktarYazisi } from './MiktarFormu'
 import { OgunDuzenle, OgunEkle } from './OgunFormu'
 import {
   hedefGetir,
@@ -177,7 +178,7 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
                       >
                         <span>
                           <span className="besin-adi">{kayit.kopya.ad}</span>
-                          <span className="soluk">{miktarYazisi(kayit)}</span>
+                          <span className="soluk">{miktarYazisi(kayit.kopya, kayit.miktar)}</span>
                         </span>
                         <span>{kaloriGoster(kayit.toplam.kalori)} kcal</span>
                       </button>
@@ -211,9 +212,4 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
 /** "85 / 150 g"; hedef yoksa yalnızca "85 g" */
 function makroYazisi(yenen: number, hedef: number | undefined): string {
   return hedef === undefined ? `${sayiGoster(yenen)} g` : `${sayiGoster(yenen)} / ${sayiGoster(hedef)} g`
-}
-
-function miktarYazisi({ miktar, kopya }: OgunKaydi): string {
-  const birim = miktar.tur === 'porsiyon' ? kopya.porsiyon?.ad : kopya.birim
-  return `${sayiGoster(miktar.sayi)} ${birim}`
 }

@@ -41,11 +41,41 @@ export interface Miktar {
   sayi: number
 }
 
+/** Tarifin öğüne eklendiği andaki hâli. */
+export interface TarifKopyasi {
+  ad: string
+  porsiyonDegerleri: BesinDegerleri
+  /** Bir porsiyonun gramı. null: pişmiş ağırlık girilmemiş, yalnızca porsiyonla yenir. */
+  porsiyonAgirligi: number | null
+}
+
+export type Kopya = BesinKopyasi | TarifKopyasi
+
+export interface Malzeme {
+  besinId: string
+  kopya: BesinKopyasi
+  miktar: Miktar
+}
+
+export interface TarifVerisi {
+  ad: string
+  malzemeler: Malzeme[]
+  porsiyonSayisi: number
+  /** Yemeğin tamamının gramı; null: girilmedi */
+  pismisAgirlik: number | null
+}
+
+export interface Tarif extends TarifVerisi {
+  id: string
+  favori: boolean
+}
+
 export interface OgunKaydiVerisi {
   gun: string
   ogun: OgunTuru
+  /** Kaynak besinin veya tarifin id'si */
   besinId: string
-  kopya: BesinKopyasi
+  kopya: Kopya
   miktar: Miktar
   toplam: BesinDegerleri
 }
@@ -63,13 +93,14 @@ export interface Hedef extends BesinDegerleri {
 
 interface FittingoSemasi extends DBSchema {
   besinler: { key: string; value: Besin }
+  tarifler: { key: string; value: Tarif }
   ogunKayitlari: { key: string; value: OgunKaydi; indexes: { gun: string } }
   hedefler: { key: string; value: Hedef }
 }
 
 // Tablo yapısı değişince bu sayı artırılır ve upgrade içine yeni bir adım eklenir.
 // Yayınlanmış adımlar değiştirilmez; telefondaki kayıtlar böyle korunur.
-export const SURUM = 5
+export const SURUM = 6
 
 let baglanti: Promise<IDBPDatabase<FittingoSemasi>> | undefined
 
@@ -100,6 +131,9 @@ function veritabaniniAc() {
           await imlec.update({ ...imlec.value, favori: false })
           imlec = await imlec.continue()
         }
+      }
+      if (eskiSurum < 6) {
+        db.createObjectStore('tarifler', { keyPath: 'id' })
       }
     },
     // Uygulamanın yeni sürümü tabloları güncellemek isterse ona engel olma.
@@ -147,6 +181,35 @@ export async function besinSil(id: string): Promise<void> {
   await db.delete('besinler', id)
 }
 
+export async function tarifleriGetir(): Promise<Tarif[]> {
+  const db = await veritabaniniAc()
+  const tarifler = await db.getAll('tarifler')
+  return tarifler.sort((a, b) => a.ad.localeCompare(b.ad, 'tr'))
+}
+
+export async function tarifEkle(veri: TarifVerisi): Promise<void> {
+  const db = await veritabaniniAc()
+  await db.add('tarifler', { ...veri, id: crypto.randomUUID(), favori: false })
+}
+
+export async function tarifGuncelle(tarif: Tarif): Promise<void> {
+  const db = await veritabaniniAc()
+  await db.put('tarifler', tarif)
+}
+
+export async function tarifFavoriYap(id: string, favori: boolean): Promise<void> {
+  const db = await veritabaniniAc()
+  const islem = db.transaction('tarifler', 'readwrite')
+  const tarif = await islem.store.get(id)
+  if (tarif) await islem.store.put({ ...tarif, favori })
+  await islem.done
+}
+
+export async function tarifSil(id: string): Promise<void> {
+  const db = await veritabaniniAc()
+  await db.delete('tarifler', id)
+}
+
 export async function ogunKayitlariniGetir(gun: string): Promise<OgunKaydi[]> {
   const db = await veritabaniniAc()
   const kayitlar = await db.getAllFromIndex('ogunKayitlari', 'gun', gun)
@@ -186,22 +249,29 @@ export async function hedefKaydet(hedef: Hedef): Promise<void> {
 /** Yedeğe giren her şey. Yeni tablo eklenince buraya, yedek.ts'ye ve testine de eklenir. */
 export interface TumVeriler {
   besinler: Besin[]
+  tarifler: Tarif[]
   ogunKayitlari: OgunKaydi[]
   hedefler: Hedef[]
 }
 
-const TABLOLAR = ['besinler', 'ogunKayitlari', 'hedefler'] as const satisfies (keyof TumVeriler)[]
+const TABLOLAR = [
+  'besinler',
+  'tarifler',
+  'ogunKayitlari',
+  'hedefler',
+] as const satisfies (keyof TumVeriler)[]
 
 export async function tumVerileriGetir(): Promise<TumVeriler> {
   const db = await veritabaniniAc()
   // Tek işlemde okunur ki tablolar aynı ana ait olsun.
   const islem = db.transaction(TABLOLAR)
-  const [besinler, ogunKayitlari, hedefler] = await Promise.all([
+  const [besinler, tarifler, ogunKayitlari, hedefler] = await Promise.all([
     islem.objectStore('besinler').getAll(),
+    islem.objectStore('tarifler').getAll(),
     islem.objectStore('ogunKayitlari').getAll(),
     islem.objectStore('hedefler').getAll(),
   ])
-  return { besinler, ogunKayitlari, hedefler }
+  return { besinler, tarifler, ogunKayitlari, hedefler }
 }
 
 /** Bütün verileri siler ve yenilerini yazar. Hata çıkarsa hiçbir şey değişmemiş olur. */
@@ -213,6 +283,7 @@ export async function verileriDegistir(veriler: TumVeriler): Promise<void> {
   try {
     for (const tablo of TABLOLAR) await islem.objectStore(tablo).clear()
     for (const besin of veriler.besinler) await islem.objectStore('besinler').add(besin)
+    for (const tarif of veriler.tarifler) await islem.objectStore('tarifler').add(tarif)
     for (const kayit of veriler.ogunKayitlari) await islem.objectStore('ogunKayitlari').add(kayit)
     for (const hedef of veriler.hedefler) await islem.objectStore('hedefler').add(hedef)
     await bitti

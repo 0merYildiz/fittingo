@@ -1,11 +1,13 @@
 import { aramayaUyar } from './metin'
-import type { Besin } from './veritabani'
 
-/** Aramaya uyan besinleri favoriler ve diğerleri diye ayırır; ikisinin de sırası korunur. */
-export function favorileriAyir(besinler: Besin[], arama: string) {
-  const uyanlar = besinler.filter((besin) => aramayaUyar(besin.ad, arama))
+/** Aramaya uyan besin ve tarifleri favoriler ve diğerleri diye ayırır; ikisinin de sırası korunur. */
+export function favorileriAyir<T extends { ad: string; favori: boolean }>(
+  liste: T[],
+  arama: string,
+) {
+  const uyanlar = liste.filter((kayit) => aramayaUyar(kayit.ad, arama))
   return {
-    favoriler: uyanlar.filter((besin) => besin.favori),
-    digerleri: uyanlar.filter((besin) => !besin.favori),
+    favoriler: uyanlar.filter((kayit) => kayit.favori),
+    digerleri: uyanlar.filter((kayit) => !kayit.favori),
   }
 }

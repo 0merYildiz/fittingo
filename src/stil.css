@@ -493,3 +493,25 @@ dd {
 .liste-basligi:first-child {
   margin-top: 0.25rem;
 }
+
+/* Tarifler */
+.bolum-secimi {
+  margin-top: 0.9rem;
+}
+
+.etiket {
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 0.4rem;
+  color: var(--soluk);
+  font-size: 0.8125rem;
+}
+
+.malzemeler:not(:empty) {
+  margin-bottom: 1rem;
+}
+
+button[aria-invalid] {
+  border-color: var(--hata);
+}

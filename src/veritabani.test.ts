@@ -191,6 +191,7 @@ test('dördüncü sürümdeki besin, öğün ve hedefler korunur', async () => {
       { ...yulaf, id: 'a', favori: false },
       { ...eksik, favori: false },
     ],
+    tarifler: [],
     ogunKayitlari: [kayit],
     hedefler: [hedef],
   })
@@ -213,4 +214,75 @@ test('yıldız kalıcıdır ve besin düzenlenince kaybolmaz', async () => {
   expect((await sonra.besinleriGetir())[1]).toEqual({ ...yildizli, ad: 'Yulaf ezmesi' })
   await sonra.favoriYap(ilkYulaf!.id, false)
   expect((await sonra.besinleriGetir())[1]!.favori).toBe(false)
+})
+
+test('beşinci sürümdeki besin, öğün ve hedefler korunur', async () => {
+  // Tariflerden önce yayınlanan sürümün veritabanı birebir böyleydi.
+  const eski = await openDB('fittingo', 5, {
+    upgrade(db) {
+      db.createObjectStore('besinler', { keyPath: 'id' })
+      db.createObjectStore('ogunKayitlari', { keyPath: 'id' }).createIndex('gun', 'gun')
+      db.createObjectStore('hedefler', { keyPath: 'baslangic' })
+    },
+  })
+  const besin = { ...yulaf, id: 'a', favori: true }
+  const kayit = {
+    id: 'k',
+    eklenme: 1,
+    gun: '2026-12-24',
+    ogun: 'kahvalti',
+    besinId: 'a',
+    kopya: yulaf,
+    miktar: { tur: 'birim', sayi: 100 },
+    toplam: yulaf.degerler,
+  }
+  const hedef = { baslangic: '2026-12-24', kalori: 2200, protein: 150, karbonhidrat: 220, yag: 70 }
+  await eski.add('besinler', besin)
+  await eski.add('ogunKayitlari', kayit)
+  await eski.add('hedefler', hedef)
+  eski.close()
+
+  const vt = await import('./veritabani')
+  expect(await vt.tumVerileriGetir()).toEqual({
+    besinler: [besin],
+    tarifler: [],
+    ogunKayitlari: [kayit],
+    hedefler: [hedef],
+  })
+})
+
+test('tarif kalıcıdır; değişse ve silinse de eski öğün kaydı aynı kalır', async () => {
+  const vt = await import('./veritabani')
+  const { ogunKaydiOlustur } = await import('./hesap')
+  const { tarifKopyala } = await import('./tarif')
+  const veri = {
+    ad: 'Lapa',
+    malzemeler: [
+      {
+        besinId: 'a',
+        kopya: { ...yulaf, degerler: yulaf.degerler! },
+        miktar: { tur: 'porsiyon' as const, sayi: 2 },
+      },
+    ],
+    porsiyonSayisi: 2,
+    pismisAgirlik: 400,
+  }
+  await vt.tarifEkle(veri)
+  const [tarif] = await vt.tarifleriGetir()
+  expect(tarif).toEqual({ ...veri, id: expect.any(String), favori: false })
+  await vt.ogunKaydiEkle(
+    ogunKaydiOlustur('2026-12-27', 'ara', tarif!.id, tarifKopyala(tarif!), { tur: 'birim', sayi: 200 }),
+  )
+  const onceki = await vt.ogunKayitlariniGetir('2026-12-27')
+  // 80 g yulaf 296 kcal; 400 gramlık yemeğin yarısı yendi.
+  expect(onceki[0]!.toplam.kalori).toBeCloseTo(148)
+
+  await vt.tarifFavoriYap(tarif!.id, true)
+  await vt.tarifGuncelle({ ...(await vt.tarifleriGetir())[0]!, ad: 'Yulaf lapası', porsiyonSayisi: 1 })
+  expect((await vt.tarifleriGetir())[0]).toMatchObject({ ad: 'Yulaf lapası', favori: true })
+  expect(await vt.ogunKayitlariniGetir('2026-12-27')).toEqual(onceki)
+
+  await vt.tarifSil(tarif!.id)
+  expect(await vt.tarifleriGetir()).toEqual([])
+  expect(await vt.ogunKayitlariniGetir('2026-12-27')).toEqual(onceki)
 })

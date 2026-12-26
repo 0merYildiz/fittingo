@@ -1,5 +1,6 @@
-import { sayiGoster } from './metin'
-import type { BesinVerisi } from './veritabani'
+import { kaloriGoster, sayiGoster } from './metin'
+import { tarifKopyala } from './tarif'
+import type { BesinVerisi, Tarif } from './veritabani'
 
 /** Listelerde besin adının altında görünen değerler. */
 export function BesinOzeti({ besin }: { besin: BesinVerisi }) {
@@ -14,6 +15,17 @@ export function BesinOzeti({ besin }: { besin: BesinVerisi }) {
           <br />1 {porsiyon.ad} = {sayiGoster(porsiyon.miktar)} {birim}
         </>
       )}
+    </span>
+  )
+}
+
+export function TarifOzeti({ tarif }: { tarif: Tarif }) {
+  const { porsiyonDegerleri: degerler, porsiyonAgirligi } = tarifKopyala(tarif)
+  return (
+    <span className="soluk">
+      1 porsiyon{porsiyonAgirligi !== null && ` (${sayiGoster(porsiyonAgirligi)} g)`}:{' '}
+      {kaloriGoster(degerler.kalori)} kcal, P {sayiGoster(degerler.protein)}, K{' '}
+      {sayiGoster(degerler.karbonhidrat)}, Y {sayiGoster(degerler.yag)}
     </span>
   )
 }
