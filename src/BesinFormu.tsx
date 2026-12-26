@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { taslagiDenetle, taslakOlustur, type BesinTaslagi, type Hatalar } from './besinTaslagi'
+import { besiniDuzenle, taslagiDenetle, taslakOlustur, type BesinTaslagi, type Hatalar } from './besinTaslagi'
 import { Pencere, Soru } from './Pencere'
 import { besinEkle, besinGuncelle, besinSil, type Besin } from './veritabani'
 
 interface Ozellikler {
   /** null: yeni besin */
   besin: Besin | null
+  /** Yeni besinin kategorisi */
+  kategori?: string | null
   kapat: () => void
   /** Kayıt eklenince, değişince veya silinince çağrılır. */
   degisti: () => void
 }
 
-export function BesinFormu({ besin, kapat, degisti }: Ozellikler) {
+export function BesinFormu({ besin, kategori, kapat, degisti }: Ozellikler) {
   const pencere = useRef<HTMLDialogElement>(null)
   const [ilkTaslak] = useState(() => taslakOlustur(besin))
   const [taslak, setTaslak] = useState(ilkTaslak)
@@ -58,7 +60,10 @@ export function BesinFormu({ besin, kapat, degisti }: Ozellikler) {
     }
     setHatalar({})
     void calistir(
-      () => (besin ? besinGuncelle({ ...besin, ...sonuc.veri }) : besinEkle(sonuc.veri)),
+      () =>
+        besin
+          ? besinGuncelle(besiniDuzenle(besin, sonuc.veri))
+          : besinEkle(sonuc.veri, kategori),
       'Kaydedilemedi. Yeniden dene.',
     )
   }
@@ -96,6 +101,13 @@ export function BesinFormu({ besin, kapat, degisti }: Ozellikler) {
         </header>
 
         <div className="kaydirilan">
+          {besin?.kaynakId && !besin.duzeltildi && (
+            <p className="soluk form-aciklamasi">
+              {besin.tahmini
+                ? 'Tahmini değerler. Malzemelerinden, USDA FoodData Central verisiyle hesaplandı.'
+                : 'Değerlerin kaynağı: USDA FoodData Central.'}
+            </p>
+          )}
           {kutu('ad', 'Ad', false, 'Örneğin yulaf')}
 
           <fieldset className="alan">

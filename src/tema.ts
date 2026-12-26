@@ -41,7 +41,7 @@ function telefonuIzle(degisti: () => void) {
 }
 
 /** Temayı sayfaya uygular. `ustRenk`: ekranın en üstündeki zeminin stil.css'teki adı. */
-export function useTema(ustRenk: '--alan' | '--zemin') {
+export function useTema(ustRenk: string) {
   const [tema, setTema] = useState(() => kayitliTema())
   const telefonKoyu = useSyncExternalStore(telefonuIzle, () => matchMedia(KOYU_SORGUSU).matches)
   const koyu = koyuMu(tema, telefonKoyu)

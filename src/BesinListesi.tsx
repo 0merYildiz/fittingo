@@ -1,7 +1,9 @@
-import { BesinOzeti, TarifOzeti } from './BesinOzeti'
+import { TarifOzeti } from './BesinOzeti'
 import { BosListe } from './BosListe'
 import { favorileriAyir } from './favori'
-import { aramayaUyar } from './metin'
+import { Ikon } from './Ikon'
+import { BardakAciklamasi, KucukBardak } from './KucukBardak'
+import { aramayaUyar, kaloriGoster, sayiGoster } from './metin'
 import type { Besin, Tarif } from './veritabani'
 
 interface AramaOzellikleri {
@@ -22,6 +24,41 @@ export function AramaKutusu({ arama, degistir, yazi }: AramaOzellikleri) {
       autoCorrect="off"
       enterKeyHint="search"
     />
+  )
+}
+
+function BesinSatiri({ besin, sec }: { besin: Besin; sec: () => void }) {
+  const { degerler, birim, porsiyon } = besin
+  return (
+    <button type="button" className="besin bardakli" onClick={sec}>
+      <KucukBardak degerler={degerler} />
+      <span className="besin-bilgisi">
+        <span className="besin-adi">{besin.ad}</span>
+        {degerler ? (
+          <>
+            <span className="soluk makro-satiri">
+              <span>P {sayiGoster(degerler.protein)}</span>
+              <span>K {sayiGoster(degerler.karbonhidrat)}</span>
+              <span>Y {sayiGoster(degerler.yag)}</span>
+            </span>
+            {porsiyon && (
+              <span className="soluk">
+                1 {porsiyon.ad}: {kaloriGoster((degerler.kalori * porsiyon.miktar) / 100)} kcal
+              </span>
+            )}
+          </>
+        ) : (
+          <span className="eksik">Değerleri eksik, tamamlamak için dokun</span>
+        )}
+      </span>
+      {degerler && (
+        <span className="besin-kalorisi">
+          <strong>{kaloriGoster(degerler.kalori)}</strong> kcal
+          {birim === 'ml' && <span>100 ml</span>}
+          {besin.tahmini && <span className="etiket">tahmini</span>}
+        </span>
+      )}
+    </button>
   )
 }
 
@@ -53,13 +90,17 @@ export function BesinListesi<T extends Besin | Tarif>({
     <ul>
       {kayitlar.map((kayit) => (
         <li key={kayit.id} className="besin-satiri">
-          <button type="button" className="besin" onClick={() => sec(kayit)}>
-            <span className="besin-adi">
-              {kayit.ad}
-              {favorilerUstte && 'malzemeler' in kayit && <span className="etiket">Tarif</span>}
-            </span>
-            {'malzemeler' in kayit ? <TarifOzeti tarif={kayit} /> : <BesinOzeti besin={kayit} />}
-          </button>
+          {'malzemeler' in kayit ? (
+            <button type="button" className="besin" onClick={() => sec(kayit)}>
+              <span className="besin-adi">
+                {kayit.ad}
+                {favorilerUstte && <span className="etiket">Tarif</span>}
+              </span>
+              <TarifOzeti tarif={kayit} />
+            </button>
+          ) : (
+            <BesinSatiri besin={kayit} sec={() => sec(kayit)} />
+          )}
           {favoriDegistir && (
             <button
               type="button"
@@ -68,9 +109,7 @@ export function BesinListesi<T extends Besin | Tarif>({
               aria-pressed={kayit.favori}
               onClick={() => favoriDegistir(kayit)}
             >
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-                <path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" />
-              </svg>
+              <Ikon ad="yildiz" />
             </button>
           )}
         </li>
@@ -82,9 +121,18 @@ export function BesinListesi<T extends Besin | Tarif>({
   if (uyanlar.length === 0) return <p className="soluk">Bu aramaya uyan kayıt yok.</p>
 
   const { favoriler, digerleri } = favorileriAyir(liste, arama)
-  if (!favorilerUstte || favoriler.length === 0) return satirlar(uyanlar)
+  const aciklama = uyanlar.some((kayit) => !('malzemeler' in kayit)) && <BardakAciklamasi />
+  if (!favorilerUstte || favoriler.length === 0) {
+    return (
+      <>
+        {aciklama}
+        {satirlar(uyanlar)}
+      </>
+    )
+  }
   return (
     <>
+      {aciklama}
       <h2 className="liste-basligi">Favoriler</h2>
       {satirlar(favoriler)}
       {digerleri.length > 0 && (

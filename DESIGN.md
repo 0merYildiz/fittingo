@@ -35,6 +35,18 @@ Tema Diğer sekmesinden seçilir: Otomatik (telefonun ayarını izler), Açık v
 - Bu dört renk yalnızca öğünü anlatır; süs, uyarı veya başka bir anlam için kullanılmaz.
 - Öğün hiçbir yerde yalnızca renkle anlatılmaz, yanında ikonu veya adı bulunur.
 
+### Kategori ve makro renkleri
+
+Besinler ekranındaki kutuların rengi `--kat-...` değişkenleridir: açıkta yumuşak, koyuda derin tonlar. Üstlerindeki yazı ve ikon `--yazi` rengindedir. Kategori her zaman adı ve ikonuyla birlikte gösterilir.
+
+| Makro | Değişken | Açık | Koyu |
+|---|---|---|---|
+| Yağ | `--yag` | `#1f5f78` | `#a5dcea` |
+| Protein | `--protein` | `#3f9c74` | `#52b98a` |
+| Karbonhidrat | `--karbonhidrat` | `#c3b1f0` | `#7a66b8` |
+
+Makro renkleri yalnızca besin bardağında kullanılır; gramları yanında yazar, anlamları listenin üstünde açıklanır.
+
 ### Okunurluk
 
 Yazı ile zemini arasındaki kontrast en az 4,5:1, kutu kenarı ve anlamlı ikonlarda en az 3:1 olur. Kapalı düğmeler bunun dışındadır. Tablodaki renkler ölçüldü; bir renk değişirse yeniden ölçülür.
@@ -72,7 +84,7 @@ Yazı ile zemini arasındaki kontrast en az 4,5:1, kutu kenarı ve anlamlı ikon
 - Gölge ve renk geçişi yoktur; parçaları renk alanları ayırır.
 - **Kart:** solda renkli ikon kutusu, ortada ad ve ayrıntı, sağda yuvarlak **+** düğmesi. Ayrıntı sığmazsa üç noktayla kesilir.
 - **Ana düğme** dolu, ikinci derece düğme 2 px çerçevelidir. Ekranda tek ana düğme bulunur; kartlardaki **+** ve **Set ekle** düğmeleri ayrıdır.
-- **Liste kartı:** Köşesi 16 px, içi alçak: ad kalın, ayrıntı altında ve soluk. Besinde renkli kutu yoktur, çünkü öğün renkleri yalnızca öğünü anlatır.
+- **Liste kartı:** Köşesi 16 px, içi alçak: ad kalın, ayrıntı altında ve soluk. Besinin solunda öğün rengi değil, küçük bardağı durur.
 - **Boş liste:** 36 px ikon ve ne yapılacağını söyleyen tek cümle.
 - Formlarda düğmeler altta, başparmağın yanında durur.
 
@@ -93,6 +105,14 @@ Yazı ile zemini arasındaki kontrast en az 4,5:1, kutu kenarı ve anlamlı ikon
 - Aşma bir uyarı veya hata değildir; kırmızı kullanılmaz.
 - Dalga büyük sayının arkasına yükseldiğinde, sayının dalga üstünde kalan kısmı `--ogun-yazi` rengine döner. Koyu temada bu şarttır.
 - Yemek eklenince dalga kısa ve yumuşak biçimde yükselir. iPhone'da "Hareketi Azalt" açıksa doğrudan yeni yerinde görünür.
+
+## Besinler
+
+- İlk görünüm: arama, favoriler ve iki sütun renkli kategori kutusu. Boş kategori gösterilmez. Kategorisiz besinler "Eklediklerim" kutusundadır.
+- Arama her zaman bütün besinlerde çalışır; yazınca kutuların yerine sonuçlar gelir.
+- Kutuya dokununca kategorinin sayfası açılır: üstte kategori renginde, altı 36 px yuvarlak alan ve geri düğmesi.
+- **Küçük bardak** besinin 100 gramıdır (veya 100 ml'si). Alttan yukarı karbonhidrat, protein, yağ; boş kalan kısım su, lif ve benzeridir.
+- Malzemelerinden hesaplanan yemekte "tahmini" etiketi bulunur. Kullanıcı değerini değiştirince etiket kalkar.
 
 ## Sekmeler
 

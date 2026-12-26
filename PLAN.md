@@ -117,7 +117,7 @@ Ortak ölçüt: testler ve derleme geçer, özellik iPhone'da uçak modunda çal
 | 3.1 (tamam) | Kaynakları ve kategorileri belirleme; USDA'nın kullanım koşullarını doğrulama | Açık sorular yanıtlanır |
 | 3.2 (tamam) | USDA FoodData Central'dan alan script ve denetim raporu | Script yeniden çalışınca aynı sonucu verir; her besinde kaynak ID'si var |
 | 3.3 (tamam) | **30 besinlik örnek:** temel gıdalar ve birkaç Türk yemeği | **Kullanıcı onaylar; onaysız 3.4'e geçilmez** |
-| 3.4 (V) | 30 besini uygulamaya aktarma, yeni alanlar, liste sayfasında kategori ve "tahmini" işareti | Tekrar aktarma kopya oluşturmaz; kullanıcının eklediği, düzelttiği ve sildiği besinlere dokunmaz |
+| 3.4 (V, denemede) | 30 besini uygulamaya aktarma, yeni alanlar, liste sayfasında kategori ve "tahmini" işareti | Tekrar aktarma kopya oluşturmaz; kullanıcının eklediği, düzelttiği ve sildiği besinlere dokunmaz |
 | 3.5 | Temel gıdaları kategori kategori tamamlama | Büyük sapmalar listelenir, kullanıcı karar verir |
 | 3.6 | Türk yemeklerini tamamlama, toplam yaklaşık 1000 | Her yemeğin malzeme gramları, pişmiş ağırlığı ve bunların kaynağı kayıtlı |
 
@@ -140,7 +140,9 @@ Kurallar:
 - Kalori, 4P+4K+9Y ile karşılaştırılır; fark hem %15'ten hem 20 kcal'den fazlaysa besin listelenir, kendiliğinden düzeltilmez. Lif ve alkol gerçek sapma nedeni olabilir.
 - Pişme oranı, yemeğin türüne ve pişirme yöntemine uyan satırdan alınır; hangi satır olduğu yazılır. Oranların kimi suyu saymaz, kimi sayar: hesap aynı tanımla yapılır. Birebir satır yoksa en yakın yemeğinki kullanılır ve not düşülür.
 - Yemeklerde kesinlik aranmaz (kullanıcı kararı): rehberin gramlarına güvenilir, küçük farklar kovalanmaz, varsayımlar `rapor.md`'ye yazılır.
-- Eşleştirme ada göre değil, kaynak ID'sine göre yapılır.
+- Hazır besinler güncellemeyle kendiliğinden gelir. Seçilen tasarım: Çarşı + Bardakta besin (`DESIGN.md`).
+- Eşleştirme ada göre değil, kaynak ID'sine göre yapılır. Gelmiş kaynak ID'leri `gelenHazirBesinler` tablosunda durur; silinen besin bu sayede geri gelmez.
+- Listede sonradan düzeltilen değer, yalnızca kullanıcının değiştirmediği hazır besine yansır.
 - Arama Türkçe karakterden bağımsızdır. Bu şimdiden çalışıyor; 1000 besinle hızı da denenir.
 
 ### 4. Spor
@@ -180,7 +182,6 @@ Tahmin edilmeyecek; ilgili parçadan önce sorulacak.
 
 | Parça | Soru |
 |---|---|
-| 3.4 | Hazır besinler kendiliğinden mi gelsin, yoksa Diğer'deki bir düğmeyle mi? |
 | 4.2 | Aktivitede süre dışında ne girilecek: mesafe, zorluk, not? |
 | 4.5 | Program haftanın belirli günlerine mi bağlı, yoksa sırayla mı ilerliyor? |
 | 5.1 | "Hedef" hangisi: kilo, bel veya ikisi? Hedef tarihi olacak mı? |

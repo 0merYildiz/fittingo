@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest'
+import { KENDI_BESINI } from './veritabani'
 import { taslagiDenetle, taslakOlustur, type BesinTaslagi } from './besinTaslagi'
 
 const yumurta: BesinTaslagi = {
@@ -51,7 +52,7 @@ test('sınırdaki gerçek besinler kabul edilir', () => {
 })
 
 test('değeri eksik eski besin boş kutularla açılır, 0 yazılmaz', () => {
-  const taslak = taslakOlustur({ id: 'a', ad: 'yulaf', birim: 'g', degerler: null, porsiyon: null, favori: false })
+  const taslak = taslakOlustur({ id: 'a', ad: 'yulaf', birim: 'g', degerler: null, porsiyon: null, favori: false, ...KENDI_BESINI })
   expect(taslak.ad).toBe('yulaf')
   expect(taslak.kalori).toBe('')
   expect('hatalar' in taslagiDenetle(taslak)).toBe(true)

@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest'
+import { KENDI_BESINI } from './veritabani'
 import { besinKopyala, degerleriTopla, miktarinDegerleri, miktariDenetle, ogunKaydiOlustur } from './hesap'
 import { kaloriGoster, sayiGoster } from './metin'
 import type { Besin } from './veritabani'
@@ -6,6 +7,7 @@ import type { Besin } from './veritabani'
 const yumurta: Besin = {
   id: 'y',
   favori: false,
+  ...KENDI_BESINI,
   ad: 'Yumurta',
   birim: 'g',
   degerler: { kalori: 143, protein: 12.6, karbonhidrat: 0.7, yag: 9.5 },

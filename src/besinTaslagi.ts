@@ -29,6 +29,19 @@ export function taslakOlustur(besin: Besin | null): BesinTaslagi {
   }
 }
 
+/** Düzenlenen besinin kaydedilecek hâli. */
+export function besiniDuzenle(besin: Besin, veri: BesinVerisi): Besin {
+  const ayni = (alan: keyof BesinVerisi) => JSON.stringify(besin[alan]) === JSON.stringify(veri[alan])
+  const degisti = !(ayni('ad') && ayni('birim') && ayni('degerler') && ayni('porsiyon'))
+  return {
+    ...besin,
+    ...veri,
+    // Değerini kullanıcı yazdıysa artık bizim tahminimiz değildir.
+    tahmini: besin.tahmini && ayni('degerler'),
+    duzeltildi: besin.duzeltildi || (besin.kaynakId !== null && degisti),
+  }
+}
+
 // Saf yağ 100 g'da 900 kcal'dir; daha yükseği olamaz.
 const EN_COK_KALORI = 900
 const EN_COK_PORSIYON = 5000

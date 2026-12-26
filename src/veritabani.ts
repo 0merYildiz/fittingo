@@ -1,4 +1,5 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
+import type { HazirBesin } from '../araclar/besinler/besinler'
 import { hareketKopyala } from './antrenmanKaydi'
 
 export type Birim = 'g' | 'ml'
@@ -27,6 +28,19 @@ export interface BesinVerisi {
 export interface Besin extends BesinVerisi {
   id: string
   favori: boolean
+  /** Hazır besinin kaynağı, örneğin "usda:169757". null: kullanıcının kendi eklediği besin */
+  kaynakId: string | null
+  /** null: kategorisiz, "Eklediklerim" altında görünür */
+  kategori: string | null
+  /** Değerleri malzemelerinden hesaplanan yemek */
+  tahmini: boolean
+  /** Hazır besini kullanıcı değiştirdi; güncellemeler artık ona dokunmaz. */
+  duzeltildi: boolean
+}
+
+/** Uygulamayla gelmiş hazır besin. Besin silinse de burada kalır, böylece geri gelmez. */
+export interface GelenHazirBesin {
+  kaynakId: string
 }
 
 export type OgunTuru = 'kahvalti' | 'ogle' | 'aksam' | 'ara'
@@ -143,6 +157,7 @@ export interface Antrenman {
 
 interface FittingoSemasi extends DBSchema {
   besinler: { key: string; value: Besin }
+  gelenHazirBesinler: { key: string; value: GelenHazirBesin }
   tarifler: { key: string; value: Tarif }
   ogunKayitlari: { key: string; value: OgunKaydi; indexes: { gun: string } }
   hedefler: { key: string; value: Hedef }
@@ -153,7 +168,10 @@ interface FittingoSemasi extends DBSchema {
 
 // Tablo yapısı değişince bu sayı artırılır ve upgrade içine yeni bir adım eklenir.
 // Yayınlanmış adımlar değiştirilmez; telefondaki kayıtlar böyle korunur.
-export const SURUM = 8
+export const SURUM = 9
+
+/** Kullanıcının kendi eklediği besinin, hazır besinlerle ilgili alanları */
+export const KENDI_BESINI = { kaynakId: null, kategori: null, tahmini: false, duzeltildi: false }
 
 let baglanti: Promise<IDBPDatabase<FittingoSemasi>> | undefined
 
@@ -195,6 +213,15 @@ function veritabaniniAc() {
       if (eskiSurum < 8) {
         db.createObjectStore('antrenmanlar', { keyPath: 'id' })
       }
+      if (eskiSurum < 9) {
+        db.createObjectStore('gelenHazirBesinler', { keyPath: 'kaynakId' })
+        // Eldeki besinler kullanıcınındır; yalnızca yeni alanlar eklenir.
+        let imlec = await islem.objectStore('besinler').openCursor()
+        while (imlec) {
+          await imlec.update({ ...imlec.value, ...KENDI_BESINI })
+          imlec = await imlec.continue()
+        }
+      }
     },
     // Uygulamanın yeni sürümü tabloları güncellemek isterse ona engel olma.
     blocking(_eski, _yeni, olay) {
@@ -218,9 +245,49 @@ export async function besinleriGetir(): Promise<Besin[]> {
   return besinler.sort((a, b) => a.ad.localeCompare(b.ad, 'tr'))
 }
 
-export async function besinEkle(veri: BesinVerisi): Promise<void> {
+export async function besinEkle(veri: BesinVerisi, kategori: string | null = null): Promise<void> {
   const db = await veritabaniniAc()
-  await db.add('besinler', { ...veri, id: crypto.randomUUID(), favori: false })
+  await db.add('besinler', {
+    ...veri,
+    ...KENDI_BESINI,
+    kategori,
+    id: crypto.randomUUID(),
+    favori: false,
+  })
+}
+
+/**
+ * Hazır listeyi besinlerle birleştirir. Yeni olanları ekler, değeri sonradan düzeltilenleri günceller.
+ * Kullanıcının eklediği, düzelttiği ve sildiği besinlere dokunmaz; her açılışta çalıştırılabilir.
+ */
+export async function hazirBesinleriAktar(liste: HazirBesin[]): Promise<void> {
+  const db = await veritabaniniAc()
+  const islem = db.transaction(['besinler', 'gelenHazirBesinler'], 'readwrite')
+  const besinler = islem.objectStore('besinler')
+  const gelenler = islem.objectStore('gelenHazirBesinler')
+  const gelmis = new Set(await gelenler.getAllKeys())
+  const mevcut = new Map((await besinler.getAll()).map((besin) => [besin.kaynakId, besin]))
+  for (const { kaynakId, ad, kategori, tahmini, degerler, porsiyon } of liste) {
+    const veri = { ad, kategori, tahmini, degerler, porsiyon }
+    const eski = mevcut.get(kaynakId)
+    if (eski) {
+      const ayni = Object.entries(veri).every(
+        ([alan, deger]) => JSON.stringify(eski[alan as keyof typeof veri]) === JSON.stringify(deger),
+      )
+      if (!eski.duzeltildi && !ayni) await besinler.put({ ...eski, ...veri })
+    } else if (!gelmis.has(kaynakId)) {
+      await besinler.add({
+        ...veri,
+        kaynakId,
+        birim: 'g',
+        id: crypto.randomUUID(),
+        favori: false,
+        duzeltildi: false,
+      })
+    }
+    if (!gelmis.has(kaynakId)) await gelenler.add({ kaynakId })
+  }
+  await islem.done
 }
 
 export async function besinGuncelle(besin: Besin): Promise<void> {
@@ -406,6 +473,7 @@ export async function antrenmanSil(id: string): Promise<void> {
 /** Yedeğe giren her şey. Yeni tablo eklenince buraya, yedek.ts'ye ve testine de eklenir. */
 export interface TumVeriler {
   besinler: Besin[]
+  gelenHazirBesinler: GelenHazirBesin[]
   tarifler: Tarif[]
   ogunKayitlari: OgunKaydi[]
   hareketler: Hareket[]
@@ -416,6 +484,7 @@ export interface TumVeriler {
 
 const TABLOLAR = [
   'besinler',
+  'gelenHazirBesinler',
   'tarifler',
   'ogunKayitlari',
   'hareketler',
@@ -428,9 +497,18 @@ export async function tumVerileriGetir(): Promise<TumVeriler> {
   const db = await veritabaniniAc()
   // Tek işlemde okunur ki tablolar aynı ana ait olsun.
   const islem = db.transaction(TABLOLAR)
-  const [besinler, tarifler, ogunKayitlari, hareketler, sablonlar, antrenmanlar, hedefler] =
-    await Promise.all([
+  const [
+    besinler,
+    gelenHazirBesinler,
+    tarifler,
+    ogunKayitlari,
+    hareketler,
+    sablonlar,
+    antrenmanlar,
+    hedefler,
+  ] = await Promise.all([
     islem.objectStore('besinler').getAll(),
+    islem.objectStore('gelenHazirBesinler').getAll(),
     islem.objectStore('tarifler').getAll(),
     islem.objectStore('ogunKayitlari').getAll(),
     islem.objectStore('hareketler').getAll(),
@@ -438,7 +516,16 @@ export async function tumVerileriGetir(): Promise<TumVeriler> {
     islem.objectStore('antrenmanlar').getAll(),
     islem.objectStore('hedefler').getAll(),
   ])
-  return { besinler, tarifler, ogunKayitlari, hareketler, sablonlar, antrenmanlar, hedefler }
+  return {
+    besinler,
+    gelenHazirBesinler,
+    tarifler,
+    ogunKayitlari,
+    hareketler,
+    sablonlar,
+    antrenmanlar,
+    hedefler,
+  }
 }
 
 /** Bütün verileri siler ve yenilerini yazar. Hata çıkarsa hiçbir şey değişmemiş olur. */
@@ -450,6 +537,9 @@ export async function verileriDegistir(veriler: TumVeriler): Promise<void> {
   try {
     for (const tablo of TABLOLAR) await islem.objectStore(tablo).clear()
     for (const besin of veriler.besinler) await islem.objectStore('besinler').add(besin)
+    for (const gelen of veriler.gelenHazirBesinler) {
+      await islem.objectStore('gelenHazirBesinler').add(gelen)
+    }
     for (const tarif of veriler.tarifler) await islem.objectStore('tarifler').add(tarif)
     for (const kayit of veriler.ogunKayitlari) await islem.objectStore('ogunKayitlari').add(kayit)
     for (const hareket of veriler.hareketler) await islem.objectStore('hareketler').add(hareket)

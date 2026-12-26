@@ -17,7 +17,10 @@ type Sekme = (typeof SEKMELER)[number]['kimlik']
 
 export function App() {
   const [acikSekme, setAcikSekme] = useState<Sekme>('bugun')
-  const { tema, temaSec } = useTema(acikSekme === 'bugun' ? '--alan' : '--zemin')
+  const [besinlerinRengi, setBesinlerinRengi] = useState('--zemin')
+  const { tema, temaSec } = useTema(
+    acikSekme === 'bugun' ? '--alan' : acikSekme === 'besinler' ? besinlerinRengi : '--zemin',
+  )
 
   return (
     <div className="uygulama">
@@ -27,7 +30,10 @@ export function App() {
           {sekme.kimlik === 'bugun' ? (
             <BugunEkrani acik={acikSekme === 'bugun'} />
           ) : sekme.kimlik === 'besinler' ? (
-            <BesinlerEkrani acik={acikSekme === 'besinler'} />
+            <BesinlerEkrani
+              acik={acikSekme === 'besinler'}
+              ustRenkDegisti={setBesinlerinRengi}
+            />
           ) : sekme.kimlik === 'antrenman' ? (
             <AntrenmanEkrani acik={acikSekme === 'antrenman'} />
           ) : (

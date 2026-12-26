@@ -1,5 +1,5 @@
 import { gunYaz } from './gun'
-import { SURUM, type TumVeriler } from './veritabani'
+import { KENDI_BESINI, SURUM, type TumVeriler } from './veritabani'
 
 export interface Yedek {
   uygulama: 'fittingo'
@@ -48,7 +48,13 @@ const besinMi = (x: unknown) =>
   besinVerisiMi(x) &&
   yaziMi(x.id) &&
   typeof x.favori === 'boolean' &&
+  (x.kaynakId === null || yaziMi(x.kaynakId)) &&
+  (x.kategori === null || yaziMi(x.kategori)) &&
+  typeof x.tahmini === 'boolean' &&
+  typeof x.duzeltildi === 'boolean' &&
   (x.degerler === null || degerlerMi(x.degerler))
+
+const gelenHazirMi = (x: unknown) => nesneMi(x) && yaziMi(x.kaynakId)
 
 const besinKopyasiMi = (x: unknown): x is Nesne => besinVerisiMi(x) && degerlerMi(x.degerler)
 
@@ -156,7 +162,7 @@ function tabloMu(tablo: unknown, kayitMi: (x: unknown) => boolean, anahtar: stri
 /** Eski sürümde alınmış yedeği bugünkü yapıya çevirir; veritabanındaki geçişlerin karşılığıdır. */
 function bugunkuYapiyaCevir(veriler: unknown, surum: unknown): unknown {
   if (!nesneMi(veriler) || typeof surum !== 'number') return veriler
-  let { besinler, tarifler, hareketler, sablonlar, antrenmanlar } = veriler
+  let { besinler, gelenHazirBesinler, tarifler, hareketler, sablonlar, antrenmanlar } = veriler
   if (surum < 5 && Array.isArray(besinler)) {
     besinler = besinler.map((besin) => (nesneMi(besin) ? { ...besin, favori: false } : besin))
   }
@@ -166,7 +172,21 @@ function bugunkuYapiyaCevir(veriler: unknown, surum: unknown): unknown {
     sablonlar = []
   }
   if (surum < 8) antrenmanlar = []
-  return { ...veriler, besinler, tarifler, hareketler, sablonlar, antrenmanlar }
+  if (surum < 9) {
+    gelenHazirBesinler = []
+    if (Array.isArray(besinler)) {
+      besinler = besinler.map((x) => (nesneMi(x) ? { ...x, ...KENDI_BESINI } : x))
+    }
+  }
+  return {
+    ...veriler,
+    besinler,
+    gelenHazirBesinler,
+    tarifler,
+    hareketler,
+    sablonlar,
+    antrenmanlar,
+  }
 }
 
 /** Dosyayı veritabanına dokunmadan denetler. */
@@ -194,6 +214,7 @@ export function yedegiOku(icerik: string): { yedek: Yedek } | { hata: string } {
     !Number.isNaN(Date.parse(x.tarih)) &&
     nesneMi(veriler) &&
     tabloMu(veriler.besinler, besinMi, 'id') &&
+    tabloMu(veriler.gelenHazirBesinler, gelenHazirMi, 'kaynakId') &&
     tabloMu(veriler.tarifler, tarifMi, 'id') &&
     tabloMu(veriler.ogunKayitlari, ogunKaydiMi, 'id') &&
     sablonlarMi(veriler.sablonlar, veriler.hareketler) &&

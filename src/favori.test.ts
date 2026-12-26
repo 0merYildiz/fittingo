@@ -1,11 +1,12 @@
 import { expect, test } from 'vitest'
 import { favorileriAyir } from './favori'
-import type { Besin } from './veritabani'
+import { KENDI_BESINI, type Besin } from './veritabani'
 
 const besin = (ad: string, favori: boolean): Besin => ({
   id: ad,
   ad,
   birim: 'g',
+  ...KENDI_BESINI,
   degerler: null,
   porsiyon: null,
   favori,

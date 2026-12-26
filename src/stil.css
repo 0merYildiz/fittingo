@@ -35,6 +35,22 @@
   --aksam: #8fb8ff;
   --ara: #ff9ec0;
   --ogun-yazi: #2b130a;
+  --protein: #3f9c74;
+  --karbonhidrat: #c3b1f0;
+  --yag: #1f5f78;
+  --kat-yemek: #efc2b4;
+  --kat-sut: #d5dcf0;
+  --kat-et: #e9bfc8;
+  --kat-sebze: #bfdca6;
+  --kat-meyve: #dbe08f;
+  --kat-ekmek: #e6cfa6;
+  --kat-bakla: #a9d8c0;
+  --kat-yumurta: #e8dfd2;
+  --kat-balik: #a9d7de;
+  --kat-yemis: #d9c2ac;
+  --kat-yag: #d5c6ec;
+  --kat-tatli: #efc6e4;
+  --kat-icecek: #b5cdf0;
   font-family: Nunito, -apple-system, system-ui, sans-serif;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -60,6 +76,22 @@
   --kahvalti: #f5c03a;
   --ogle: #f98a52;
   --ogun-yazi: #141517;
+  --protein: #52b98a;
+  --karbonhidrat: #7a66b8;
+  --yag: #a5dcea;
+  --kat-yemek: #7d2f3c;
+  --kat-sut: #37415f;
+  --kat-et: #6a2f5c;
+  --kat-sebze: #38532a;
+  --kat-meyve: #4f521f;
+  --kat-ekmek: #625600;
+  --kat-bakla: #235243;
+  --kat-yumurta: #3f434a;
+  --kat-balik: #1f4f58;
+  --kat-yemis: #4b5663;
+  --kat-yag: #4a3c66;
+  --kat-tatli: #74325f;
+  --kat-icecek: #27477a;
 }
 
 * {
@@ -824,10 +856,7 @@ dd {
   color: var(--soluk);
 }
 
-.yildiz path {
-  fill: none;
-  stroke: currentColor;
-  stroke-linejoin: round;
+.yildiz .ikon {
   stroke-width: 1.6;
 }
 
@@ -851,7 +880,44 @@ dd {
 
 /* Tarifler */
 .bolum-secimi {
-  margin-top: 0.9rem;
+  display: flex;
+  align-items: baseline;
+  gap: 1.1rem;
+}
+
+.bolum-secimi label {
+  position: relative;
+  color: var(--soluk);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 2.75rem;
+}
+
+.bolum-secimi label:has(:checked) {
+  color: var(--yazi);
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+.bolum-secimi label:has(:focus-visible) {
+  outline: 2px solid var(--vurgu);
+  border-radius: 0.5rem;
+}
+
+.bolum-secimi input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  opacity: 0;
+}
+
+.gizli-yazi {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .etiket {
@@ -1012,4 +1078,202 @@ h1:focus {
 
 .set-girisi .ana-dugme {
   padding: 0 0.5rem;
+}
+
+/* Besin rafları */
+.raflar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.raf {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 6.5rem;
+  overflow: hidden;
+  padding: 0.8rem 0.9rem;
+  border-radius: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.raf strong {
+  font-size: 1.0625rem;
+}
+
+/* Yazı, ikonun üstünde kalır. */
+.raf > :not(.ikon),
+.raf-basligi > :not(.ikon) {
+  position: relative;
+  z-index: 1;
+}
+
+.raf .ikon {
+  position: absolute;
+  right: -0.75rem;
+  bottom: -1rem;
+  opacity: 0.85;
+  stroke-width: 1.35;
+}
+
+.favori-rafi {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.6rem;
+  padding: 0.6rem 1rem;
+  text-align: left;
+}
+
+.favori-rafi .ikon {
+  fill: currentColor;
+  color: var(--vurgu);
+}
+
+.favori-rafi > span {
+  display: grid;
+  min-width: 0;
+}
+
+.favori-rafi .soluk {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.raf-basligi {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  padding: calc(env(safe-area-inset-top) + 0.75rem) 1.25rem 1.1rem;
+  border-radius: 0 0 2.25rem 2.25rem;
+}
+
+.raf-basligi .ikon {
+  position: relative;
+}
+
+.raf-basligi > .ikon {
+  position: absolute;
+  right: -0.9rem;
+  bottom: -1.9rem;
+  opacity: 0.85;
+  stroke-width: 1.1;
+}
+
+.raf-basligi button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  margin: 0 0 1.75rem -0.6rem;
+  padding: 0;
+  background: none;
+}
+
+.raf-basligi h1 {
+  max-width: 12rem;
+  font-size: 2rem;
+  line-height: 1.1;
+  outline: none;
+}
+
+.raf-basligi p {
+  margin: 0.25rem 0 0;
+  font-weight: 700;
+}
+
+.raf-ici {
+  padding-top: 0.75rem;
+}
+
+/* Bardaklı besin satırı */
+.besin.bardakli {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.55rem 0 0.55rem 0.75rem;
+}
+
+.kucuk-bardak {
+  flex: none;
+}
+
+.bardak-ici {
+  fill: var(--zemin);
+}
+
+.bardak-kenari {
+  fill: none;
+  stroke: var(--kenar);
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.besin-bilgisi {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.besin-bilgisi .soluk {
+  font-size: 0.875rem;
+}
+
+.makro-satiri {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.55rem;
+}
+
+.besin-kalorisi .etiket {
+  margin: 0.2rem 0 0;
+  padding: 0.05rem 0.35rem;
+}
+
+.besin-kalorisi {
+  display: grid;
+  flex: none;
+  justify-items: end;
+  color: var(--soluk);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+}
+
+.besin-kalorisi strong {
+  color: var(--yazi);
+  font-size: 1.25rem;
+}
+
+.besin-satiri:not(:has(.yildiz)) .bardakli {
+  padding-right: 0.9rem;
+}
+
+.bardak-aciklamasi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.75rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.bardak-aciklamasi .soluk {
+  flex: 1;
+  font-size: inherit;
+}
+
+.bardak-aciklamasi i {
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-right: 0.3rem;
+  border-radius: 0.3rem;
+  vertical-align: -0.1rem;
 }

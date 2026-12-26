@@ -11,6 +11,8 @@ const yulaf: BesinVerisi = {
   porsiyon: { ad: 'kase', miktar: 40 },
 }
 
+const KENDI = { kaynakId: null, kategori: null, tahmini: false, duzeltildi: false }
+
 // Her test boş bir telefonda, uygulama yeni açılmış gibi başlar.
 beforeEach(() => {
   globalThis.indexedDB = new IDBFactory()
@@ -30,8 +32,8 @@ test('ilk sürümde kaydedilen besinler güncellemede korunur', async () => {
 
   const { besinleriGetir } = await import('./veritabani')
   expect(await besinleriGetir()).toEqual([
-    { id: 'b', ad: 'Çilek', birim: 'g', degerler: null, porsiyon: null, favori: false },
-    { id: 'a', ad: 'yulaf', birim: 'g', degerler: null, porsiyon: null, favori: false },
+    { id: 'b', ad: 'Çilek', birim: 'g', degerler: null, porsiyon: null, favori: false, ...KENDI },
+    { id: 'a', ad: 'yulaf', birim: 'g', degerler: null, porsiyon: null, favori: false, ...KENDI },
   ])
 })
 
@@ -41,7 +43,7 @@ test('eklenen besin uygulama yeniden açılınca aynen durur', async () => {
 
   vi.resetModules()
   const sonra = await import('./veritabani')
-  expect(await sonra.besinleriGetir()).toEqual([{ ...yulaf, id: expect.any(String), favori: false }])
+  expect(await sonra.besinleriGetir()).toEqual([{ ...yulaf, ...KENDI, id: expect.any(String), favori: false }])
 })
 
 test('düzenleme ve silme yalnızca seçilen besini etkiler', async () => {
@@ -71,8 +73,8 @@ test('ikinci sürümdeki besinler değerleriyle birlikte korunur', async () => {
 
   const vt = await import('./veritabani')
   expect(await vt.besinleriGetir()).toEqual([
-    { ...eksik, favori: false },
-    { ...yulaf, id: 'a', favori: false },
+    { ...eksik, ...KENDI, favori: false },
+    { ...yulaf, ...KENDI, id: 'a', favori: false },
   ])
   expect(await vt.ogunKayitlariniGetir('2026-12-24')).toEqual([])
 })
@@ -134,7 +136,7 @@ test('üçüncü sürümdeki besinler ve öğün kayıtları korunur', async () 
   eski.close()
 
   const vt = await import('./veritabani')
-  expect(await vt.besinleriGetir()).toEqual([{ ...yulaf, id: 'a', favori: false }])
+  expect(await vt.besinleriGetir()).toEqual([{ ...yulaf, ...KENDI, id: 'a', favori: false }])
   expect(await vt.ogunKayitlariniGetir('2026-12-24')).toEqual([kayit])
   expect(await vt.hedefGetir('2026-12-24')).toBeNull()
 })
@@ -188,9 +190,10 @@ test('dördüncü sürümdeki besin, öğün ve hedefler korunur', async () => {
   const vt = await import('./veritabani')
   expect(await vt.tumVerileriGetir()).toEqual({
     besinler: [
-      { ...yulaf, id: 'a', favori: false },
-      { ...eksik, favori: false },
+      { ...yulaf, ...KENDI, id: 'a', favori: false },
+      { ...eksik, ...KENDI, favori: false },
     ],
+    gelenHazirBesinler: [],
     tarifler: [],
     ogunKayitlari: [kayit],
     hareketler: [],
@@ -247,7 +250,8 @@ test('beşinci sürümdeki besin, öğün ve hedefler korunur', async () => {
 
   const vt = await import('./veritabani')
   expect(await vt.tumVerileriGetir()).toEqual({
-    besinler: [besin],
+    besinler: [{ ...besin, ...KENDI }],
+    gelenHazirBesinler: [],
     tarifler: [],
     ogunKayitlari: [kayit],
     hareketler: [],
@@ -331,7 +335,8 @@ test('altıncı sürümdeki besin, tarif, öğün ve hedefler korunur', async ()
 
   const vt = await import('./veritabani')
   expect(await vt.tumVerileriGetir()).toEqual({
-    besinler: [besin],
+    besinler: [{ ...besin, ...KENDI }],
+    gelenHazirBesinler: [],
     tarifler: [tarif],
     ogunKayitlari: [kayit],
     hareketler: [],
@@ -416,7 +421,12 @@ test('yedinci sürümdeki bütün kayıtlar korunur', async () => {
   eski.close()
 
   const vt = await import('./veritabani')
-  expect(await vt.tumVerileriGetir()).toEqual({ ...veriler, antrenmanlar: [] })
+  expect(await vt.tumVerileriGetir()).toEqual({
+    ...veriler,
+    besinler: [{ ...veriler.besinler[0], ...KENDI }],
+    gelenHazirBesinler: [],
+    antrenmanlar: [],
+  })
 })
 
 test('yarıda kapanan antrenman bütün setleriyle geri gelir, ikincisi başlatılamaz', async () => {
@@ -466,4 +476,74 @@ test('hareket ve şablon değişse de silinse de eski antrenman aynı kalır', a
   const yeni = await vt.antrenmanBaslat('Yeni', [])
   await vt.antrenmanSil(antrenmanId)
   expect(await vt.antrenmanlariGetir()).toEqual([yeni])
+})
+
+test('sekizinci sürümdeki bütün kayıtlar korunur, hazır besinler yanlarına eklenir', async () => {
+  // Hazır besinlerden önce yayınlanan sürümün veritabanı birebir böyleydi.
+  const eski = await openDB('fittingo', 8, {
+    upgrade(db) {
+      db.createObjectStore('besinler', { keyPath: 'id' })
+      db.createObjectStore('ogunKayitlari', { keyPath: 'id' }).createIndex('gun', 'gun')
+      db.createObjectStore('hedefler', { keyPath: 'baslangic' })
+      for (const ad of ['tarifler', 'hareketler', 'sablonlar', 'antrenmanlar']) {
+        db.createObjectStore(ad, { keyPath: 'id' })
+      }
+    },
+  })
+  const miktar = { tur: 'birim', sayi: 100 }
+  const veriler = {
+    besinler: [
+      { ...yulaf, id: 'a', favori: true },
+      { id: 'b', ad: 'Muz', birim: 'g', degerler: null, porsiyon: null, favori: false },
+    ],
+    tarifler: [
+      {
+        id: 't',
+        ad: 'Lapa',
+        malzemeler: [{ besinId: 'a', kopya: yulaf, miktar }],
+        porsiyonSayisi: 2,
+        pismisAgirlik: 300,
+        favori: true,
+      },
+    ],
+    ogunKayitlari: [
+      { id: 'k', eklenme: 1, gun: '2026-12-27', ogun: 'ara', besinId: 'a', kopya: yulaf, miktar, toplam: yulaf.degerler },
+    ],
+    hareketler: [{ id: 'h', ad: 'Bench press', tur: 'agirlikli' }],
+    sablonlar: [{ id: 's', ad: 'İtiş günü', hareketler: ['h'] }],
+    antrenmanlar: [
+      {
+        id: 'n',
+        ad: 'İtiş günü',
+        baslangic: 1000,
+        bitis: null,
+        hareketler: [
+          {
+            hareketId: 'h',
+            ad: 'Bench press',
+            tur: 'agirlikli',
+            setler: [{ agirlik: 40, tekrar: 8, zaman: 2000 }],
+          },
+        ],
+      },
+    ],
+    hedefler: [{ baslangic: '2026-12-24', kalori: 2200, protein: 150, karbonhidrat: 220, yag: 70 }],
+  }
+  for (const [tablo, kayitlar] of Object.entries(veriler)) {
+    for (const kayit of kayitlar) await eski.add(tablo, kayit)
+  }
+  eski.close()
+
+  const { HAZIR_BESINLER, hazirBesinleriEkle } = await import('./hazirBesinler')
+  await hazirBesinleriEkle()
+  const { besinler, gelenHazirBesinler, ...digerleri } = await (
+    await import('./veritabani')
+  ).tumVerileriGetir()
+  const { besinler: eskiBesinler, ...eskiDigerleri } = veriler
+  expect(digerleri).toEqual(eskiDigerleri)
+  expect(besinler.filter((besin) => besin.kaynakId === null)).toEqual(
+    eskiBesinler.map((besin) => ({ ...besin, ...KENDI })),
+  )
+  expect(besinler).toHaveLength(2 + HAZIR_BESINLER.length)
+  expect(gelenHazirBesinler).toHaveLength(HAZIR_BESINLER.length)
 })
