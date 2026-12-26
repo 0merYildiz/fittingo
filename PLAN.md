@@ -108,24 +108,37 @@ Ortak ölçüt: testler ve derleme geçer, özellik iPhone'da uçak modunda çal
 | 2.1 (tamam) | Bugün ekranı için 3 farklı taslak, her biri koyu ve açık temada. Uygulama kodu değişmez | Kullanıcı birini seçer |
 | 2.2 (tamam) | Seçilenin renk, yazı ve ikon kurallarını `DESIGN.md`'ye yazma | Kurallar iki temayı da kapsar, kullanıcı onaylar |
 | 2.3 (tamam) | Renkler, yazı tipi, ikonlar ve Bugün ekranı | İki temada okunur; hedefin altında, aşılmış, hedefsiz ve boş gün doğru görünür; bardak hesabı testli; yazı tipi uçak modunda da gelir |
-| 2.4 (iPhone denemesi bekliyor) | Öbür ekranları ve formları geçirme | Bütün ekranlar `DESIGN.md`'ye uyar |
+| 2.4 (tamam) | Öbür ekranları ve formları geçirme | Bütün ekranlar `DESIGN.md`'ye uyar |
 
 ### 3. Besin listesi
 
 | Parça | İş | Bitti sayılması için |
 |---|---|---|
-| 3.1 | Kaynakları ve kategorileri belirleme; USDA'nın kullanım koşullarını doğrulama | Açık sorular yanıtlanır |
-| 3.2 | USDA FoodData Central'dan alan script ve denetim raporu | Script yeniden çalışınca aynı sonucu verir; her besinde kaynak ID'si var |
+| 3.1 (tamam) | Kaynakları ve kategorileri belirleme; USDA'nın kullanım koşullarını doğrulama | Açık sorular yanıtlanır |
+| 3.2 (tamam) | USDA FoodData Central'dan alan script ve denetim raporu | Script yeniden çalışınca aynı sonucu verir; her besinde kaynak ID'si var |
 | 3.3 | **30 besinlik örnek:** temel gıdalar ve birkaç Türk yemeği | **Kullanıcı onaylar; onaysız 3.4'e geçilmez** |
 | 3.4 (V) | 30 besini uygulamaya aktarma, yeni alanlar, liste sayfasında kategori ve "tahmini" işareti | Tekrar aktarma kopya oluşturmaz; kullanıcının eklediği, düzelttiği ve sildiği besinlere dokunmaz |
 | 3.5 | Temel gıdaları kategori kategori tamamlama | Büyük sapmalar listelenir, kullanıcı karar verir |
 | 3.6 | Türk yemeklerini tamamlama, toplam yaklaşık 1000 | Her yemeğin malzeme gramları, pişmiş ağırlığı ve bunların kaynağı kayıtlı |
 
+Kaynaklar:
+
+| Ne için | Kaynak | Not |
+|---|---|---|
+| Temel gıdaların ve malzemelerin değerleri | [USDA FoodData Central](https://fdc.nal.usda.gov/) | Kamu malı (CC0 1.0), izin gerekmez; kaynak gösterilir |
+| Türk yemeklerinin malzeme gramları | [Pansiyonlu Okullar İçin Beslenme Hizmetleri Rehberi](https://sagliklibesleniyorum.meb.gov.tr/wp-content/uploads/2022/12/Pansiyonlu-Okullar-Icin-Beslenme-Rehberi-28.12.2016_1.pdf), MEB, Sağlık Bakanlığı ve Gazi Üniversitesi, 2016 | 1 porsiyon için asgari gramlar, et çiğ. Yeniden kullanım koşulu yazmıyor: tablo kopyalanmaz, gramlar hesapta kullanılır, kaynak yazılır |
+| Pişmiş ağırlık | [Bognár 2002, pişme verimi tabloları](https://publikationen.bibliothek.kit.edu/9642002/1928) | Pişmiş ağırlığın çiğ ağırlığa oranı. Almanya'da yayımlandı, her Türk yemeğinin karşılığı yok |
+
+TürKomp kullanılmaz: sitesi açılmadı, koşulları doğrulanamadı.
+
+Kategoriler: Süt, yoğurt, peynir; Yumurta; Et ve tavuk; Balık ve deniz ürünleri; Baklagiller; Ekmek, tahıl, makarna; Sebzeler; Meyveler; Kuruyemiş ve tohumlar; Yağlar ve soslar; Tatlı ve atıştırmalıklar; İçecekler; Türk yemekleri.
+
 Kurallar:
 - Her besinde Türkçe ad, kategori, 100 g için kalori, protein, karbonhidrat, yağ, yaygın porsiyon ve kaynak bulunur. Çiğ/pişmiş ayrımı adda yazar.
 - **Hiçbir değer ezberden yazılmaz.** Bu, Türk yemeklerinin malzeme gramları, pişmiş ağırlıkları ve porsiyonları için de geçerlidir. Kaynağı bulunamayan besin listeye girmez; sayı 1000'e tamamlanmak için uydurulmaz.
 - Türk yemekleri malzemelerden hesaplanır ve "tahmini" işaretlenir.
-- Kalori, 4P+4K+9Y ile karşılaştırılır; büyük sapmalar listelenir, kendiliğinden düzeltilmez. Lif ve alkol gerçek sapma nedeni olabilir.
+- Kalori, 4P+4K+9Y ile karşılaştırılır; fark hem %15'ten hem 20 kcal'den fazlaysa besin listelenir, kendiliğinden düzeltilmez. Lif ve alkol gerçek sapma nedeni olabilir.
+- Pişme oranı, yemeğin türüne ve pişirme yöntemine uyan satırdan alınır; hangi satır olduğu yazılır. Oranların kimi suyu saymaz, kimi sayar: hesap aynı tanımla yapılır. Uyan satır yoksa yemek listeye girmez.
 - Eşleştirme ada göre değil, kaynak ID'sine göre yapılır.
 - Arama Türkçe karakterden bağımsızdır. Bu şimdiden çalışıyor; 1000 besinle hızı da denenir.
 
@@ -166,8 +179,6 @@ Tahmin edilmeyecek; ilgili parçadan önce sorulacak.
 
 | Parça | Soru |
 |---|---|
-| 3.1 | Türk yemeklerinin malzeme gramları ve pişmiş ağırlıkları hangi kaynaktan alınacak? |
-| 3.1 | Kalori sapması kaçtan sonra "büyük" sayılacak? Öneri: hem %15'ten hem 20 kcal'den fazlaysa |
 | 3.4 | Hazır besinler kendiliğinden mi gelsin, yoksa Diğer'deki bir düğmeyle mi? |
 | 4.2 | Aktivitede süre dışında ne girilecek: mesafe, zorluk, not? |
 | 4.5 | Program haftanın belirli günlerine mi bağlı, yoksa sırayla mı ilerliyor? |

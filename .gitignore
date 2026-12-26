@@ -9,3 +9,6 @@ dist/
 
 # Bu bilgisayara özel ayarlar
 .claude/settings.local.json
+
+# USDA dosyaları (büyük; araclar/besinler/OKU.md nereden ineceğini yazar)
+kaynak-veri/

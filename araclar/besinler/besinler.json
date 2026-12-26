@@ -1,0 +1,83 @@
+[
+  {
+    "kaynakId": "usda:171287",
+    "ad": "Yumurta (çiğ)",
+    "kategori": "Yumurta",
+    "degerler": {
+      "kalori": 143,
+      "protein": 12.6,
+      "karbonhidrat": 0.72,
+      "yag": 9.51
+    },
+    "porsiyon": {
+      "ad": "büyük boy",
+      "miktar": 50
+    }
+  },
+  {
+    "kaynakId": "usda:171413",
+    "ad": "Zeytinyağı",
+    "kategori": "Yağlar ve soslar",
+    "degerler": {
+      "kalori": 884,
+      "protein": 0,
+      "karbonhidrat": 0,
+      "yag": 100
+    },
+    "porsiyon": {
+      "ad": "yemek kaşığı",
+      "miktar": 13.5
+    }
+  },
+  {
+    "kaynakId": "usda:172420",
+    "ad": "Mercimek (çiğ)",
+    "kategori": "Baklagiller",
+    "degerler": {
+      "kalori": 352,
+      "protein": 24.6,
+      "karbonhidrat": 63.4,
+      "yag": 1.06
+    },
+    "porsiyon": null
+  },
+  {
+    "kaynakId": "usda:172421",
+    "ad": "Mercimek (haşlanmış, tuzsuz)",
+    "kategori": "Baklagiller",
+    "degerler": {
+      "kalori": 116,
+      "protein": 9.02,
+      "karbonhidrat": 20.1,
+      "yag": 0.38
+    },
+    "porsiyon": null
+  },
+  {
+    "kaynakId": "usda:173944",
+    "ad": "Muz",
+    "kategori": "Meyveler",
+    "degerler": {
+      "kalori": 89,
+      "protein": 1.09,
+      "karbonhidrat": 22.8,
+      "yag": 0.33
+    },
+    "porsiyon": {
+      "ad": "orta boy",
+      "miktar": 118
+    }
+  },
+  {
+    "kaynakId": "usda:2710820",
+    "ad": "Bulgur (çiğ)",
+    "kategori": "Ekmek, tahıl, makarna",
+    "degerler": {
+      "kalori": 349,
+      "protein": 11.8,
+      "karbonhidrat": 75.9,
+      "yag": 2.42
+    },
+    "porsiyon": null
+  }
+]
