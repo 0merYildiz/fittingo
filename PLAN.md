@@ -117,8 +117,8 @@ Ortak ölçüt: testler ve derleme geçer, özellik iPhone'da uçak modunda çal
 | 3.1 (tamam) | Kaynakları ve kategorileri belirleme; USDA'nın kullanım koşullarını doğrulama | Açık sorular yanıtlanır |
 | 3.2 (tamam) | USDA FoodData Central'dan alan script ve denetim raporu | Script yeniden çalışınca aynı sonucu verir; her besinde kaynak ID'si var |
 | 3.3 (tamam) | **30 besinlik örnek:** temel gıdalar ve birkaç Türk yemeği | **Kullanıcı onaylar; onaysız 3.4'e geçilmez** |
-| 3.4 (V, denemede) | 30 besini uygulamaya aktarma, yeni alanlar, liste sayfasında kategori ve "tahmini" işareti | Tekrar aktarma kopya oluşturmaz; kullanıcının eklediği, düzelttiği ve sildiği besinlere dokunmaz |
-| 3.5 | Temel gıdaları kategori kategori tamamlama | Büyük sapmalar listelenir, kullanıcı karar verir |
+| 3.4 (V, tamam) | 30 besini uygulamaya aktarma, yeni alanlar, liste sayfasında kategori ve "tahmini" işareti | Tekrar aktarma kopya oluşturmaz; kullanıcının eklediği, düzelttiği ve sildiği besinlere dokunmaz |
+| 3.5 (denemede) | Temel gıdaları kategori kategori tamamlama: 540 temel gıda | Büyük sapmalar listelenir, kullanıcı karar verir |
 | 3.6 | Türk yemeklerini tamamlama, toplam yaklaşık 1000 | Her yemeğin malzeme gramları, pişmiş ağırlığı ve bunların kaynağı kayıtlı |
 
 Kaynaklar:
@@ -136,6 +136,7 @@ Kategoriler: Süt, yoğurt, peynir; Yumurta; Et ve tavuk; Balık ve deniz ürün
 Kurallar:
 - Her besinde Türkçe ad, kategori, 100 g için kalori, protein, karbonhidrat, yağ, yaygın porsiyon ve kaynak bulunur. Çiğ/pişmiş ayrımı adda yazar.
 - **Hiçbir değer ezberden yazılmaz.** Bu, Türk yemeklerinin malzeme gramları, pişmiş ağırlıkları ve porsiyonları için de geçerlidir. Kaynağı bulunamayan besin listeye girmez; sayı 1000'e tamamlanmak için uydurulmaz.
+- Domuz eti ve alkollü içecek alınmaz. USDA'da karşılığı olmayan Türkiye ürünü (sucuk, kaşar, simit, ayran gibi) eklenmez; yakın bir karşılık kullanıldıysa adında yazar ("lor benzeri").
 - Türk yemekleri malzemelerden hesaplanır ve "tahmini" işaretlenir.
 - Kalori, 4P+4K+9Y ile karşılaştırılır; fark hem %15'ten hem 20 kcal'den fazlaysa besin listelenir, kendiliğinden düzeltilmez. Lif ve alkol gerçek sapma nedeni olabilir.
 - Pişme oranı, yemeğin türüne ve pişirme yöntemine uyan satırdan alınır; hangi satır olduğu yazılır. Oranların kimi suyu saymaz, kimi sayar: hesap aynı tanımla yapılır. Birebir satır yoksa en yakın yemeğinki kullanılır ve not düşülür.
