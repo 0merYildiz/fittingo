@@ -3,9 +3,11 @@ import { sablonunHareketleri, TUR_ADLARI } from './antrenman'
 import { setSayisi, sureYazisi } from './antrenmanKaydi'
 import { AntrenmanPenceresi } from './AntrenmanPenceresi'
 import { AramaKutusu } from './BesinListesi'
-import { gunTarihi, gunYaz } from './gun'
+import { BosListe } from './BosListe'
+import { gunTarihi, gunYaz, tarihVeSaat } from './gun'
 import { HareketFormu } from './HareketFormu'
 import { HareketListesi } from './HareketListesi'
+import { Ikon } from './Ikon'
 import { Pencere } from './Pencere'
 import { SablonFormu } from './SablonFormu'
 import {
@@ -110,10 +112,17 @@ export function AntrenmanEkrani({ acik }: { acik: boolean }) {
         {suren && (
           <button
             type="button"
-            className="ana-dugme devam-et"
+            className="devam-et"
             onClick={() => setForm({ tur: 'antrenman', antrenman: suren })}
           >
-            Devam et: {suren.ad}
+            <Ikon ad="antrenman" boyut={28} />
+            <span>
+              <strong>Devam et: {suren.ad}</strong>
+              <span>
+                {tarihVeSaat(suren.baslangic, gunYaz(new Date()))}, {setSayisi(suren)} set
+              </span>
+            </span>
+            <Ikon ad="sag" />
           </button>
         )}
         {okunan && bolum === 'sablon' && (
@@ -212,7 +221,7 @@ interface ListeOzellikleri {
 
 function SablonListesi({ sablonlar, hareketler, sec }: ListeOzellikleri) {
   if (sablonlar.length === 0) {
-    return <p className="soluk">Henüz şablon yok. İlkini aşağıdan ekle.</p>
+    return <BosListe ikon="antrenman" yazi="Henüz şablon yok. İlkini aşağıdan ekle." />
   }
   return (
     <ul>
@@ -301,7 +310,7 @@ interface GecmisOzellikleri {
 }
 
 function Gecmis({ antrenmanlar, sec }: GecmisOzellikleri) {
-  if (antrenmanlar.length === 0) return <p className="soluk">Henüz bitmiş antrenman yok.</p>
+  if (antrenmanlar.length === 0) return <BosListe ikon="bugun" yazi="Henüz bitmiş antrenman yok." />
   const bugun = gunYaz(new Date())
   return (
     <ul>

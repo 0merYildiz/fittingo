@@ -71,7 +71,9 @@ Yazı ile zemini arasındaki kontrast en az 4,5:1, kutu kenarı ve anlamlı ikon
 - Köşeler: üst alanın altı 36 px, kart 20 px, ikon kutusu 14 px, yazı kutusu 12 px; düğmeler tam yuvarlak.
 - Gölge ve renk geçişi yoktur; parçaları renk alanları ayırır.
 - **Kart:** solda renkli ikon kutusu, ortada ad ve ayrıntı, sağda yuvarlak **+** düğmesi. Ayrıntı sığmazsa üç noktayla kesilir.
-- **Ana düğme** dolu, ikinci derece düğme 2 px çerçevelidir. Ekranda tek ana düğme bulunur; kartlardaki **+** düğmeleri ayrıdır.
+- **Ana düğme** dolu, ikinci derece düğme 2 px çerçevelidir. Ekranda tek ana düğme bulunur; kartlardaki **+** ve **Set ekle** düğmeleri ayrıdır.
+- **Liste kartı:** Köşesi 16 px, içi alçak: ad kalın, ayrıntı altında ve soluk. Besinde renkli kutu yoktur, çünkü öğün renkleri yalnızca öğünü anlatır.
+- **Boş liste:** 36 px ikon ve ne yapılacağını söyleyen tek cümle.
 - Formlarda düğmeler altta, başparmağın yanında durur.
 
 ## Bardak

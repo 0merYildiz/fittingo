@@ -1,4 +1,5 @@
 import { BesinOzeti, TarifOzeti } from './BesinOzeti'
+import { BosListe } from './BosListe'
 import { favorileriAyir } from './favori'
 import { aramayaUyar } from './metin'
 import type { Besin, Tarif } from './veritabani'
@@ -46,7 +47,7 @@ export function BesinListesi<T extends Besin | Tarif>({
   bosYazisi = 'Henüz besin yok. İlkini aşağıdan ekle.',
 }: Ozellikler<T>) {
   if (!liste) return null
-  if (liste.length === 0) return <p className="soluk">{bosYazisi}</p>
+  if (liste.length === 0) return <BosListe ikon="besinler" yazi={bosYazisi} />
 
   const satirlar = (kayitlar: T[]) => (
     <ul>

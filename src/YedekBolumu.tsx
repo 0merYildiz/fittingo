@@ -97,7 +97,7 @@ export function YedekBolumu({ yuklendi }: { yuklendi: () => void }) {
   }
 
   return (
-    <section aria-labelledby="yedek-basligi">
+    <section className="kart" aria-labelledby="yedek-basligi">
       <h2 id="yedek-basligi">Yedekleme</h2>
       <p className="soluk">
         Kayıtların yalnızca bu telefonda. Yedek dosyası şifresizdir, nereye kaydedeceğini sen

@@ -16,6 +16,13 @@ export function gunEkle(gun: string, fark: number): string {
   return gunYaz(tarih)
 }
 
+/** Örneğin "24 Aralık Perşembe, 18:05" */
+export function tarihVeSaat(an: number, bugun: string): string {
+  const tarih = new Date(an)
+  const saat = tarih.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })
+  return `${gunTarihi(gunYaz(tarih), bugun)}, ${saat}`
+}
+
 /** Örneğin "24 Aralık Perşembe"; başka bir yılsa yılı da yazar. */
 export function gunTarihi(gun: string, bugun: string): string {
   return new Intl.DateTimeFormat('tr-TR', {

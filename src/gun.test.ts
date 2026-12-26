@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { gunEkle, gunTarihi, gunYaz } from './gun'
+import { gunEkle, gunTarihi, gunYaz, tarihVeSaat } from './gun'
 
 test('gün, yerel saatle gece yarısı değişir', () => {
   expect(gunYaz(new Date(2026, 11, 24, 23, 59, 59))).toBe('2026-12-24')
@@ -17,4 +17,6 @@ test('gün geçişi ay, yıl ve artık yıl sınırlarında doğrudur', () => {
 test('tarih Türkçe yazılır, yıl yalnızca farklıysa görünür', () => {
   expect(gunTarihi('2026-12-24', '2026-12-25')).toBe('24 Aralık Perşembe')
   expect(gunTarihi('2025-12-24', '2026-01-02')).toContain('2025')
+  const aksam = new Date(2026, 11, 24, 18, 5).getTime()
+  expect(tarihVeSaat(aksam, '2026-12-25')).toBe('24 Aralık Perşembe, 18:05')
 })

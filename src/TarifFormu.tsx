@@ -121,7 +121,7 @@ export function TarifFormu({ tarif, kapat, degisti }: Ozellikler) {
             {kutu('ad', 'Ad', 'Örneğin mercimek çorbası')}
 
             <h2>Malzemeler</h2>
-            <ul className="malzemeler">
+            <ul className="malzemeler satirlar">
               {taslak.malzemeler.map((malzeme, sira) => (
                 <li key={sira}>
                   <button type="button" className="ogun-kaydi" onClick={() => setMalzemeFormu(sira)}>

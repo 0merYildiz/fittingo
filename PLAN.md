@@ -97,6 +97,8 @@ Her satır ayrı bir parçadır: planı anlatılır, onay beklenir, bilgisayarda
 
 Ortak ölçüt: testler ve derleme geçer, özellik iPhone'da uçak modunda çalışır, önceki kayıtlar durur. **(V)** işaretli parçalar kayıtlı verilerin yapısını değiştirir; yayından önce iPhone'da yedek alınır. Yeni her tablo ve alan aynı parçada yedeğe de eklenir, eski yedeklerin yüklendiği test edilir.
 
+**Önce taslak:** 2.4 öbür ekranlara yalnızca ortak renkleri ve kartları verdi. Besinler (3.4), Spor (4.2 ve 4.3), Vücut (5.1 ve 5.3) ve günlük hedefler (6.1) kendi parçalarında özgün tasarımını alır: önce uydurma değerlerle 2-3 taslak gösterilir, kullanıcı seçer, işlev o tasarımla yazılır.
+
 ### 1. Yedekleme ve geri yükleme: tamamlandı
 
 ### 2. Tasarım
@@ -105,8 +107,8 @@ Ortak ölçüt: testler ve derleme geçer, özellik iPhone'da uçak modunda çal
 |---|---|---|
 | 2.1 (tamam) | Bugün ekranı için 3 farklı taslak, her biri koyu ve açık temada. Uygulama kodu değişmez | Kullanıcı birini seçer |
 | 2.2 (tamam) | Seçilenin renk, yazı ve ikon kurallarını `DESIGN.md`'ye yazma | Kurallar iki temayı da kapsar, kullanıcı onaylar |
-| 2.3 (iPhone denemesi bekliyor) | Renkler, yazı tipi, ikonlar ve Bugün ekranı | İki temada okunur; hedefin altında, aşılmış, hedefsiz ve boş gün doğru görünür; bardak hesabı testli; yazı tipi uçak modunda da gelir |
-| 2.4 | Öbür ekranları ve formları geçirme | Bütün ekranlar `DESIGN.md`'ye uyar |
+| 2.3 (tamam) | Renkler, yazı tipi, ikonlar ve Bugün ekranı | İki temada okunur; hedefin altında, aşılmış, hedefsiz ve boş gün doğru görünür; bardak hesabı testli; yazı tipi uçak modunda da gelir |
+| 2.4 (iPhone denemesi bekliyor) | Öbür ekranları ve formları geçirme | Bütün ekranlar `DESIGN.md`'ye uyar |
 
 ### 3. Besin listesi
 

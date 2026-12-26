@@ -15,7 +15,8 @@ import {
   type SetTaslagi,
 } from './antrenmanKaydi'
 import { FormAlti, useFormIslemi } from './FormAlti'
-import { gunTarihi, gunYaz } from './gun'
+import { BosListe } from './BosListe'
+import { gunYaz, tarihVeSaat } from './gun'
 import { HareketSecimi } from './HareketSecimi'
 import { Pencere, Soru } from './Pencere'
 import {
@@ -85,11 +86,6 @@ export function AntrenmanPenceresi({
   }
 
   const setler = setSayisi(antrenman)
-  const saat = new Date(antrenman.baslangic).toLocaleTimeString('tr-TR', {
-    hour: '2-digit',
-    minute: '2-digit',
-  })
-  const tarih = gunTarihi(gunYaz(new Date(antrenman.baslangic)), gunYaz(new Date()))
 
   return (
     <>
@@ -100,14 +96,14 @@ export function AntrenmanPenceresi({
               {antrenman.ad}
             </h1>
             <p className="soluk antrenman-zamani">
-              {tarih}, {saat}
+              {tarihVeSaat(antrenman.baslangic, gunYaz(new Date()))}
               {antrenman.bitis !== null && `, ${sureYazisi(antrenman.bitis - antrenman.baslangic)}`}
             </p>
           </header>
 
           <div className="kaydirilan">
             {antrenman.hareketler.length === 0 && (
-              <p className="soluk">Henüz hareket yok. İlkini aşağıdan ekle.</p>
+              <BosListe ikon="antrenman" yazi="Henüz hareket yok. İlkini aşağıdan ekle." />
             )}
             {antrenman.hareketler.map((hareket) => (
               <HareketKarti
@@ -209,7 +205,7 @@ export function AntrenmanPenceresi({
                 </div>
               </div>
             ) : suruyor ? (
-              <div className="ikili">
+              <div className="ikili sagi-genis">
                 <button type="button" className="ikincil" onClick={kapat}>
                   Ara ver
                 </button>

@@ -8,6 +8,7 @@ import {
 } from './antrenman'
 import { FormAlti, useFormIslemi } from './FormAlti'
 import { HareketSecimi } from './HareketSecimi'
+import { Ikon } from './Ikon'
 import { Pencere } from './Pencere'
 import {
   sablonEkle,
@@ -120,7 +121,7 @@ export function SablonFormu(ozellikler: Ozellikler) {
                     disabled={sira === 0}
                     onClick={() => hareketleriDegistir((idler) => tasi(idler, sira, -1))}
                   >
-                    ↑
+                    <Ikon ad="yukari" boyut={22} />
                   </button>
                   <button
                     type="button"
@@ -128,7 +129,7 @@ export function SablonFormu(ozellikler: Ozellikler) {
                     disabled={sira === secilenler.length - 1}
                     onClick={() => hareketleriDegistir((idler) => tasi(idler, sira, 1))}
                   >
-                    ↓
+                    <Ikon ad="asagi" boyut={22} />
                   </button>
                   <button
                     type="button"
@@ -138,7 +139,7 @@ export function SablonFormu(ozellikler: Ozellikler) {
                       hareketleriDegistir((idler) => idler.filter((id) => id !== hareket.id))
                     }
                   >
-                    ✕
+                    <Ikon ad="carpi" boyut={20} />
                   </button>
                 </li>
               ))}

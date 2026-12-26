@@ -259,15 +259,68 @@ button:disabled {
   flex-direction: column;
   gap: 0.25rem;
   width: 100%;
-  padding: 0.8rem 0;
-  border-bottom: 1px solid var(--sonuk);
-  border-radius: 0;
-  background: none;
+  padding: 0.7rem 0.9rem;
+  border-radius: 1rem;
+  background: var(--kart);
   text-align: left;
 }
 
 .besin-adi {
+  font-weight: 700;
   overflow-wrap: anywhere;
+}
+
+/* Kart listeleri */
+li:has(> .besin, > .hareket) + li,
+.sirali li + li {
+  margin-top: 0.45rem;
+}
+
+/* İçinde birden çok şey olan kart */
+.kart {
+  display: block;
+  width: 100%;
+  margin-top: 0.6rem;
+  padding: 1rem;
+  border-radius: 1.25rem;
+  background: var(--kart);
+}
+
+.kart > h2 {
+  margin-top: 0;
+}
+
+.kart > :last-child {
+  margin-bottom: 0;
+}
+
+h1 + .kart {
+  margin-top: 1rem;
+}
+
+/* Kart içinde çizgiyle ayrılan satırlar */
+.satirlar:not(:empty) {
+  padding: 0.2rem 0.9rem;
+  border-radius: 1rem;
+  background: var(--kart);
+}
+
+.satirlar > :last-child,
+.satirlar > :last-child > .ogun-kaydi {
+  border-bottom: 0;
+}
+
+.bos-liste {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 3rem 1rem;
+  color: var(--soluk);
+  text-align: center;
+}
+
+.bos-liste p {
+  margin: 0;
 }
 
 .soluk,
@@ -325,6 +378,10 @@ legend {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0 0.75rem;
+}
+
+.ikili.sagi-genis {
+  grid-template-columns: 2fr 3fr;
 }
 
 .secenekler label {
@@ -729,20 +786,31 @@ dd {
 }
 
 .ayar {
-  margin-top: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.ayar > span {
+  display: grid;
+  flex: 1;
+  gap: 0.2rem;
+  min-width: 0;
 }
 
 /* Favoriler */
 .besin-satiri {
   display: flex;
   align-items: center;
-  border-bottom: 1px solid var(--sonuk);
+  border-radius: 1rem;
+  background: var(--kart);
 }
 
 .besin-satiri .besin {
   flex: 1;
   min-width: 0;
-  border-bottom: 0;
+  background: none;
 }
 
 .yildiz {
@@ -751,7 +819,6 @@ dd {
   place-items: center;
   align-self: stretch;
   width: 3.25rem;
-  margin-right: -0.85rem;
   padding: 0;
   background: none;
   color: var(--soluk);
@@ -810,14 +877,21 @@ button[aria-invalid] {
   display: flex;
   align-items: center;
   width: 100%;
-  border-bottom: 1px solid var(--sonuk);
+  padding: 0.7rem 0.9rem;
+  border-radius: 1rem;
+  background: var(--kart);
 }
 
 .hareket {
-  padding: 0.7rem 0;
-  border-radius: 0;
-  background: none;
   text-align: left;
+}
+
+.hareket[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--vurgu);
+}
+
+.hareket > .ikon {
+  color: var(--vurgu);
 }
 
 .hareket > :first-child,
@@ -828,36 +902,27 @@ button[aria-invalid] {
   min-width: 0;
 }
 
-.isaret {
-  padding: 0 0.5rem;
-  color: var(--vurgu);
-  font-size: 1.25rem;
-  font-weight: 600;
-}
-
 .sirali {
   margin: 0 0 1rem;
   padding: 0;
   list-style: none;
 }
 
-.sirali li {
-  padding: 0.4rem 0;
+.sirali li:has(button) {
+  padding: 0.4rem 0.3rem 0.4rem 0.9rem;
 }
 
 .sirali button {
+  display: grid;
   flex: none;
-  width: 2.9rem;
+  place-items: center;
+  width: 2.75rem;
   padding: 0;
   background: none;
-  color: var(--vurgu);
-  font-size: 1.375rem;
 }
 
 .sirali .cikar {
-  margin-right: -0.75rem;
   color: var(--hata);
-  font-size: 1.125rem;
 }
 
 .secenekler.uclu {
@@ -866,10 +931,32 @@ button[aria-invalid] {
 }
 
 .devam-et {
-  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  margin-bottom: 0.9rem;
+  padding: 0.9rem 1rem;
+  border-radius: 1.25rem;
+  background: var(--dugme);
+  color: var(--dugme-yazi);
   overflow-wrap: anywhere;
+  text-align: left;
 }
 
+.devam-et > span {
+  display: grid;
+  flex: 1;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.devam-et > span > span {
+  font-size: 0.9375rem;
+}
+
+/* Klavyeyle kaydırmak için odaklanır; çevresine çizgi gerekmez. */
+.kaydirilan:focus,
 h1:focus {
   outline: none;
 }
@@ -879,7 +966,14 @@ h1:focus {
 }
 
 .hareket-karti {
-  margin-bottom: 1.75rem;
+  margin-bottom: 0.6rem;
+  padding: 0.6rem 1rem 1rem;
+  border-radius: 1.25rem;
+  background: var(--kart);
+}
+
+.hareket-karti .ogun-basligi {
+  min-height: 3rem;
 }
 
 .hareket-karti h2 {

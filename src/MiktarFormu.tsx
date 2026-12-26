@@ -156,7 +156,7 @@ export function DegerListesi({ ad, degerler }: { ad: string; degerler: BesinDege
     ['Yağ', degerler && `${sayiGoster(degerler.yag)} g`],
   ]
   return (
-    <dl className="degerler" aria-label={ad}>
+    <dl className="degerler satirlar" aria-label={ad}>
       {satirlar.map(([baslik, yazi]) => (
         <div key={baslik}>
           <dt>{baslik}</dt>

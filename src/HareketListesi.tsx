@@ -1,4 +1,6 @@
 import { TUR_ADLARI } from './antrenman'
+import { BosListe } from './BosListe'
+import { Ikon } from './Ikon'
 import { aramayaUyar } from './metin'
 import type { Hareket } from './veritabani'
 
@@ -19,7 +21,7 @@ export function HareketListesi({
   secililer,
   bosYazisi = 'Henüz hareket yok. İlkini aşağıdan ekle.',
 }: Ozellikler) {
-  if (hareketler.length === 0) return <p className="soluk">{bosYazisi}</p>
+  if (hareketler.length === 0) return <BosListe ikon="antrenman" yazi={bosYazisi} />
   const uyanlar = hareketler.filter((hareket) => aramayaUyar(hareket.ad, arama))
   if (uyanlar.length === 0) return <p className="soluk">Bu aramaya uyan hareket yok.</p>
   return (
@@ -38,11 +40,7 @@ export function HareketListesi({
                 <span className="besin-adi">{hareket.ad}</span>
                 <span className="soluk">{TUR_ADLARI[hareket.tur]}</span>
               </span>
-              {secili && (
-                <span className="isaret" aria-hidden="true">
-                  ✓
-                </span>
-              )}
+              {secili && <Ikon ad="onay" />}
             </button>
           </li>
         )
