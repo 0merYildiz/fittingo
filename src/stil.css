@@ -68,6 +68,7 @@
   --akt-kurek: var(--kat-sut);
   --akt-antrenman: var(--kat-yag);
   --olcu-bel: #f3d7a0;
+  --olcu-kilo: #c9e4d6;
   font-family: Nunito, -apple-system, system-ui, sans-serif;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -114,6 +115,7 @@
   --akt-voleybol: #5b3d99;
   --akt-yoga: #343f86;
   --olcu-bel: #625600;
+  --olcu-kilo: #1f4a3b;
 }
 
 * {
@@ -1944,13 +1946,15 @@ textarea {
   margin: 0;
 }
 
-.kadran-yazisi .kilo {
+.kadran-yazisi .kilo,
+.degisim-sayisi .kilo {
   font-size: 1.5rem;
   font-weight: 800;
   line-height: 1.1;
 }
 
-.kadran-yazisi .kilo strong {
+.kadran-yazisi .kilo strong,
+.degisim-sayisi .kilo strong {
   font-size: 4rem;
 }
 
@@ -1977,24 +1981,215 @@ textarea {
   margin: 0.5rem 0 0;
 }
 
+.vucut-kutulari {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.6rem;
+}
+
+.ortalama-kutusu,
 .bel-kutusu {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
   padding: 0.7rem 1rem;
   border-radius: 1.25rem;
-  background: var(--olcu-bel);
+  font-size: 0.9375rem;
   font-weight: 700;
 }
 
-.bel-kutusu small {
-  display: block;
+.ortalama-kutusu {
+  background: var(--olcu-kilo);
+}
+
+.bel-kutusu {
+  background: var(--olcu-bel);
+}
+
+.vucut-kutulari small {
   font-size: 0.875rem;
   font-weight: 600;
 }
 
-.bel-kutusu strong {
+.vucut-kutulari strong {
   font-size: 1.5rem;
+}
+
+.ikonlu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* Değişim */
+.degisim {
+  padding: calc(env(safe-area-inset-top) + 0.75rem) 0 0;
+  border-radius: 0 0 2.25rem 2.25rem;
+  background: var(--alan);
+  overflow: hidden;
+}
+
+.degisim header {
+  display: flex;
+  align-items: center;
+  padding: 0 1.25rem 0 0.6rem;
+}
+
+.degisim h1 {
+  flex: 1;
+  outline: none;
+}
+
+.degisim header button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  padding: 0;
+  background: none;
+}
+
+.olcu-turu,
+.sureler {
+  display: flex;
+  border-radius: 1.5rem;
+  background: var(--zemin);
+}
+
+.sureler {
+  margin: 0.6rem 1.25rem 0;
+}
+
+.olcu-turu label,
+.sureler label {
+  position: relative;
+  display: grid;
+  flex: 1 0 auto;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.olcu-turu label {
+  padding: 0 0.9rem;
+}
+
+.olcu-turu label:has(:checked),
+.sureler label:has(:checked) {
+  background: var(--dugme);
+  color: var(--dugme-yazi);
+}
+
+.olcu-turu label:has(:focus-visible),
+.sureler label:has(:focus-visible) {
+  outline: 2px solid var(--vurgu);
+  outline-offset: 2px;
+}
+
+.olcu-turu input,
+.sureler input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.degisim-sayisi {
+  padding: 0.9rem 1.25rem 0;
+  font-weight: 600;
+}
+
+.degisim-sayisi p {
+  margin: 0;
+}
+
+.degisim .bos-liste {
+  min-height: 18rem;
+}
+
+.basamaklar {
+  display: block;
+  width: 100%;
+  /* Yatayda basamak seçilir, dikeyde sayfa kaymaya devam eder. */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.degisim-kilo {
+  --basamak: var(--olcu-kilo);
+}
+
+.degisim-bel {
+  --basamak: var(--olcu-bel);
+}
+
+.basamak-dolgusu {
+  fill: var(--basamak);
+}
+
+.basamak-secili {
+  fill: var(--yazi);
+  opacity: 0.18;
+}
+
+.basamak-cizgisi {
+  fill: none;
+  stroke: var(--yazi);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.basamak-hedefi {
+  stroke: var(--vurgu);
+  stroke-width: 3;
+  stroke-dasharray: 7 7;
+}
+
+.basamaklar text {
+  fill: var(--yazi);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.basamaklar circle {
+  fill: var(--zemin);
+  stroke: var(--yazi);
+  stroke-width: 5;
+}
+
+.secili-basamak {
+  display: flex;
+  align-items: center;
+  border-radius: 1.25rem;
+  background: var(--kart);
+}
+
+.secili-basamak button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  min-height: 4rem;
+  padding: 0;
+  background: none;
+}
+
+.secili-basamak p {
+  display: grid;
+  flex: 1;
+  margin: 0;
+  font-weight: 600;
+  text-align: center;
+}
+
+.secili-basamak strong {
+  font-size: 1.25rem;
+}
+
+.uzak-hedef {
+  margin: 0;
+  font-size: 0.9375rem;
 }
 
 .olcu {

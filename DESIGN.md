@@ -136,7 +136,9 @@ Seçilen tasarım: açılışta **Terazi**, "Değişimi gör" ile **Basamak**.
 - Terazide ibre sabittir, kadran son kiloya döner. Son kilo ortada 64 px yazar.
 - Hedef, kadranda `--vurgu` renginde kalın çizgidir. Hedef uzaksa ölçek genişler, çizgi hep görünür.
 - Hedefin altına inmek veya üstünde olmak renkle iyi ya da kötü diye gösterilmez.
-- Bel kutusu `--olcu-bel` rengindedir; son ölçü o gün değilse tarihi de yazar.
+- Kilo `--olcu-kilo`, bel `--olcu-bel` rengindedir; kutularda ve basamaklarda aynıdır.
+- **Basamak:** büyük sayı seçilen süredeki değişimdir ("−1,8 kg"); artış ve düşüş aynı renktedir. Basamağa dokunarak veya alttaki oklarla değeri okunur.
+- Dikeyde en az 2 kg veya cm gösterilir, küçük oynama büyütülmez. Hedef kesikli çizgidir; ölçeği çok genişletecekse çizilmez, altında yazar.
 
 ## Sekmeler
 

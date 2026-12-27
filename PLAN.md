@@ -168,9 +168,9 @@ Kurallar:
 
 | Parça | İş | Bitti sayılması için |
 |---|---|---|
-| 5.1 (V, denemede) | Boy, kilo, bel ve hedef kaydı; Terazi ekranı | Günde tek ölçü; düzeltilir, silinir; aynı güne ikincisinde sorar |
-| 5.2 | 7 günlük ortalama | Eksik günler testli; olmayan gün sıfır sayılmaz |
-| 5.3 | "Değişimi gör": Basamak ekranı; 1 hafta, 1, 3 ve 6 ay, 1 yıl, tümü; kilo ve bel | 6 ay ve 1 yılda basamak haftanın ortalamasıdır; iki temada okunur; tek ölçüyle ve boşken de düzgün görünür |
+| 5.1 (V, tamam) | Boy, kilo, bel ve hedef kaydı; Terazi ekranı | Günde tek ölçü; düzeltilir, silinir; aynı güne ikincisinde sorar |
+| 5.2 (denemede) | 7 günlük ortalama | Eksik günler testli; olmayan gün sıfır sayılmaz |
+| 5.3 (denemede) | "Değişimi gör": Basamak ekranı; 1 hafta, 1, 3 ve 6 ay, 1 yıl, tümü; kilo ve bel | Ölçüler 100 günden uzun süreye yayılıyorsa basamak haftanın, 800 günden uzunsa ayın ortalamasıdır; iki temada okunur; tek ölçüyle ve boşken de düzgün görünür |
 
 ### 6. Disiplin
 
