@@ -157,6 +157,14 @@ test('bir malzemesi okunamayan yemek listeye girmez', () => {
   ])
 })
 
+test('yemeklerin 100 gramında makrolar 100 gramı geçmez, suyu tamamen uçmuş görünen yemek olmaz', () => {
+  const imkansiz = cikti
+    .filter((b) => b.tahmini)
+    .filter(({ degerler: d }) => d.protein + d.karbonhidrat + d.yag > 95)
+    .map((b) => b.ad)
+  expect(imkansiz).toEqual([])
+})
+
 test('kayıtlı liste, seçim listesiyle günceldir', () => {
   const ozet = (id: string, ad: string, kategori: string) => `${id} ${ad} ${kategori}`
   expect(cikti.map((b) => ozet(b.kaynakId, b.ad, b.kategori)).sort()).toEqual(

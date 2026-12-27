@@ -7938,6 +7938,534 @@
     "porsiyon": null
   },
   {
+    "kaynakId": "yemek:alabalik-tava",
+    "ad": "Alabalık tava",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 347.1,
+      "protein": 21.3,
+      "karbonhidrat": 16.3,
+      "yag": 21.8
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 147
+    }
+  },
+  {
+    "kaynakId": "yemek:ankara-tava",
+    "ad": "Ankara tava",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 154.4,
+      "protein": 10.1,
+      "karbonhidrat": 14.3,
+      "yag": 5.9
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 352
+    }
+  },
+  {
+    "kaynakId": "yemek:armut-tatlisi",
+    "ad": "Armut tatlısı",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 106.1,
+      "protein": 0.6,
+      "karbonhidrat": 22,
+      "yag": 2.4
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 405
+    }
+  },
+  {
+    "kaynakId": "yemek:asure",
+    "ad": "Aşure",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 190.5,
+      "protein": 3.8,
+      "karbonhidrat": 34.9,
+      "yag": 5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 274
+    }
+  },
+  {
+    "kaynakId": "yemek:ayva-tatlisi",
+    "ad": "Ayva tatlısı",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 92.3,
+      "protein": 0.6,
+      "karbonhidrat": 18.7,
+      "yag": 2.3
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 557
+    }
+  },
+  {
+    "kaynakId": "yemek:bahcivan-kebabi-kis",
+    "ad": "Bahçıvan kebabı (kış)",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 171.4,
+      "protein": 10.6,
+      "karbonhidrat": 7.5,
+      "yag": 11.1
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 258
+    }
+  },
+  {
+    "kaynakId": "yemek:bahcivan-kebabi-yaz",
+    "ad": "Bahçıvan kebabı (yaz)",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 153.6,
+      "protein": 10.9,
+      "karbonhidrat": 6.9,
+      "yag": 9.3
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 255
+    }
+  },
+  {
+    "kaynakId": "yemek:begendi-kebabi",
+    "ad": "Hünkârbeğendi",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 180.9,
+      "protein": 10.9,
+      "karbonhidrat": 6.7,
+      "yag": 12.3
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 308
+    }
+  },
+  {
+    "kaynakId": "yemek:beyaz-lahana-salatasi",
+    "ad": "Beyaz lahana salatası",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 44.6,
+      "protein": 1.2,
+      "karbonhidrat": 5.7,
+      "yag": 2.4
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 217
+    }
+  },
+  {
+    "kaynakId": "yemek:bezelye-corbasi",
+    "ad": "Bezelye çorbası",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 56.1,
+      "protein": 1.7,
+      "karbonhidrat": 6.8,
+      "yag": 2.5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 265
+    }
+  },
+  {
+    "kaynakId": "yemek:bulgur-pilavi",
+    "ad": "Bulgur pilavı",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 147.8,
+      "protein": 3.6,
+      "karbonhidrat": 21.8,
+      "yag": 6
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 178
+    }
+  },
+  {
+    "kaynakId": "yemek:cevizli-baklava",
+    "ad": "Cevizli baklava",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 448.1,
+      "protein": 4.1,
+      "karbonhidrat": 65.9,
+      "yag": 19.6
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 136
+    }
+  },
+  {
+    "kaynakId": "yemek:cevizli-eriste",
+    "ad": "Cevizli erişte",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 221.6,
+      "protein": 5.8,
+      "karbonhidrat": 26.5,
+      "yag": 10.5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 138
+    }
+  },
+  {
+    "kaynakId": "yemek:ciftlik-kebabi",
+    "ad": "Çiftlik kebabı",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 165.4,
+      "protein": 11.1,
+      "karbonhidrat": 7.7,
+      "yag": 10.1
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 254
+    }
+  },
+  {
+    "kaynakId": "yemek:ciftlik-koftesi",
+    "ad": "Çiftlik köftesi",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 305.9,
+      "protein": 11.8,
+      "karbonhidrat": 14.5,
+      "yag": 22.5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 206
+    }
+  },
+  {
+    "kaynakId": "yemek:cikolatali-puding",
+    "ad": "Çikolatalı puding",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 163,
+      "protein": 3,
+      "karbonhidrat": 27.2,
+      "yag": 4.9
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 262
+    }
+  },
+  {
+    "kaynakId": "yemek:coban-kavurma",
+    "ad": "Çoban kavurma",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 192.3,
+      "protein": 14.1,
+      "karbonhidrat": 6.4,
+      "yag": 12.1
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 186
+    }
+  },
+  {
+    "kaynakId": "yemek:coban-salata",
+    "ad": "Çoban salata",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 39.9,
+      "protein": 0.9,
+      "karbonhidrat": 5.1,
+      "yag": 2.2
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 247
+    }
+  },
+  {
+    "kaynakId": "yemek:dalyan-kofte",
+    "ad": "Dalyan köfte (püreli)",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 147.4,
+      "protein": 8.4,
+      "karbonhidrat": 13,
+      "yag": 6.9
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 322
+    }
+  },
+  {
+    "kaynakId": "yemek:dilber-dudagi",
+    "ad": "Dilber dudağı",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 314.8,
+      "protein": 4.2,
+      "karbonhidrat": 61.8,
+      "yag": 6.1
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 112
+    }
+  },
+  {
+    "kaynakId": "yemek:domates-corbasi",
+    "ad": "Domates çorbası (kaşarlı)",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 81,
+      "protein": 3.4,
+      "karbonhidrat": 7,
+      "yag": 4.5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 247
+    }
+  },
+  {
+    "kaynakId": "yemek:domatesli-aysberg-salata",
+    "ad": "Domatesli aysberg salata",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 46.3,
+      "protein": 0.8,
+      "karbonhidrat": 3.5,
+      "yag": 3.6
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 144
+    }
+  },
+  {
+    "kaynakId": "yemek:dugun-corbasi",
+    "ad": "Düğün çorbası",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 92.5,
+      "protein": 3.8,
+      "karbonhidrat": 7.9,
+      "yag": 5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 155
+    }
+  },
+  {
+    "kaynakId": "yemek:ekler-pasta",
+    "ad": "Ekler pasta",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 311.3,
+      "protein": 6.3,
+      "karbonhidrat": 28.2,
+      "yag": 19.3
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 168
+    }
+  },
+  {
+    "kaynakId": "yemek:eksili-kofte",
+    "ad": "Ekşili köfte",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 113.3,
+      "protein": 6.1,
+      "karbonhidrat": 10,
+      "yag": 5.3
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 400
+    }
+  },
+  {
+    "kaynakId": "yemek:elbasan-tava",
+    "ad": "Elbasan tava",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 184.5,
+      "protein": 14.4,
+      "karbonhidrat": 7.3,
+      "yag": 10.5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 284
+    }
+  },
+  {
+    "kaynakId": "yemek:et-haslama",
+    "ad": "Et haşlama",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 101.2,
+      "protein": 7.6,
+      "karbonhidrat": 7.3,
+      "yag": 4.5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 470
+    }
+  },
+  {
+    "kaynakId": "yemek:et-sote",
+    "ad": "Et sote",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 212,
+      "protein": 19,
+      "karbonhidrat": 5.4,
+      "yag": 12.4
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 136
+    }
+  },
+  {
+    "kaynakId": "yemek:etli-bamya",
+    "ad": "Etli bamya",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 91.9,
+      "protein": 6.5,
+      "karbonhidrat": 8.3,
+      "yag": 4.1
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 218
+    }
+  },
+  {
+    "kaynakId": "yemek:etli-bezelye",
+    "ad": "Etli bezelye",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 106.6,
+      "protein": 7.4,
+      "karbonhidrat": 11.3,
+      "yag": 3.6
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 251
+    }
+  },
+  {
+    "kaynakId": "yemek:etli-biber-dolmasi",
+    "ad": "Etli biber dolması",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 95.9,
+      "protein": 4.3,
+      "karbonhidrat": 12.8,
+      "yag": 3.2
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 284
+    }
+  },
+  {
+    "kaynakId": "yemek:etli-kabak-dolmasi",
+    "ad": "Etli kabak dolması",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 73,
+      "protein": 4.1,
+      "karbonhidrat": 7.4,
+      "yag": 3.2
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 292
+    }
+  },
+  {
+    "kaynakId": "yemek:etli-karisik-dolma",
+    "ad": "Etli karışık dolma",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 65.8,
+      "protein": 3.9,
+      "karbonhidrat": 5.8,
+      "yag": 3.3
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 278
+    }
+  },
+  {
     "kaynakId": "yemek:etli-kuru-fasulye",
     "ad": "Etli kuru fasulye",
     "kategori": "Türk yemekleri",
@@ -7951,6 +8479,390 @@
     "porsiyon": {
       "ad": "porsiyon",
       "miktar": 316
+    }
+  },
+  {
+    "kaynakId": "yemek:etli-lahana-sarmasi",
+    "ad": "Etli lahana sarması",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 91.8,
+      "protein": 4.8,
+      "karbonhidrat": 10.4,
+      "yag": 3.7
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 239
+    }
+  },
+  {
+    "kaynakId": "yemek:etli-nohut",
+    "ad": "Etli nohut",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 117.8,
+      "protein": 7.3,
+      "karbonhidrat": 14.2,
+      "yag": 3.7
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 327
+    }
+  },
+  {
+    "kaynakId": "yemek:etli-patates",
+    "ad": "Etli patates",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 75.2,
+      "protein": 3.9,
+      "karbonhidrat": 10.1,
+      "yag": 2.2
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 391
+    }
+  },
+  {
+    "kaynakId": "yemek:etli-patlican-dolmasi",
+    "ad": "Etli patlıcan dolması",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 72.4,
+      "protein": 4,
+      "karbonhidrat": 7.1,
+      "yag": 3.4
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 263
+    }
+  },
+  {
+    "kaynakId": "yemek:etli-pirasa",
+    "ad": "Etli pırasa",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 108.6,
+      "protein": 5.5,
+      "karbonhidrat": 14.6,
+      "yag": 3.5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 266
+    }
+  },
+  {
+    "kaynakId": "yemek:etli-taze-fasulye",
+    "ad": "Etli taze fasulye",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 75.2,
+      "protein": 5.2,
+      "karbonhidrat": 7.3,
+      "yag": 3.2
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 280
+    }
+  },
+  {
+    "kaynakId": "yemek:etli-turlu",
+    "ad": "Etli türlü",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 130.1,
+      "protein": 5.5,
+      "karbonhidrat": 9.6,
+      "yag": 8.1
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 264
+    }
+  },
+  {
+    "kaynakId": "yemek:ezogelin-corbasi",
+    "ad": "Ezogelin çorbası",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 102.4,
+      "protein": 3.8,
+      "karbonhidrat": 15.4,
+      "yag": 3.1
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 181
+    }
+  },
+  {
+    "kaynakId": "yemek:fasulye-piyazi",
+    "ad": "Fasulye piyazı",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 133.4,
+      "protein": 7.1,
+      "karbonhidrat": 19.2,
+      "yag": 3.7
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 207
+    }
+  },
+  {
+    "kaynakId": "yemek:firin-kofte",
+    "ad": "Fırın köfte",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 277.2,
+      "protein": 10.4,
+      "karbonhidrat": 14.4,
+      "yag": 19.9
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 232
+    }
+  },
+  {
+    "kaynakId": "yemek:firin-makarna",
+    "ad": "Fırın makarna",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 245.6,
+      "protein": 9.1,
+      "karbonhidrat": 28.9,
+      "yag": 10.2
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 217
+    }
+  },
+  {
+    "kaynakId": "yemek:firin-sutlac",
+    "ad": "Fırın sütlaç",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 148.8,
+      "protein": 3.2,
+      "karbonhidrat": 27.7,
+      "yag": 2.9
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 241
+    }
+  },
+  {
+    "kaynakId": "yemek:firin-tavuk",
+    "ad": "Fırın tavuk (patatesli)",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 249,
+      "protein": 14.5,
+      "karbonhidrat": 8.5,
+      "yag": 17.4
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 236
+    }
+  },
+  {
+    "kaynakId": "yemek:hamsi-bugulama",
+    "ad": "Hamsi buğulama",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 246.6,
+      "protein": 20.3,
+      "karbonhidrat": 15.1,
+      "yag": 11.5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 158
+    }
+  },
+  {
+    "kaynakId": "yemek:hanim-gobegi",
+    "ad": "Hanım göbeği",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 314.8,
+      "protein": 4.2,
+      "karbonhidrat": 61.8,
+      "yag": 6.1
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 112
+    }
+  },
+  {
+    "kaynakId": "yemek:hasanpasa-kofte",
+    "ad": "Hasanpaşa köfte",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 188.4,
+      "protein": 10.3,
+      "karbonhidrat": 12.8,
+      "yag": 10.6
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 300
+    }
+  },
+  {
+    "kaynakId": "yemek:haslama-tavuk",
+    "ad": "Haşlama tavuk (patatesli)",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 181.7,
+      "protein": 12.2,
+      "karbonhidrat": 8.1,
+      "yag": 11
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 283
+    }
+  },
+  {
+    "kaynakId": "yemek:havuc-kizartmasi",
+    "ad": "Havuç kızartması",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 255.3,
+      "protein": 3.9,
+      "karbonhidrat": 19,
+      "yag": 18.7
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 182
+    }
+  },
+  {
+    "kaynakId": "yemek:havuc-salatasi",
+    "ad": "Havuç salatası",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 59.4,
+      "protein": 0.9,
+      "karbonhidrat": 9.2,
+      "yag": 2.5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 217
+    }
+  },
+  {
+    "kaynakId": "yemek:hurma-tatlisi",
+    "ad": "Hurma tatlısı",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 378.5,
+      "protein": 5,
+      "karbonhidrat": 73.2,
+      "yag": 7.5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 120
+    }
+  },
+  {
+    "kaynakId": "yemek:ic-pilav",
+    "ad": "İç pilav",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 175,
+      "protein": 2.5,
+      "karbonhidrat": 26.4,
+      "yag": 6.5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 193
+    }
+  },
+  {
+    "kaynakId": "yemek:irmik-helvasi",
+    "ad": "İrmik helvası",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 418.6,
+      "protein": 6.6,
+      "karbonhidrat": 61,
+      "yag": 17.1
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 130
+    }
+  },
+  {
+    "kaynakId": "yemek:irmikli-puding",
+    "ad": "İrmikli puding",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 188.1,
+      "protein": 4.4,
+      "karbonhidrat": 32.1,
+      "yag": 4.8
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 260
+    }
+  },
+  {
+    "kaynakId": "yemek:islim-kebabi",
+    "ad": "İslim kebabı",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 176.7,
+      "protein": 11.9,
+      "karbonhidrat": 4.6,
+      "yag": 12.3
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 277
     }
   },
   {
@@ -7970,6 +8882,150 @@
     }
   },
   {
+    "kaynakId": "yemek:izgara-tavuk",
+    "ad": "Izgara tavuk",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 212.3,
+      "protein": 28,
+      "karbonhidrat": 0.2,
+      "yag": 10.4
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 141
+    }
+  },
+  {
+    "kaynakId": "yemek:izmir-kofte",
+    "ad": "İzmir köfte",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 281.3,
+      "protein": 10.7,
+      "karbonhidrat": 14.5,
+      "yag": 20.2
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 224
+    }
+  },
+  {
+    "kaynakId": "yemek:kabak-kalye",
+    "ad": "Kabak kalye",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 83.6,
+      "protein": 4.9,
+      "karbonhidrat": 7.6,
+      "yag": 4
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 233
+    }
+  },
+  {
+    "kaynakId": "yemek:kabak-kizartmasi",
+    "ad": "Kabak kızartması",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 216,
+      "protein": 2.7,
+      "karbonhidrat": 13.1,
+      "yag": 17.6
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 164
+    }
+  },
+  {
+    "kaynakId": "yemek:kabak-musakka",
+    "ad": "Kabak musakka",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 184.1,
+      "protein": 5.5,
+      "karbonhidrat": 6.7,
+      "yag": 15.6
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 204
+    }
+  },
+  {
+    "kaynakId": "yemek:kabak-tatlisi",
+    "ad": "Kabak tatlısı",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 99.4,
+      "protein": 1.5,
+      "karbonhidrat": 19.3,
+      "yag": 2.7
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 374
+    }
+  },
+  {
+    "kaynakId": "yemek:kadinbudu-kofte",
+    "ad": "Kadınbudu köfte",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 411,
+      "protein": 18.7,
+      "karbonhidrat": 16.3,
+      "yag": 29.7
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 130
+    }
+  },
+  {
+    "kaynakId": "yemek:kalburabasti",
+    "ad": "Kalburabastı",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 392.3,
+      "protein": 4.9,
+      "karbonhidrat": 55.6,
+      "yag": 17.4
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 163
+    }
+  },
+  {
+    "kaynakId": "yemek:karnabahar-kizartmasi",
+    "ad": "Karnabahar kızartması",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 237.7,
+      "protein": 5,
+      "karbonhidrat": 13.9,
+      "yag": 18.8
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 182
+    }
+  },
+  {
     "kaynakId": "yemek:karniyarik",
     "ad": "Karnıyarık",
     "kategori": "Türk yemekleri",
@@ -7983,6 +9039,54 @@
     "porsiyon": {
       "ad": "porsiyon",
       "miktar": 232
+    }
+  },
+  {
+    "kaynakId": "yemek:kasarli-kofte",
+    "ad": "Kaşarlı köfte (püreli)",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 154.5,
+      "protein": 9.4,
+      "karbonhidrat": 10.1,
+      "yag": 8.5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 317
+    }
+  },
+  {
+    "kaynakId": "yemek:kazandibi",
+    "ad": "Kazandibi",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 138.3,
+      "protein": 2.8,
+      "karbonhidrat": 25.8,
+      "yag": 2.8
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 247
+    }
+  },
+  {
+    "kaynakId": "yemek:keskul",
+    "ad": "Keşkül",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 133.1,
+      "protein": 2.9,
+      "karbonhidrat": 24.3,
+      "yag": 2.9
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 242
     }
   },
   {
@@ -8002,6 +9106,550 @@
     }
   },
   {
+    "kaynakId": "yemek:kiymali-ispanak",
+    "ad": "Kıymalı ıspanak",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 78.3,
+      "protein": 5.7,
+      "karbonhidrat": 6.9,
+      "yag": 3.6
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 266
+    }
+  },
+  {
+    "kaynakId": "yemek:kiymali-kapuska",
+    "ad": "Kıymalı kapuska",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 66.8,
+      "protein": 3.8,
+      "karbonhidrat": 7.6,
+      "yag": 2.8
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 324
+    }
+  },
+  {
+    "kaynakId": "yemek:kiymali-karnabahar",
+    "ad": "Kıymalı karnabahar",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 71.5,
+      "protein": 4.6,
+      "karbonhidrat": 6.3,
+      "yag": 3.5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 261
+    }
+  },
+  {
+    "kaynakId": "yemek:kiymali-kol-boregi",
+    "ad": "Kıymalı kol böreği",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 308.4,
+      "protein": 7.9,
+      "karbonhidrat": 27.8,
+      "yag": 18.2
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 173
+    }
+  },
+  {
+    "kaynakId": "yemek:kiymali-makarna",
+    "ad": "Kıymalı makarna",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 169.7,
+      "protein": 5.6,
+      "karbonhidrat": 22.6,
+      "yag": 6.3
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 222
+    }
+  },
+  {
+    "kaynakId": "yemek:kiymali-semizotu",
+    "ad": "Kıymalı semizotu",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 68,
+      "protein": 4.4,
+      "karbonhidrat": 6.1,
+      "yag": 3.2
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 290
+    }
+  },
+  {
+    "kaynakId": "yemek:kiymali-tepsi-boregi",
+    "ad": "Kıymalı tepsi böreği",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 308.4,
+      "protein": 7.9,
+      "karbonhidrat": 27.8,
+      "yag": 18.2
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 173
+    }
+  },
+  {
+    "kaynakId": "yemek:kiymali-yesil-mercimek",
+    "ad": "Kıymalı yeşil mercimek",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 95.1,
+      "protein": 6.3,
+      "karbonhidrat": 12.2,
+      "yag": 2.5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 368
+    }
+  },
+  {
+    "kaynakId": "yemek:kiymali-yumurta",
+    "ad": "Kıymalı yumurta",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 159.8,
+      "protein": 11.8,
+      "karbonhidrat": 4,
+      "yag": 10.6
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 140
+    }
+  },
+  {
+    "kaynakId": "yemek:koylu-corbasi",
+    "ad": "Köylü çorbası",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 131.7,
+      "protein": 4.9,
+      "karbonhidrat": 18,
+      "yag": 4.7
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 121
+    }
+  },
+  {
+    "kaynakId": "yemek:krem-sokola",
+    "ad": "Krem şokola",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 154.9,
+      "protein": 3,
+      "karbonhidrat": 26.1,
+      "yag": 4.5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 255
+    }
+  },
+  {
+    "kaynakId": "yemek:kuskus-pilavi",
+    "ad": "Kuskus pilavı",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 176.7,
+      "protein": 4.1,
+      "karbonhidrat": 24.8,
+      "yag": 6.6
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 157
+    }
+  },
+  {
+    "kaynakId": "yemek:macar-gulasi",
+    "ad": "Macar gulaşı",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 181.1,
+      "protein": 14.2,
+      "karbonhidrat": 11.2,
+      "yag": 8.8
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 194
+    }
+  },
+  {
+    "kaynakId": "yemek:mantar-corbasi",
+    "ad": "Mantar çorbası (sütlü)",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 57.9,
+      "protein": 1.4,
+      "karbonhidrat": 5.5,
+      "yag": 3.4
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 264
+    }
+  },
+  {
+    "kaynakId": "yemek:mantarli-et-sote",
+    "ad": "Mantarlı et sote",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 162.3,
+      "protein": 14.9,
+      "karbonhidrat": 5.2,
+      "yag": 9.2
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 187
+    }
+  },
+  {
+    "kaynakId": "yemek:menemen",
+    "ad": "Menemen",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 92.1,
+      "protein": 4.7,
+      "karbonhidrat": 5.5,
+      "yag": 6
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 168
+    }
+  },
+  {
+    "kaynakId": "yemek:mercimekli-bulgur-pilavi",
+    "ad": "Mercimekli bulgur pilavı",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 117.6,
+      "protein": 3.7,
+      "karbonhidrat": 18.1,
+      "yag": 4
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 273
+    }
+  },
+  {
+    "kaynakId": "yemek:mevsim-salata-kis",
+    "ad": "Mevsim salata (kış)",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 47.2,
+      "protein": 1.1,
+      "karbonhidrat": 6.8,
+      "yag": 2.3
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 245
+    }
+  },
+  {
+    "kaynakId": "yemek:mevsim-salata-yaz",
+    "ad": "Mevsim salata (yaz)",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 34.9,
+      "protein": 0.8,
+      "karbonhidrat": 3.5,
+      "yag": 2.4
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 225
+    }
+  },
+  {
+    "kaynakId": "yemek:meyhane-pilavi",
+    "ad": "Meyhane pilavı",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 106.7,
+      "protein": 2.7,
+      "karbonhidrat": 16.2,
+      "yag": 4.2
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 259
+    }
+  },
+  {
+    "kaynakId": "yemek:misir-corbasi",
+    "ad": "Mısır çorbası",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 64,
+      "protein": 1.4,
+      "karbonhidrat": 7.4,
+      "yag": 3.4
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 272
+    }
+  },
+  {
+    "kaynakId": "yemek:misirli-aysberg-salata",
+    "ad": "Mısırlı aysberg salata",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 52.4,
+      "protein": 1,
+      "karbonhidrat": 4.5,
+      "yag": 3.9
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 135
+    }
+  },
+  {
+    "kaynakId": "yemek:muzlu-rulo-pasta",
+    "ad": "Muzlu rulo pasta",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 190.1,
+      "protein": 6.2,
+      "karbonhidrat": 29.1,
+      "yag": 5.5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 212
+    }
+  },
+  {
+    "kaynakId": "yemek:nohutlu-pirinc-pilavi",
+    "ad": "Nohutlu pirinç pilavı",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 167.2,
+      "protein": 3.7,
+      "karbonhidrat": 26.5,
+      "yag": 5.1
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 229
+    }
+  },
+  {
+    "kaynakId": "yemek:orman-kebabi",
+    "ad": "Orman kebabı",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 140.9,
+      "protein": 11,
+      "karbonhidrat": 9.1,
+      "yag": 6.6
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 257
+    }
+  },
+  {
+    "kaynakId": "yemek:patates-corbasi",
+    "ad": "Patates çorbası",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 53.1,
+      "protein": 1.2,
+      "karbonhidrat": 6.2,
+      "yag": 2.6
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 243
+    }
+  },
+  {
+    "kaynakId": "yemek:patates-oturtma",
+    "ad": "Patates oturtma",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 199.3,
+      "protein": 5.1,
+      "karbonhidrat": 17.2,
+      "yag": 12.6
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 249
+    }
+  },
+  {
+    "kaynakId": "yemek:patates-salatasi",
+    "ad": "Patates salatası (zeytinyağlı)",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 86.1,
+      "protein": 1.8,
+      "karbonhidrat": 14,
+      "yag": 2.9
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 217
+    }
+  },
+  {
+    "kaynakId": "yemek:patatesli-kol-boregi",
+    "ad": "Patatesli kol böreği",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 266.3,
+      "protein": 5.2,
+      "karbonhidrat": 29.3,
+      "yag": 14.2
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 195
+    }
+  },
+  {
+    "kaynakId": "yemek:patlican-kebabi",
+    "ad": "Patlıcan kebabı",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 174.6,
+      "protein": 9.8,
+      "karbonhidrat": 6,
+      "yag": 12.6
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 283
+    }
+  },
+  {
+    "kaynakId": "yemek:peynirli-eriste",
+    "ad": "Peynirli erişte",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 217.9,
+      "protein": 6.5,
+      "karbonhidrat": 23.8,
+      "yag": 10.8
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 153
+    }
+  },
+  {
+    "kaynakId": "yemek:peynirli-makarna",
+    "ad": "Peynirli makarna",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 246.6,
+      "protein": 7.2,
+      "karbonhidrat": 31,
+      "yag": 10.3
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 148
+    }
+  },
+  {
+    "kaynakId": "yemek:peynirli-tepsi-boregi",
+    "ad": "Peynirli tepsi böreği",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 330.5,
+      "protein": 7.8,
+      "karbonhidrat": 28.8,
+      "yag": 20.3
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 168
+    }
+  },
+  {
+    "kaynakId": "yemek:pirinc-corbasi",
+    "ad": "Pirinç çorbası",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 78.4,
+      "protein": 1.5,
+      "karbonhidrat": 12.1,
+      "yag": 2.8
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 191
+    }
+  },
+  {
     "kaynakId": "yemek:pirinc-pilavi",
     "ad": "Pirinç pilavı",
     "kategori": "Türk yemekleri",
@@ -8015,6 +9663,582 @@
     "porsiyon": {
       "ad": "porsiyon",
       "miktar": 181
+    }
+  },
+  {
+    "kaynakId": "yemek:puf-boregi",
+    "ad": "Puf böreği (milföy)",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 547.2,
+      "protein": 11.3,
+      "karbonhidrat": 40.5,
+      "yag": 37.8
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 112
+    }
+  },
+  {
+    "kaynakId": "yemek:revani",
+    "ad": "Revani",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 295.7,
+      "protein": 8,
+      "karbonhidrat": 49.9,
+      "yag": 7.3
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 160
+    }
+  },
+  {
+    "kaynakId": "yemek:romen-corbasi",
+    "ad": "Romen çorbası",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 65.5,
+      "protein": 2.7,
+      "karbonhidrat": 4.4,
+      "yag": 4.1
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 225
+    }
+  },
+  {
+    "kaynakId": "yemek:rosto",
+    "ad": "Rosto",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 197.1,
+      "protein": 18.8,
+      "karbonhidrat": 2.2,
+      "yag": 12.2
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 168
+    }
+  },
+  {
+    "kaynakId": "yemek:sade-makarna",
+    "ad": "Sade makarna (yağlı)",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 243,
+      "protein": 6.1,
+      "karbonhidrat": 35,
+      "yag": 8.5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 128
+    }
+  },
+  {
+    "kaynakId": "yemek:saksuka",
+    "ad": "Şakşuka",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 220,
+      "protein": 2.2,
+      "karbonhidrat": 14.6,
+      "yag": 18
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 158
+    }
+  },
+  {
+    "kaynakId": "yemek:salcali-makarna",
+    "ad": "Salçalı makarna",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 229.9,
+      "protein": 6,
+      "karbonhidrat": 33.8,
+      "yag": 7.8
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 140
+    }
+  },
+  {
+    "kaynakId": "yemek:sebze-corbasi",
+    "ad": "Sebze çorbası (sütlü)",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 49,
+      "protein": 1.1,
+      "karbonhidrat": 5.2,
+      "yag": 2.7
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 242
+    }
+  },
+  {
+    "kaynakId": "yemek:sebzeli-firin-tavuk",
+    "ad": "Sebzeli fırın tavuk",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 273.8,
+      "protein": 14.3,
+      "karbonhidrat": 6.8,
+      "yag": 21.1
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 243
+    }
+  },
+  {
+    "kaynakId": "yemek:sebzeli-pirinc-pilavi",
+    "ad": "Sebzeli pirinç pilavı",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 155.7,
+      "protein": 2.6,
+      "karbonhidrat": 24.6,
+      "yag": 5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 210
+    }
+  },
+  {
+    "kaynakId": "yemek:sehriye-corbasi",
+    "ad": "Şehriye çorbası",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 87.6,
+      "protein": 2,
+      "karbonhidrat": 12.3,
+      "yag": 3.6
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 150
+    }
+  },
+  {
+    "kaynakId": "yemek:sehriyeli-guvec",
+    "ad": "Şehriyeli güveç",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 215.3,
+      "protein": 14.9,
+      "karbonhidrat": 16.4,
+      "yag": 9.7
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 206
+    }
+  },
+  {
+    "kaynakId": "yemek:sehriyeli-pirinc-pilavi",
+    "ad": "Şehriyeli pirinç pilavı",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 163.3,
+      "protein": 2.6,
+      "karbonhidrat": 26.3,
+      "yag": 5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 211
+    }
+  },
+  {
+    "kaynakId": "yemek:sekerpare",
+    "ad": "Şekerpare",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 370,
+      "protein": 4.2,
+      "karbonhidrat": 66.9,
+      "yag": 10
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 135
+    }
+  },
+  {
+    "kaynakId": "yemek:sigara-boregi",
+    "ad": "Sigara böreği",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 454.4,
+      "protein": 10.1,
+      "karbonhidrat": 44.8,
+      "yag": 25.8
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 103
+    }
+  },
+  {
+    "kaynakId": "yemek:soslu-kizartma",
+    "ad": "Soslu kızartma",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 197.6,
+      "protein": 2.3,
+      "karbonhidrat": 13.1,
+      "yag": 16.1
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 146
+    }
+  },
+  {
+    "kaynakId": "yemek:spagetti-bolonez",
+    "ad": "Spagetti bolonez",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 165.4,
+      "protein": 5.5,
+      "karbonhidrat": 22.1,
+      "yag": 6.1
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 230
+    }
+  },
+  {
+    "kaynakId": "yemek:spagetti-napoliten",
+    "ad": "Spagetti napoliten",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 196,
+      "protein": 5.2,
+      "karbonhidrat": 29.2,
+      "yag": 6.6
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 168
+    }
+  },
+  {
+    "kaynakId": "yemek:supangle",
+    "ad": "Supangle",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 161.3,
+      "protein": 3,
+      "karbonhidrat": 26.7,
+      "yag": 4.9
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 260
+    }
+  },
+  {
+    "kaynakId": "yemek:talas-boregi",
+    "ad": "Talaş böreği",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 566.6,
+      "protein": 10.4,
+      "karbonhidrat": 34,
+      "yag": 43.5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 143
+    }
+  },
+  {
+    "kaynakId": "yemek:tas-kebabi",
+    "ad": "Tas kebabı",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 184.6,
+      "protein": 11.3,
+      "karbonhidrat": 9.8,
+      "yag": 11.1
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 247
+    }
+  },
+  {
+    "kaynakId": "yemek:toyga-corbasi",
+    "ad": "Toyga çorbası",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 74.4,
+      "protein": 2.5,
+      "karbonhidrat": 9.6,
+      "yag": 3.1
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 247
+    }
+  },
+  {
+    "kaynakId": "yemek:tulumba-tatlisi",
+    "ad": "Tulumba tatlısı",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 314.8,
+      "protein": 4.2,
+      "karbonhidrat": 61.8,
+      "yag": 6.1
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 112
+    }
+  },
+  {
+    "kaynakId": "yemek:un-helvasi",
+    "ad": "Un helvası",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 407.8,
+      "protein": 4.7,
+      "karbonhidrat": 62.7,
+      "yag": 15.9
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 126
+    }
+  },
+  {
+    "kaynakId": "yemek:vezir-parmagi",
+    "ad": "Vezir parmağı",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 311.5,
+      "protein": 3.8,
+      "karbonhidrat": 56.8,
+      "yag": 8.1
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 122
+    }
+  },
+  {
+    "kaynakId": "yemek:yarmali-yogurt-corbasi",
+    "ad": "Yarmalı yoğurt çorbası",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 71.6,
+      "protein": 2.6,
+      "karbonhidrat": 7.7,
+      "yag": 3.5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 219
+    }
+  },
+  {
+    "kaynakId": "yemek:yayla-corbasi",
+    "ad": "Yayla çorbası",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 68.7,
+      "protein": 1.7,
+      "karbonhidrat": 8.2,
+      "yag": 3.2
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 219
+    }
+  },
+  {
+    "kaynakId": "yemek:yogurtlu-karisik-kizartma",
+    "ad": "Yoğurtlu karışık kızartma",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 181,
+      "protein": 3.2,
+      "karbonhidrat": 12.7,
+      "yag": 13.6
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 210
+    }
+  },
+  {
+    "kaynakId": "yemek:yumurtali-ispanak",
+    "ad": "Yumurtalı ıspanak",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 68.2,
+      "protein": 5.5,
+      "karbonhidrat": 4.8,
+      "yag": 3.6
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 229
+    }
+  },
+  {
+    "kaynakId": "yemek:zeytinyagli-bakla",
+    "ad": "Zeytinyağlı bakla",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 113.9,
+      "protein": 6.5,
+      "karbonhidrat": 16.3,
+      "yag": 4.5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 261
+    }
+  },
+  {
+    "kaynakId": "yemek:zeytinyagli-barbunya",
+    "ad": "Zeytinyağlı barbunya",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 132.2,
+      "protein": 6,
+      "karbonhidrat": 18.2,
+      "yag": 4.4
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 248
+    }
+  },
+  {
+    "kaynakId": "yemek:zeytinyagli-biber-dolmasi",
+    "ad": "Zeytinyağlı biber dolması",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 126,
+      "protein": 2.1,
+      "karbonhidrat": 18.2,
+      "yag": 5.3
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 238
+    }
+  },
+  {
+    "kaynakId": "yemek:zeytinyagli-kereviz",
+    "ad": "Zeytinyağlı kereviz",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 84.5,
+      "protein": 1.9,
+      "karbonhidrat": 12.3,
+      "yag": 3.5
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 313
+    }
+  },
+  {
+    "kaynakId": "yemek:zeytinyagli-patlican",
+    "ad": "Zeytinyağlı patlıcan",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 86.5,
+      "protein": 1.3,
+      "karbonhidrat": 7.5,
+      "yag": 6.4
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 162
+    }
+  },
+  {
+    "kaynakId": "yemek:zeytinyagli-pirasa",
+    "ad": "Zeytinyağlı pırasa",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 105.5,
+      "protein": 1.6,
+      "karbonhidrat": 15.5,
+      "yag": 4.7
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 227
+    }
+  },
+  {
+    "kaynakId": "yemek:zeytinyagli-taze-fasulye",
+    "ad": "Zeytinyağlı taze fasulye",
+    "kategori": "Türk yemekleri",
+    "tahmini": true,
+    "degerler": {
+      "kalori": 73.3,
+      "protein": 1.7,
+      "karbonhidrat": 7.3,
+      "yag": 4.9
+    },
+    "porsiyon": {
+      "ad": "porsiyon",
+      "miktar": 213
     }
   }
 ]

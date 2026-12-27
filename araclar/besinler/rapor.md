@@ -4,7 +4,7 @@ Bu dosyayı script yazar, elle değiştirilmez. Değerler 100 gram içindir.
 
 Kaynak: U.S. Department of Agriculture, Agricultural Research Service. FoodData Central. fdc.nal.usda.gov
 
-- Alınan besin: 545
+- Alınan besin: 684
 - Hata: 0
 - Büyük kalori sapması: 4
 
@@ -565,11 +565,150 @@ Kayıtlı kalori ile 4P + 4K + 9Y arasındaki fark hem %15'ten hem 20 kcal'den f
 | Yulaf ezmesi (kuru) | Ekmek, tahıl, makarna | 379 | 13,5 | 68,7 | 5,9 | 381,8 | – | usda:2346396 | Oats, whole grain, rolled, old fashioned (Foundation) |
 | Bulgur (çiğ) | Ekmek, tahıl, makarna | 349 | 11,8 | 75,9 | 2,4 | 372,6 | – | usda:2710820 | Bulgur, dry, raw (Foundation) |
 | Siyez buğdayı (çiğ, tane) | Ekmek, tahıl, makarna | 346 | 15,1 | 68,7 | 3,8 | 369,5 | – | usda:2710827 | Einkorn, grain, dry, raw (Foundation) |
+| Alabalık tava | Türk yemekleri | 347,1 | 21,3 | 16,3 | 21,8 | 346,6 | 1 porsiyon = 147 g | yemek:alabalik-tava | Malzemelerden, tahmini |
+| Ankara tava | Türk yemekleri | 154,4 | 10,1 | 14,3 | 5,9 | 150,7 | 1 porsiyon = 352 g | yemek:ankara-tava | Malzemelerden, tahmini |
+| Armut tatlısı | Türk yemekleri | 106,1 | 0,6 | 22 | 2,4 | 112 | 1 porsiyon = 405 g | yemek:armut-tatlisi | Malzemelerden, tahmini |
+| Aşure | Türk yemekleri | 190,5 | 3,8 | 34,9 | 5 | 199,8 | 1 porsiyon = 274 g | yemek:asure | Malzemelerden, tahmini |
+| Ayva tatlısı | Türk yemekleri | 92,3 | 0,6 | 18,7 | 2,3 | 97,9 | 1 porsiyon = 557 g | yemek:ayva-tatlisi | Malzemelerden, tahmini |
+| Bahçıvan kebabı (kış) | Türk yemekleri | 171,4 | 10,6 | 7,5 | 11,1 | 172,3 | 1 porsiyon = 258 g | yemek:bahcivan-kebabi-kis | Malzemelerden, tahmini |
+| Bahçıvan kebabı (yaz) | Türk yemekleri | 153,6 | 10,9 | 6,9 | 9,3 | 154,9 | 1 porsiyon = 255 g | yemek:bahcivan-kebabi-yaz | Malzemelerden, tahmini |
+| Hünkârbeğendi | Türk yemekleri | 180,9 | 10,9 | 6,7 | 12,3 | 181,1 | 1 porsiyon = 308 g | yemek:begendi-kebabi | Malzemelerden, tahmini |
+| Beyaz lahana salatası | Türk yemekleri | 44,6 | 1,2 | 5,7 | 2,4 | 49,2 | 1 porsiyon = 217 g | yemek:beyaz-lahana-salatasi | Malzemelerden, tahmini |
+| Bezelye çorbası | Türk yemekleri | 56,1 | 1,7 | 6,8 | 2,5 | 56,5 | 1 porsiyon = 265 g | yemek:bezelye-corbasi | Malzemelerden, tahmini |
+| Bulgur pilavı | Türk yemekleri | 147,8 | 3,6 | 21,8 | 6 | 155,6 | 1 porsiyon = 178 g | yemek:bulgur-pilavi | Malzemelerden, tahmini |
+| Cevizli baklava | Türk yemekleri | 448,1 | 4,1 | 65,9 | 19,6 | 456,4 | 1 porsiyon = 136 g | yemek:cevizli-baklava | Malzemelerden, tahmini |
+| Cevizli erişte | Türk yemekleri | 221,6 | 5,8 | 26,5 | 10,5 | 223,7 | 1 porsiyon = 138 g | yemek:cevizli-eriste | Malzemelerden, tahmini |
+| Çiftlik kebabı | Türk yemekleri | 165,4 | 11,1 | 7,7 | 10,1 | 166,1 | 1 porsiyon = 254 g | yemek:ciftlik-kebabi | Malzemelerden, tahmini |
+| Çiftlik köftesi | Türk yemekleri | 305,9 | 11,8 | 14,5 | 22,5 | 307,7 | 1 porsiyon = 206 g | yemek:ciftlik-koftesi | Malzemelerden, tahmini |
+| Çikolatalı puding | Türk yemekleri | 163 | 3 | 27,2 | 4,9 | 164,9 | 1 porsiyon = 262 g | yemek:cikolatali-puding | Malzemelerden, tahmini |
+| Çoban kavurma | Türk yemekleri | 192,3 | 14,1 | 6,4 | 12,1 | 190,9 | 1 porsiyon = 186 g | yemek:coban-kavurma | Malzemelerden, tahmini |
+| Çoban salata | Türk yemekleri | 39,9 | 0,9 | 5,1 | 2,2 | 43,8 | 1 porsiyon = 247 g | yemek:coban-salata | Malzemelerden, tahmini |
+| Dalyan köfte (püreli) | Türk yemekleri | 147,4 | 8,4 | 13 | 6,9 | 147,7 | 1 porsiyon = 322 g | yemek:dalyan-kofte | Malzemelerden, tahmini |
+| Dilber dudağı | Türk yemekleri | 314,8 | 4,2 | 61,8 | 6,1 | 318,9 | 1 porsiyon = 112 g | yemek:dilber-dudagi | Malzemelerden, tahmini |
+| Domates çorbası (kaşarlı) | Türk yemekleri | 81 | 3,4 | 7 | 4,5 | 82,1 | 1 porsiyon = 247 g | yemek:domates-corbasi | Malzemelerden, tahmini |
+| Domatesli aysberg salata | Türk yemekleri | 46,3 | 0,8 | 3,5 | 3,6 | 49,6 | 1 porsiyon = 144 g | yemek:domatesli-aysberg-salata | Malzemelerden, tahmini |
+| Düğün çorbası | Türk yemekleri | 92,5 | 3,8 | 7,9 | 5 | 91,8 | 1 porsiyon = 155 g | yemek:dugun-corbasi | Malzemelerden, tahmini |
+| Ekler pasta | Türk yemekleri | 311,3 | 6,3 | 28,2 | 19,3 | 311,7 | 1 porsiyon = 168 g | yemek:ekler-pasta | Malzemelerden, tahmini |
+| Ekşili köfte | Türk yemekleri | 113,3 | 6,1 | 10 | 5,3 | 112,1 | 1 porsiyon = 400 g | yemek:eksili-kofte | Malzemelerden, tahmini |
+| Elbasan tava | Türk yemekleri | 184,5 | 14,4 | 7,3 | 10,5 | 181,3 | 1 porsiyon = 284 g | yemek:elbasan-tava | Malzemelerden, tahmini |
+| Et haşlama | Türk yemekleri | 101,2 | 7,6 | 7,3 | 4,5 | 100,1 | 1 porsiyon = 470 g | yemek:et-haslama | Malzemelerden, tahmini |
+| Et sote | Türk yemekleri | 212 | 19 | 5,4 | 12,4 | 209,2 | 1 porsiyon = 136 g | yemek:et-sote | Malzemelerden, tahmini |
+| Etli bamya | Türk yemekleri | 91,9 | 6,5 | 8,3 | 4,1 | 96,1 | 1 porsiyon = 218 g | yemek:etli-bamya | Malzemelerden, tahmini |
+| Etli bezelye | Türk yemekleri | 106,6 | 7,4 | 11,3 | 3,6 | 107,2 | 1 porsiyon = 251 g | yemek:etli-bezelye | Malzemelerden, tahmini |
+| Etli biber dolması | Türk yemekleri | 95,9 | 4,3 | 12,8 | 3,2 | 97,2 | 1 porsiyon = 284 g | yemek:etli-biber-dolmasi | Malzemelerden, tahmini |
+| Etli kabak dolması | Türk yemekleri | 73 | 4,1 | 7,4 | 3,2 | 74,8 | 1 porsiyon = 292 g | yemek:etli-kabak-dolmasi | Malzemelerden, tahmini |
+| Etli karışık dolma | Türk yemekleri | 65,8 | 3,9 | 5,8 | 3,3 | 68,5 | 1 porsiyon = 278 g | yemek:etli-karisik-dolma | Malzemelerden, tahmini |
 | Etli kuru fasulye | Türk yemekleri | 107 | 8 | 12,8 | 2,9 | 109,3 | 1 porsiyon = 316 g | yemek:etli-kuru-fasulye | Malzemelerden, tahmini |
+| Etli lahana sarması | Türk yemekleri | 91,8 | 4,8 | 10,4 | 3,7 | 94,1 | 1 porsiyon = 239 g | yemek:etli-lahana-sarmasi | Malzemelerden, tahmini |
+| Etli nohut | Türk yemekleri | 117,8 | 7,3 | 14,2 | 3,7 | 119,3 | 1 porsiyon = 327 g | yemek:etli-nohut | Malzemelerden, tahmini |
+| Etli patates | Türk yemekleri | 75,2 | 3,9 | 10,1 | 2,2 | 75,8 | 1 porsiyon = 391 g | yemek:etli-patates | Malzemelerden, tahmini |
+| Etli patlıcan dolması | Türk yemekleri | 72,4 | 4 | 7,1 | 3,4 | 75 | 1 porsiyon = 263 g | yemek:etli-patlican-dolmasi | Malzemelerden, tahmini |
+| Etli pırasa | Türk yemekleri | 108,6 | 5,5 | 14,6 | 3,5 | 111,9 | 1 porsiyon = 266 g | yemek:etli-pirasa | Malzemelerden, tahmini |
+| Etli taze fasulye | Türk yemekleri | 75,2 | 5,2 | 7,3 | 3,2 | 78,8 | 1 porsiyon = 280 g | yemek:etli-taze-fasulye | Malzemelerden, tahmini |
+| Etli türlü | Türk yemekleri | 130,1 | 5,5 | 9,6 | 8,1 | 133,3 | 1 porsiyon = 264 g | yemek:etli-turlu | Malzemelerden, tahmini |
+| Ezogelin çorbası | Türk yemekleri | 102,4 | 3,8 | 15,4 | 3,1 | 104,7 | 1 porsiyon = 181 g | yemek:ezogelin-corbasi | Malzemelerden, tahmini |
+| Fasulye piyazı | Türk yemekleri | 133,4 | 7,1 | 19,2 | 3,7 | 138,5 | 1 porsiyon = 207 g | yemek:fasulye-piyazi | Malzemelerden, tahmini |
+| Fırın köfte | Türk yemekleri | 277,2 | 10,4 | 14,4 | 19,9 | 278,3 | 1 porsiyon = 232 g | yemek:firin-kofte | Malzemelerden, tahmini |
+| Fırın makarna | Türk yemekleri | 245,6 | 9,1 | 28,9 | 10,2 | 243,8 | 1 porsiyon = 217 g | yemek:firin-makarna | Malzemelerden, tahmini |
+| Fırın sütlaç | Türk yemekleri | 148,8 | 3,2 | 27,7 | 2,9 | 149,7 | 1 porsiyon = 241 g | yemek:firin-sutlac | Malzemelerden, tahmini |
+| Fırın tavuk (patatesli) | Türk yemekleri | 249 | 14,5 | 8,5 | 17,4 | 248,6 | 1 porsiyon = 236 g | yemek:firin-tavuk | Malzemelerden, tahmini |
+| Hamsi buğulama | Türk yemekleri | 246,6 | 20,3 | 15,1 | 11,5 | 245,1 | 1 porsiyon = 158 g | yemek:hamsi-bugulama | Malzemelerden, tahmini |
+| Hanım göbeği | Türk yemekleri | 314,8 | 4,2 | 61,8 | 6,1 | 318,9 | 1 porsiyon = 112 g | yemek:hanim-gobegi | Malzemelerden, tahmini |
+| Hasanpaşa köfte | Türk yemekleri | 188,4 | 10,3 | 12,8 | 10,6 | 187,8 | 1 porsiyon = 300 g | yemek:hasanpasa-kofte | Malzemelerden, tahmini |
+| Haşlama tavuk (patatesli) | Türk yemekleri | 181,7 | 12,2 | 8,1 | 11 | 180,2 | 1 porsiyon = 283 g | yemek:haslama-tavuk | Malzemelerden, tahmini |
+| Havuç kızartması | Türk yemekleri | 255,3 | 3,9 | 19 | 18,7 | 259,9 | 1 porsiyon = 182 g | yemek:havuc-kizartmasi | Malzemelerden, tahmini |
+| Havuç salatası | Türk yemekleri | 59,4 | 0,9 | 9,2 | 2,5 | 62,9 | 1 porsiyon = 217 g | yemek:havuc-salatasi | Malzemelerden, tahmini |
+| Hurma tatlısı | Türk yemekleri | 378,5 | 5 | 73,2 | 7,5 | 380,3 | 1 porsiyon = 120 g | yemek:hurma-tatlisi | Malzemelerden, tahmini |
+| İç pilav | Türk yemekleri | 175 | 2,5 | 26,4 | 6,5 | 174,1 | 1 porsiyon = 193 g | yemek:ic-pilav | Malzemelerden, tahmini |
+| İrmik helvası | Türk yemekleri | 418,6 | 6,6 | 61 | 17,1 | 424,3 | 1 porsiyon = 130 g | yemek:irmik-helvasi | Malzemelerden, tahmini |
+| İrmikli puding | Türk yemekleri | 188,1 | 4,4 | 32,1 | 4,8 | 189,2 | 1 porsiyon = 260 g | yemek:irmikli-puding | Malzemelerden, tahmini |
+| İslim kebabı | Türk yemekleri | 176,7 | 11,9 | 4,6 | 12,3 | 176,7 | 1 porsiyon = 277 g | yemek:islim-kebabi | Malzemelerden, tahmini |
 | Izgara köfte | Türk yemekleri | 284,6 | 19 | 8,1 | 19,1 | 280,3 | 1 porsiyon = 110 g | yemek:izgara-kofte | Malzemelerden, tahmini |
+| Izgara tavuk | Türk yemekleri | 212,3 | 28 | 0,2 | 10,4 | 206,4 | 1 porsiyon = 141 g | yemek:izgara-tavuk | Malzemelerden, tahmini |
+| İzmir köfte | Türk yemekleri | 281,3 | 10,7 | 14,5 | 20,2 | 282,6 | 1 porsiyon = 224 g | yemek:izmir-kofte | Malzemelerden, tahmini |
+| Kabak kalye | Türk yemekleri | 83,6 | 4,9 | 7,6 | 4 | 86 | 1 porsiyon = 233 g | yemek:kabak-kalye | Malzemelerden, tahmini |
+| Kabak kızartması | Türk yemekleri | 216 | 2,7 | 13,1 | 17,6 | 221,6 | 1 porsiyon = 164 g | yemek:kabak-kizartmasi | Malzemelerden, tahmini |
+| Kabak musakka | Türk yemekleri | 184,1 | 5,5 | 6,7 | 15,6 | 189,2 | 1 porsiyon = 204 g | yemek:kabak-musakka | Malzemelerden, tahmini |
+| Kabak tatlısı | Türk yemekleri | 99,4 | 1,5 | 19,3 | 2,7 | 107,5 | 1 porsiyon = 374 g | yemek:kabak-tatlisi | Malzemelerden, tahmini |
+| Kadınbudu köfte | Türk yemekleri | 411 | 18,7 | 16,3 | 29,7 | 407,3 | 1 porsiyon = 130 g | yemek:kadinbudu-kofte | Malzemelerden, tahmini |
+| Kalburabastı | Türk yemekleri | 392,3 | 4,9 | 55,6 | 17,4 | 398,6 | 1 porsiyon = 163 g | yemek:kalburabasti | Malzemelerden, tahmini |
+| Karnabahar kızartması | Türk yemekleri | 237,7 | 5 | 13,9 | 18,8 | 244,8 | 1 porsiyon = 182 g | yemek:karnabahar-kizartmasi | Malzemelerden, tahmini |
 | Karnıyarık | Türk yemekleri | 147,3 | 4,5 | 7 | 11,9 | 153,1 | 1 porsiyon = 232 g | yemek:karniyarik | Malzemelerden, tahmini |
+| Kaşarlı köfte (püreli) | Türk yemekleri | 154,5 | 9,4 | 10,1 | 8,5 | 154,5 | 1 porsiyon = 317 g | yemek:kasarli-kofte | Malzemelerden, tahmini |
+| Kazandibi | Türk yemekleri | 138,3 | 2,8 | 25,8 | 2,8 | 139,6 | 1 porsiyon = 247 g | yemek:kazandibi | Malzemelerden, tahmini |
+| Keşkül | Türk yemekleri | 133,1 | 2,9 | 24,3 | 2,9 | 134,9 | 1 porsiyon = 242 g | yemek:keskul | Malzemelerden, tahmini |
 | Kırmızı mercimek çorbası | Türk yemekleri | 110 | 4,8 | 16,1 | 3,3 | 113,3 | 1 porsiyon = 178 g | yemek:kirmizi-mercimek-corbasi | Malzemelerden, tahmini |
+| Kıymalı ıspanak | Türk yemekleri | 78,3 | 5,7 | 6,9 | 3,6 | 82,8 | 1 porsiyon = 266 g | yemek:kiymali-ispanak | Malzemelerden, tahmini |
+| Kıymalı kapuska | Türk yemekleri | 66,8 | 3,8 | 7,6 | 2,8 | 70,8 | 1 porsiyon = 324 g | yemek:kiymali-kapuska | Malzemelerden, tahmini |
+| Kıymalı karnabahar | Türk yemekleri | 71,5 | 4,6 | 6,3 | 3,5 | 75,1 | 1 porsiyon = 261 g | yemek:kiymali-karnabahar | Malzemelerden, tahmini |
+| Kıymalı kol böreği | Türk yemekleri | 308,4 | 7,9 | 27,8 | 18,2 | 306,6 | 1 porsiyon = 173 g | yemek:kiymali-kol-boregi | Malzemelerden, tahmini |
+| Kıymalı makarna | Türk yemekleri | 169,7 | 5,6 | 22,6 | 6,3 | 169,5 | 1 porsiyon = 222 g | yemek:kiymali-makarna | Malzemelerden, tahmini |
+| Kıymalı semizotu | Türk yemekleri | 68 | 4,4 | 6,1 | 3,2 | 70,8 | 1 porsiyon = 290 g | yemek:kiymali-semizotu | Malzemelerden, tahmini |
+| Kıymalı tepsi böreği | Türk yemekleri | 308,4 | 7,9 | 27,8 | 18,2 | 306,6 | 1 porsiyon = 173 g | yemek:kiymali-tepsi-boregi | Malzemelerden, tahmini |
+| Kıymalı yeşil mercimek | Türk yemekleri | 95,1 | 6,3 | 12,2 | 2,5 | 96,5 | 1 porsiyon = 368 g | yemek:kiymali-yesil-mercimek | Malzemelerden, tahmini |
+| Kıymalı yumurta | Türk yemekleri | 159,8 | 11,8 | 4 | 10,6 | 158,6 | 1 porsiyon = 140 g | yemek:kiymali-yumurta | Malzemelerden, tahmini |
+| Köylü çorbası | Türk yemekleri | 131,7 | 4,9 | 18 | 4,7 | 133,9 | 1 porsiyon = 121 g | yemek:koylu-corbasi | Malzemelerden, tahmini |
+| Krem şokola | Türk yemekleri | 154,9 | 3 | 26,1 | 4,5 | 156,9 | 1 porsiyon = 255 g | yemek:krem-sokola | Malzemelerden, tahmini |
+| Kuskus pilavı | Türk yemekleri | 176,7 | 4,1 | 24,8 | 6,6 | 175 | 1 porsiyon = 157 g | yemek:kuskus-pilavi | Malzemelerden, tahmini |
+| Macar gulaşı | Türk yemekleri | 181,1 | 14,2 | 11,2 | 8,8 | 180,8 | 1 porsiyon = 194 g | yemek:macar-gulasi | Malzemelerden, tahmini |
+| Mantar çorbası (sütlü) | Türk yemekleri | 57,9 | 1,4 | 5,5 | 3,4 | 58,2 | 1 porsiyon = 264 g | yemek:mantar-corbasi | Malzemelerden, tahmini |
+| Mantarlı et sote | Türk yemekleri | 162,3 | 14,9 | 5,2 | 9,2 | 163,2 | 1 porsiyon = 187 g | yemek:mantarli-et-sote | Malzemelerden, tahmini |
+| Menemen | Türk yemekleri | 92,1 | 4,7 | 5,5 | 6 | 94,8 | 1 porsiyon = 168 g | yemek:menemen | Malzemelerden, tahmini |
+| Mercimekli bulgur pilavı | Türk yemekleri | 117,6 | 3,7 | 18,1 | 4 | 123,2 | 1 porsiyon = 273 g | yemek:mercimekli-bulgur-pilavi | Malzemelerden, tahmini |
+| Mevsim salata (kış) | Türk yemekleri | 47,2 | 1,1 | 6,8 | 2,3 | 52,3 | 1 porsiyon = 245 g | yemek:mevsim-salata-kis | Malzemelerden, tahmini |
+| Mevsim salata (yaz) | Türk yemekleri | 34,9 | 0,8 | 3,5 | 2,4 | 38,8 | 1 porsiyon = 225 g | yemek:mevsim-salata-yaz | Malzemelerden, tahmini |
+| Meyhane pilavı | Türk yemekleri | 106,7 | 2,7 | 16,2 | 4,2 | 113,4 | 1 porsiyon = 259 g | yemek:meyhane-pilavi | Malzemelerden, tahmini |
+| Mısır çorbası | Türk yemekleri | 64 | 1,4 | 7,4 | 3,4 | 65,8 | 1 porsiyon = 272 g | yemek:misir-corbasi | Malzemelerden, tahmini |
+| Mısırlı aysberg salata | Türk yemekleri | 52,4 | 1 | 4,5 | 3,9 | 57,1 | 1 porsiyon = 135 g | yemek:misirli-aysberg-salata | Malzemelerden, tahmini |
+| Muzlu rulo pasta | Türk yemekleri | 190,1 | 6,2 | 29,1 | 5,5 | 190,7 | 1 porsiyon = 212 g | yemek:muzlu-rulo-pasta | Malzemelerden, tahmini |
+| Nohutlu pirinç pilavı | Türk yemekleri | 167,2 | 3,7 | 26,5 | 5,1 | 166,7 | 1 porsiyon = 229 g | yemek:nohutlu-pirinc-pilavi | Malzemelerden, tahmini |
+| Orman kebabı | Türk yemekleri | 140,9 | 11 | 9,1 | 6,6 | 139,8 | 1 porsiyon = 257 g | yemek:orman-kebabi | Malzemelerden, tahmini |
+| Patates çorbası | Türk yemekleri | 53,1 | 1,2 | 6,2 | 2,6 | 53 | 1 porsiyon = 243 g | yemek:patates-corbasi | Malzemelerden, tahmini |
+| Patates oturtma | Türk yemekleri | 199,3 | 5,1 | 17,2 | 12,6 | 202,6 | 1 porsiyon = 249 g | yemek:patates-oturtma | Malzemelerden, tahmini |
+| Patates salatası (zeytinyağlı) | Türk yemekleri | 86,1 | 1,8 | 14 | 2,9 | 89,3 | 1 porsiyon = 217 g | yemek:patates-salatasi | Malzemelerden, tahmini |
+| Patatesli kol böreği | Türk yemekleri | 266,3 | 5,2 | 29,3 | 14,2 | 265,8 | 1 porsiyon = 195 g | yemek:patatesli-kol-boregi | Malzemelerden, tahmini |
+| Patlıcan kebabı | Türk yemekleri | 174,6 | 9,8 | 6 | 12,6 | 176,6 | 1 porsiyon = 283 g | yemek:patlican-kebabi | Malzemelerden, tahmini |
+| Peynirli erişte | Türk yemekleri | 217,9 | 6,5 | 23,8 | 10,8 | 218,4 | 1 porsiyon = 153 g | yemek:peynirli-eriste | Malzemelerden, tahmini |
+| Peynirli makarna | Türk yemekleri | 246,6 | 7,2 | 31 | 10,3 | 245,5 | 1 porsiyon = 148 g | yemek:peynirli-makarna | Malzemelerden, tahmini |
+| Peynirli tepsi böreği | Türk yemekleri | 330,5 | 7,8 | 28,8 | 20,3 | 329,1 | 1 porsiyon = 168 g | yemek:peynirli-tepsi-boregi | Malzemelerden, tahmini |
+| Pirinç çorbası | Türk yemekleri | 78,4 | 1,5 | 12,1 | 2,8 | 79,6 | 1 porsiyon = 191 g | yemek:pirinc-corbasi | Malzemelerden, tahmini |
 | Pirinç pilavı | Türk yemekleri | 169,8 | 2,4 | 26,5 | 5,7 | 166,9 | 1 porsiyon = 181 g | yemek:pirinc-pilavi | Malzemelerden, tahmini |
+| Puf böreği (milföy) | Türk yemekleri | 547,2 | 11,3 | 40,5 | 37,8 | 547,4 | 1 porsiyon = 112 g | yemek:puf-boregi | Malzemelerden, tahmini |
+| Revani | Türk yemekleri | 295,7 | 8 | 49,9 | 7,3 | 297,3 | 1 porsiyon = 160 g | yemek:revani | Malzemelerden, tahmini |
+| Romen çorbası | Türk yemekleri | 65,5 | 2,7 | 4,4 | 4,1 | 65,3 | 1 porsiyon = 225 g | yemek:romen-corbasi | Malzemelerden, tahmini |
+| Rosto | Türk yemekleri | 197,1 | 18,8 | 2,2 | 12,2 | 193,8 | 1 porsiyon = 168 g | yemek:rosto | Malzemelerden, tahmini |
+| Sade makarna (yağlı) | Türk yemekleri | 243 | 6,1 | 35 | 8,5 | 240,9 | 1 porsiyon = 128 g | yemek:sade-makarna | Malzemelerden, tahmini |
+| Şakşuka | Türk yemekleri | 220 | 2,2 | 14,6 | 18 | 229,2 | 1 porsiyon = 158 g | yemek:saksuka | Malzemelerden, tahmini |
+| Salçalı makarna | Türk yemekleri | 229,9 | 6 | 33,8 | 7,8 | 229,4 | 1 porsiyon = 140 g | yemek:salcali-makarna | Malzemelerden, tahmini |
+| Sebze çorbası (sütlü) | Türk yemekleri | 49 | 1,1 | 5,2 | 2,7 | 49,5 | 1 porsiyon = 242 g | yemek:sebze-corbasi | Malzemelerden, tahmini |
+| Sebzeli fırın tavuk | Türk yemekleri | 273,8 | 14,3 | 6,8 | 21,1 | 274,3 | 1 porsiyon = 243 g | yemek:sebzeli-firin-tavuk | Malzemelerden, tahmini |
+| Sebzeli pirinç pilavı | Türk yemekleri | 155,7 | 2,6 | 24,6 | 5 | 153,8 | 1 porsiyon = 210 g | yemek:sebzeli-pirinc-pilavi | Malzemelerden, tahmini |
+| Şehriye çorbası | Türk yemekleri | 87,6 | 2 | 12,3 | 3,6 | 89,6 | 1 porsiyon = 150 g | yemek:sehriye-corbasi | Malzemelerden, tahmini |
+| Şehriyeli güveç | Türk yemekleri | 215,3 | 14,9 | 16,4 | 9,7 | 212,5 | 1 porsiyon = 206 g | yemek:sehriyeli-guvec | Malzemelerden, tahmini |
+| Şehriyeli pirinç pilavı | Türk yemekleri | 163,3 | 2,6 | 26,3 | 5 | 160,6 | 1 porsiyon = 211 g | yemek:sehriyeli-pirinc-pilavi | Malzemelerden, tahmini |
+| Şekerpare | Türk yemekleri | 370 | 4,2 | 66,9 | 10 | 374,4 | 1 porsiyon = 135 g | yemek:sekerpare | Malzemelerden, tahmini |
+| Sigara böreği | Türk yemekleri | 454,4 | 10,1 | 44,8 | 25,8 | 451,8 | 1 porsiyon = 103 g | yemek:sigara-boregi | Malzemelerden, tahmini |
+| Soslu kızartma | Türk yemekleri | 197,6 | 2,3 | 13,1 | 16,1 | 206,5 | 1 porsiyon = 146 g | yemek:soslu-kizartma | Malzemelerden, tahmini |
+| Spagetti bolonez | Türk yemekleri | 165,4 | 5,5 | 22,1 | 6,1 | 165,3 | 1 porsiyon = 230 g | yemek:spagetti-bolonez | Malzemelerden, tahmini |
+| Spagetti napoliten | Türk yemekleri | 196 | 5,2 | 29,2 | 6,6 | 197 | 1 porsiyon = 168 g | yemek:spagetti-napoliten | Malzemelerden, tahmini |
+| Supangle | Türk yemekleri | 161,3 | 3 | 26,7 | 4,9 | 162,9 | 1 porsiyon = 260 g | yemek:supangle | Malzemelerden, tahmini |
+| Talaş böreği | Türk yemekleri | 566,6 | 10,4 | 34 | 43,5 | 569,1 | 1 porsiyon = 143 g | yemek:talas-boregi | Malzemelerden, tahmini |
+| Tas kebabı | Türk yemekleri | 184,6 | 11,3 | 9,8 | 11,1 | 184,3 | 1 porsiyon = 247 g | yemek:tas-kebabi | Malzemelerden, tahmini |
+| Toyga çorbası | Türk yemekleri | 74,4 | 2,5 | 9,6 | 3,1 | 76,3 | 1 porsiyon = 247 g | yemek:toyga-corbasi | Malzemelerden, tahmini |
+| Tulumba tatlısı | Türk yemekleri | 314,8 | 4,2 | 61,8 | 6,1 | 318,9 | 1 porsiyon = 112 g | yemek:tulumba-tatlisi | Malzemelerden, tahmini |
+| Un helvası | Türk yemekleri | 407,8 | 4,7 | 62,7 | 15,9 | 412,7 | 1 porsiyon = 126 g | yemek:un-helvasi | Malzemelerden, tahmini |
+| Vezir parmağı | Türk yemekleri | 311,5 | 3,8 | 56,8 | 8,1 | 315,3 | 1 porsiyon = 122 g | yemek:vezir-parmagi | Malzemelerden, tahmini |
+| Yarmalı yoğurt çorbası | Türk yemekleri | 71,6 | 2,6 | 7,7 | 3,5 | 72,7 | 1 porsiyon = 219 g | yemek:yarmali-yogurt-corbasi | Malzemelerden, tahmini |
+| Yayla çorbası | Türk yemekleri | 68,7 | 1,7 | 8,2 | 3,2 | 68,4 | 1 porsiyon = 219 g | yemek:yayla-corbasi | Malzemelerden, tahmini |
+| Yoğurtlu karışık kızartma | Türk yemekleri | 181 | 3,2 | 12,7 | 13,6 | 186 | 1 porsiyon = 210 g | yemek:yogurtlu-karisik-kizartma | Malzemelerden, tahmini |
+| Yumurtalı ıspanak | Türk yemekleri | 68,2 | 5,5 | 4,8 | 3,6 | 73,6 | 1 porsiyon = 229 g | yemek:yumurtali-ispanak | Malzemelerden, tahmini |
+| Zeytinyağlı bakla | Türk yemekleri | 113,9 | 6,5 | 16,3 | 4,5 | 131,7 | 1 porsiyon = 261 g | yemek:zeytinyagli-bakla | Malzemelerden, tahmini |
+| Zeytinyağlı barbunya | Türk yemekleri | 132,2 | 6 | 18,2 | 4,4 | 136,4 | 1 porsiyon = 248 g | yemek:zeytinyagli-barbunya | Malzemelerden, tahmini |
+| Zeytinyağlı biber dolması | Türk yemekleri | 126 | 2,1 | 18,2 | 5,3 | 128,9 | 1 porsiyon = 238 g | yemek:zeytinyagli-biber-dolmasi | Malzemelerden, tahmini |
+| Zeytinyağlı kereviz | Türk yemekleri | 84,5 | 1,9 | 12,3 | 3,5 | 88,3 | 1 porsiyon = 313 g | yemek:zeytinyagli-kereviz | Malzemelerden, tahmini |
+| Zeytinyağlı patlıcan | Türk yemekleri | 86,5 | 1,3 | 7,5 | 6,4 | 92,8 | 1 porsiyon = 162 g | yemek:zeytinyagli-patlican | Malzemelerden, tahmini |
+| Zeytinyağlı pırasa | Türk yemekleri | 105,5 | 1,6 | 15,5 | 4,7 | 110,7 | 1 porsiyon = 227 g | yemek:zeytinyagli-pirasa | Malzemelerden, tahmini |
+| Zeytinyağlı taze fasulye | Türk yemekleri | 73,3 | 1,7 | 7,3 | 4,9 | 80,1 | 1 porsiyon = 213 g | yemek:zeytinyagli-taze-fasulye | Malzemelerden, tahmini |
 
 ## Türk yemekleri
 
@@ -662,3 +801,2402 @@ Rehber sayfası: 147. Pişme oranı: 0,79 (Tablo 22, Paprika, filled). Pişmiş 
 > Rehber kızartmaya 40 g yağ ayırıyor ama kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 ile 21 g sayıldı.
 >
 > Patlıcan için oran yok, biber dolmasınınki kullanıldı.
+
+### Ankara tava
+
+- Dana eti: 150 g (usda:168694)
+- Pirinç (çiğ): 60 g (usda:169756)
+- Domates: 10 g (usda:170457)
+- Yeşil biber: 10 g (usda:170427)
+- Dereotu: 2 g (usda:172233)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Domates salçası: 5 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 137. Pişme oranı: 1,46 (Tablo 29, Rice, long corn, polished, with pork, stew). Pişmiş porsiyon: 352 g.
+1 porsiyon: 543,5 kcal, P 35,6, K 50,3, Y 20,8.
+
+
+### Elbasan tava
+
+- Dana eti: 150 g (usda:168694)
+- Yeşil biber: 10 g (usda:170427)
+- Domates: 10 g (usda:170457)
+- Kuru soğan: 20 g (usda:170000)
+- Kaşar peyniri: 20 g (usda:170850)
+- Süt: 30 g (usda:171265)
+- Un: 20 g (usda:169761)
+- Yumurta: 10 g (usda:171287)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Domates salçası: 5 g (usda:170459)
+- Tereyağı: 2,5 g (usda:173430)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 137. Pişme oranı: 1,01 (Tablo 4, Pot roast beef, with juice, well done). Pişmiş porsiyon: 284 g.
+1 porsiyon: 524 kcal, P 40,9, K 20,7, Y 29,8.
+
+> Kaşar USDA'da yok, provolone sayıldı.
+>
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Birebir oran yok, en yakın yemeğinki kullanıldı.
+
+### Et haşlama
+
+- Dana eti: 150 g (usda:168694)
+- Patates: 120 g (usda:170026)
+- Havuç: 40 g (usda:170393)
+- Limon suyu: 12 g (usda:167747)
+- Un: 10 g (usda:169761)
+- Yoğurt: 20 g (usda:171284)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 137. Pişme oranı: 1,32 (Tablo 14, Beef, shoulder, brisket, with soup). Pişmiş porsiyon: 470 g.
+1 porsiyon: 475,6 kcal, P 35,7, K 34,3, Y 21,2.
+
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+>
+> 1/90 yumurta sayılmadı.
+
+### İslim kebabı
+
+- Dana eti: 150 g (usda:168694)
+- Patlıcan (soyulmuş): 125 g (usda:169228)
+- Domates: 10 g (usda:170457)
+- Yeşil biber: 10 g (usda:170427)
+- Kuru soğan: 10 g (usda:170000)
+- Un: 2 g (usda:169761)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+- Kızartma yağı: 16 g (usda:171025), orana girmez
+
+Rehber sayfası: 137. Pişme oranı: 0,87 (Tablo 16, Vegetable stew with beef). Pişmiş porsiyon: 277 g.
+1 porsiyon: 489,5 kcal, P 33, K 12,7, Y 34,1.
+
+> Rehber patlıcanı soyulmamış yazıyor; USDA'da 548 g patlıcan soyulunca 458 g.
+>
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+
+### Rosto
+
+- Dana eti: 150 g (usda:168694)
+- Un: 2 g (usda:169761)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 138. Pişme oranı: 1,01 (Tablo 4, Pot roast beef, with juice, well done). Pişmiş porsiyon: 168 g.
+1 porsiyon: 331,1 kcal, P 31,6, K 3,7, Y 20,5.
+
+
+### Bahçıvan kebabı (kış)
+
+- Dana eti: 120 g (usda:168694)
+- Havuç: 40 g (usda:170393)
+- Patlıcan (soyulmuş): 33 g (usda:169228)
+- Patates: 40 g (usda:170026)
+- Yeşil biber: 10 g (usda:170427)
+- Kuru soğan: 20 g (usda:170000)
+- Domates: 20 g (usda:170457)
+- Domates salçası: 10 g (usda:170459)
+- Un: 2 g (usda:169761)
+- Tuz: 1 g (usda:173468)
+- Kızartma yağı: 14 g (usda:171025), orana girmez
+
+Rehber sayfası: 138. Pişme oranı: 0,87 (Tablo 16, Vegetable stew with beef). Pişmiş porsiyon: 258 g.
+1 porsiyon: 442,2 kcal, P 27,3, K 19,4, Y 28,6.
+
+> Rehber patlıcanı soyulmamış yazıyor; USDA'da 548 g patlıcan soyulunca 458 g.
+>
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+
+### Bahçıvan kebabı (yaz)
+
+- Dana eti: 120 g (usda:168694)
+- Taze fasulye: 40 g (usda:169962)
+- Kabak: 30 g (usda:169291)
+- Patates: 40 g (usda:170026)
+- Yeşil biber: 10 g (usda:170427)
+- Kuru soğan: 20 g (usda:170000)
+- Domates: 20 g (usda:170457)
+- Domates salçası: 10 g (usda:170459)
+- Un: 2 g (usda:169761)
+- Tuz: 1 g (usda:173468)
+- Kızartma yağı: 9 g (usda:171025), orana girmez
+
+Rehber sayfası: 138. Pişme oranı: 0,87 (Tablo 16, Vegetable stew with beef). Pişmiş porsiyon: 255 g.
+1 porsiyon: 391,7 kcal, P 27,8, K 17,6, Y 23,7.
+
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+
+### Çiftlik kebabı
+
+- Dana eti: 120 g (usda:168694)
+- Bezelye: 20 g (usda:170016)
+- Patates: 50 g (usda:170026)
+- Havuç: 40 g (usda:170393)
+- Yeşil biber: 20 g (usda:170427)
+- Domates: 30 g (usda:170457)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+- Kızartma yağı: 11 g (usda:171025), orana girmez
+
+Rehber sayfası: 138. Pişme oranı: 0,87 (Tablo 16, Vegetable stew with beef). Pişmiş porsiyon: 254 g.
+1 porsiyon: 420,1 kcal, P 28,2, K 19,6, Y 25,7.
+
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+
+### Çoban kavurma
+
+- Dana eti: 120 g (usda:168694)
+- Patates: 40 g (usda:170026)
+- Domates: 10 g (usda:170457)
+- Yeşil biber: 20 g (usda:170427)
+- Kuru soğan: 20 g (usda:170000)
+- Un: 2 g (usda:169761)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+- Kızartma yağı: 8 g (usda:171025), orana girmez
+
+Rehber sayfası: 138. Pişme oranı: 0,87 (Tablo 16, Vegetable stew with beef). Pişmiş porsiyon: 186 g.
+1 porsiyon: 357,7 kcal, P 26,2, K 11,9, Y 22,5.
+
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+
+### Hünkârbeğendi
+
+- Dana eti: 120 g (usda:168694)
+- Domates: 30 g (usda:170457)
+- Yeşil biber: 10 g (usda:170427)
+- Kuru soğan: 20 g (usda:170000)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+- Kızartma yağı: 15 g (usda:171025), orana girmez
+- Patlıcan (soyulmuş): 125 g (usda:169228)
+- Kaşar peyniri: 20 g (usda:170850)
+- Un: 10 g (usda:169761)
+- Süt: 30 g (usda:171265)
+- Tereyağı: 2,5 g (usda:173430)
+
+Rehber sayfası: 139. Pişme oranı: 0,834 (Dana eti ve sonrası 0,87: Tablo 16, Vegetable stew with beef; Patlıcan (soyulmuş) ve sonrası 0,8: Tablo 19, Egg-plants, stew). Pişmiş porsiyon: 308 g.
+1 porsiyon: 557,2 kcal, P 33,6, K 20,6, Y 37,9.
+
+> Kaşar USDA'da yok, provolone sayıldı.
+>
+> Rehber patlıcanı soyulmamış yazıyor; USDA'da 548 g patlıcan soyulunca 458 g.
+>
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+>
+> Rehberdeki adı "Beğendi Kebap". Kızartma yağı et için hesaplandı.
+
+### Et sote
+
+- Dana eti: 120 g (usda:168694)
+- Yeşil biber: 10 g (usda:170427)
+- Domates: 10 g (usda:170457)
+- Kuru soğan: 30 g (usda:170000)
+- Un: 2 g (usda:169761)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 139. Pişme oranı: 0,73 (Tablo 5, Beef, goulash). Pişmiş porsiyon: 136 g.
+1 porsiyon: 288,3 kcal, P 25,8, K 7,3, Y 16,9.
+
+
+### Macar gulaşı
+
+- Dana eti: 120 g (usda:168694)
+- Yeşil biber: 10 g (usda:170427)
+- Havuç: 20 g (usda:170393)
+- Patates: 80 g (usda:170026)
+- Kuru soğan: 20 g (usda:170000)
+- Un: 2 g (usda:169761)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 139. Pişme oranı: 0,73 (Tablo 5, Beef, goulash). Pişmiş porsiyon: 194 g.
+1 porsiyon: 351,3 kcal, P 27,5, K 21,7, Y 17,1.
+
+
+### Mantarlı et sote
+
+- Dana eti: 120 g (usda:168694)
+- Mantar: 60 g (usda:169251)
+- Domates: 10 g (usda:170457)
+- Yeşil biber: 20 g (usda:170427)
+- Kuru soğan: 30 g (usda:170000)
+- Un: 2 g (usda:169761)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 139. Pişme oranı: 0,73 (Tablo 5, Beef, goulash). Pişmiş porsiyon: 187 g.
+1 porsiyon: 303,5 kcal, P 27,9, K 9,7, Y 17,2.
+
+
+### Orman kebabı
+
+- Dana eti: 120 g (usda:168694)
+- Bezelye: 20 g (usda:170016)
+- Havuç: 20 g (usda:170393)
+- Patates: 80 g (usda:170026)
+- Yeşil biber: 10 g (usda:170427)
+- Domates: 20 g (usda:170457)
+- Kuru soğan: 20 g (usda:170000)
+- Un: 2 g (usda:169761)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 140. Pişme oranı: 0,87 (Tablo 16, Vegetable stew with beef). Pişmiş porsiyon: 257 g.
+1 porsiyon: 362,1 kcal, P 28,3, K 23,4, Y 17.
+
+
+### Patlıcan kebabı
+
+- Dana eti: 120 g (usda:168694)
+- Patlıcan (soyulmuş): 167 g (usda:169228)
+- Yeşil biber: 10 g (usda:170427)
+- Domates: 10 g (usda:170457)
+- Un: 5 g (usda:169761)
+- Domates salçası: 10 g (usda:170459)
+- Biber salçası: 2 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+- Kızartma yağı: 21 g (usda:171025), orana girmez
+
+Rehber sayfası: 140. Pişme oranı: 0,87 (Tablo 16, Vegetable stew with beef). Pişmiş porsiyon: 283 g.
+1 porsiyon: 494,1 kcal, P 27,7, K 17, Y 35,7.
+
+> Biber salçası USDA'da yok, domates salçası sayıldı.
+>
+> Rehber patlıcanı soyulmamış yazıyor; USDA'da 548 g patlıcan soyulunca 458 g.
+>
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+
+### Tas kebabı
+
+- Dana eti: 120 g (usda:168694)
+- Patates: 100 g (usda:170026)
+- Yeşil biber: 10 g (usda:170427)
+- Domates: 20 g (usda:170457)
+- Kuru soğan: 20 g (usda:170000)
+- Un: 2 g (usda:169761)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+- Kızartma yağı: 13 g (usda:171025), orana girmez
+
+Rehber sayfası: 140. Pişme oranı: 0,87 (Tablo 16, Vegetable stew with beef). Pişmiş porsiyon: 247 g.
+1 porsiyon: 456 kcal, P 27,9, K 24,2, Y 27,4.
+
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+
+### Şehriyeli güveç
+
+- Dana eti: 120 g (usda:168694)
+- Yeşil biber: 10 g (usda:170427)
+- Domates: 10 g (usda:170457)
+- Kuru soğan: 10 g (usda:170000)
+- Ayçiçek yağı: 5 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+- Arpa şehriye (çiğ): 40 g (usda:168927)
+
+Rehber sayfası: 140. Pişme oranı: 0,996 (Dana eti ve sonrası 0,73: Tablo 5, Beef, goulash; Arpa şehriye (çiğ) ve sonrası 2,1: Tablo 30, Noodles, hard wheat (egg-free pasta), boiled). Pişmiş porsiyon: 206 g.
+1 porsiyon: 443,5 kcal, P 30,7, K 33,8, Y 20.
+
+
+### Çiftlik köftesi
+
+- Dana kıyma (%15 yağlı): 100 g (usda:171796)
+- Maydanoz: 5 g (usda:170416)
+- Un: 5 g (usda:169761)
+- Yumurta: 5 g (usda:171287)
+- Ekmek içi: 15 g (usda:174924)
+- Kuru soğan: 10 g (usda:170000)
+- Kızartma yağı: 30 g (usda:171025), orana girmez
+- Patates: 60 g (usda:170026)
+- Bezelye: 20 g (usda:170016)
+- Havuç: 20 g (usda:170393)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 141. Pişme oranı: 0,82 (Dana kıyma (%15 yağlı) ve sonrası 0,78: Tablo 7, Rissole, burger, deep fried; Patates ve sonrası 0,87: Tablo 16, Vegetable stew with beef). Pişmiş porsiyon: 206 g.
+1 porsiyon: 630,2 kcal, P 24,3, K 29,9, Y 46,4.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+
+### Dalyan köfte (püreli)
+
+- Dana kıyma (%15 yağlı): 100 g (usda:171796)
+- Patates: 30 g (usda:170026)
+- Bezelye: 10 g (usda:170016)
+- Havuç: 10 g (usda:170393)
+- Ekmek içi: 15 g (usda:174924)
+- Un: 5 g (usda:169761)
+- Yumurta: 10 g (usda:171287)
+- Kuru soğan: 10 g (usda:170000)
+- Maydanoz: 5 g (usda:170416)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+- Patates: 100 g (usda:170026)
+- Süt: 40 g (usda:171265)
+- Margarin: 5 g (usda:173585)
+
+Rehber sayfası: 141. Pişme oranı: 0,915 (Dana kıyma (%15 yağlı) ve sonrası 0,87: Tablo 7, Roast meat loaf, with juice; Patates ve sonrası 0,98: Tablo 21, Potato puree, stewed). Pişmiş porsiyon: 322 g.
+1 porsiyon: 474,6 kcal, P 27, K 41,9, Y 22,2.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+
+### Fırın köfte
+
+- Dana kıyma (%15 yağlı): 100 g (usda:171796)
+- Maydanoz: 5 g (usda:170416)
+- Kuru soğan: 10 g (usda:170000)
+- Un: 5 g (usda:169761)
+- Yumurta: 5 g (usda:171287)
+- Ekmek içi: 15 g (usda:174924)
+- Kızartma yağı: 30 g (usda:171025), orana girmez
+- Patates: 100 g (usda:170026)
+- Yeşil biber: 10 g (usda:170427)
+- Domates: 20 g (usda:170457)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 141. Pişme oranı: 0,825 (Dana kıyma (%15 yağlı) ve sonrası 0,78: Tablo 7, Rissole, burger, deep fried; Patates ve sonrası 0,87: Tablo 16, Vegetable stew with beef). Pişmiş porsiyon: 232 g.
+1 porsiyon: 643,1 kcal, P 24,1, K 33,4, Y 46,2.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+
+### Hasanpaşa köfte
+
+- Dana kıyma (%15 yağlı): 100 g (usda:171796)
+- Maydanoz: 5 g (usda:170416)
+- Kuru soğan: 10 g (usda:170000)
+- Un: 10 g (usda:169761)
+- Yumurta: 5 g (usda:171287)
+- Ekmek içi: 15 g (usda:174924)
+- Ayçiçek yağı: 5 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+- Kaşar peyniri: 20 g (usda:170850)
+- Patates: 100 g (usda:170026)
+- Süt: 40 g (usda:171265)
+- Margarin: 5 g (usda:173585)
+
+Rehber sayfası: 141. Pişme oranı: 0,919 (Dana kıyma (%15 yağlı) ve sonrası 0,87: Tablo 7, Roast meat loaf, with juice; Patates ve sonrası 0,98: Tablo 21, Potato puree, stewed). Pişmiş porsiyon: 300 g.
+1 porsiyon: 565,2 kcal, P 30,9, K 38,4, Y 31,8.
+
+> Kaşar USDA'da yok, provolone sayıldı.
+>
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+
+### İzmir köfte
+
+- Dana kıyma (%15 yağlı): 100 g (usda:171796)
+- Maydanoz: 5 g (usda:170416)
+- Ekmek içi: 15 g (usda:174924)
+- Yumurta: 5 g (usda:171287)
+- Un: 5 g (usda:169761)
+- Kızartma yağı: 29 g (usda:171025), orana girmez
+- Patates: 100 g (usda:170026)
+- Yeşil biber: 10 g (usda:170427)
+- Domates: 20 g (usda:170457)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 142. Pişme oranı: 0,827 (Dana kıyma (%15 yağlı) ve sonrası 0,78: Tablo 7, Rissole, burger, deep fried; Patates ve sonrası 0,87: Tablo 16, Vegetable stew with beef). Pişmiş porsiyon: 224 g.
+1 porsiyon: 630,1 kcal, P 24, K 32,5, Y 45,2.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+
+### Kadınbudu köfte
+
+- Dana kıyma (%15 yağlı): 100 g (usda:171796)
+- Kuru soğan: 10 g (usda:170000)
+- Maydanoz: 5 g (usda:170416)
+- Pirinç (çiğ): 10 g (usda:169756)
+- Un: 15 g (usda:169761)
+- Yumurta: 25 g (usda:171287)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+- Kızartma yağı: 21 g (usda:171025), orana girmez
+
+Rehber sayfası: 143. Pişme oranı: 0,78 (Tablo 7, Rissole, burger, deep fried). Pişmiş porsiyon: 130 g.
+1 porsiyon: 534,3 kcal, P 24,3, K 21,2, Y 38,6.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+
+### Kaşarlı köfte (püreli)
+
+- Dana kıyma (%15 yağlı): 100 g (usda:171796)
+- Kuru soğan: 20 g (usda:170000)
+- Maydanoz: 5 g (usda:170416)
+- Yumurta: 5 g (usda:171287)
+- Yeşil biber: 20 g (usda:170427)
+- Domates: 30 g (usda:170457)
+- Ekmek içi: 15 g (usda:174924)
+- Kaşar peyniri: 20 g (usda:170850)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+- Patates: 100 g (usda:170026)
+- Süt: 40 g (usda:171265)
+- Margarin: 5 g (usda:173585)
+
+Rehber sayfası: 143. Pişme oranı: 0,878 (Dana kıyma (%15 yağlı) ve sonrası 0,81: Tablo 7, Rissole, burger, pan fried; Patates ve sonrası 0,98: Tablo 21, Potato puree, stewed). Pişmiş porsiyon: 317 g.
+1 porsiyon: 489,8 kcal, P 29,8, K 32, Y 26,9.
+
+> Kaşar USDA'da yok, provolone sayıldı.
+>
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+
+### Ekşili köfte
+
+- Dana kıyma (%15 yağlı): 100 g (usda:171796)
+- Patates: 70 g (usda:170026)
+- Pirinç (çiğ): 10 g (usda:169756)
+- Havuç: 30 g (usda:170393)
+- Kuru soğan: 10 g (usda:170000)
+- Maydanoz: 5 g (usda:170416)
+- Un: 10 g (usda:169761)
+- Ekmek içi: 15 g (usda:174924)
+- Yumurta: 5 g (usda:171287)
+- Limon suyu: 5 g (usda:167747)
+- Ayçiçek yağı: 5 g (usda:171025)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 143. Pişme oranı: 1,5 (Tablo 7, Meat balls containing salt herring and capers, with sauce). Pişmiş porsiyon: 400 g.
+1 porsiyon: 453,2 kcal, P 24,4, K 40, Y 21,2.
+
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+>
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Rehber pirinç veya bulgur yazıyor, pirinç alındı.
+
+### Alabalık tava
+
+- Alabalık: 145 g (usda:173717)
+- Mısır unu: 30 g (usda:169697)
+- Limon suyu: 12 g (usda:167747)
+- Tuz: 2 g (usda:173468)
+- Kızartma yağı: 22 g (usda:171025), orana girmez
+
+Rehber sayfası: 144. Pişme oranı: 0,78 (Tablo 13, Fish fillet, breaded, pan fried). Pişmiş porsiyon: 147 g.
+1 porsiyon: 510,2 kcal, P 31,3, K 24, Y 32.
+
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+>
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+>
+> Rehber 200 g bütün balık yazıyor. Bognár Tablo 13: bütün alabalığın pişmiş eti 0,58, filetonunki 0,80; buna göre 145 g et sayıldı.
+
+### Hamsi buğulama
+
+- Hamsi: 145 g (usda:174182)
+- Mısır unu: 30 g (usda:169697)
+- Limon suyu: 12 g (usda:167747)
+- Ayçiçek yağı: 10 g (usda:171025)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 144. Pişme oranı: 0,8 (Tablo 13, Fish fillet, steamed). Pişmiş porsiyon: 158 g.
+1 porsiyon: 389,6 kcal, P 32,1, K 23,9, Y 18,2.
+
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+>
+> Rehber 200 g bütün balık yazıyor. Hamsi için et oranı yok, alabalığınki (145 g) kullanıldı.
+
+### Fırın tavuk (patatesli)
+
+- Tavuk but (derili): 193 g (usda:172378)
+- Patates: 100 g (usda:170026)
+- Ayçiçek yağı: 10 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 144. Pişme oranı: 0,75 (Tablo 9, Roast chicken, whole or half). Pişmiş porsiyon: 236 g.
+1 porsiyon: 587,6 kcal, P 34,2, K 20,1, Y 41,1.
+
+> Rehber 250 g kemikli but yazıyor. Bognár Tablo 9: kemiksiz 0,58, kemikli 0,75; buna göre 193 g et sayıldı.
+
+### Sebzeli fırın tavuk
+
+- Tavuk but (derili): 193 g (usda:172378)
+- Patates: 40 g (usda:170026)
+- Havuç: 30 g (usda:170393)
+- Bezelye: 30 g (usda:170016)
+- Ayçiçek yağı: 20 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 145. Pişme oranı: 0,75 (Tablo 9, Roast chicken, whole or half). Pişmiş porsiyon: 243 g.
+1 porsiyon: 665,3 kcal, P 34,7, K 16,5, Y 51,3.
+
+> Rehber 250 g kemikli but yazıyor. Bognár Tablo 9: kemiksiz 0,58, kemikli 0,75; buna göre 193 g et sayıldı.
+
+### Haşlama tavuk (patatesli)
+
+- Tavuk but (derili): 193 g (usda:172378)
+- Patates: 100 g (usda:170026)
+- Maydanoz: 5 g (usda:170416)
+- Un: 5 g (usda:169761)
+- Limon suyu: 1,5 g (usda:167747)
+- Kuru soğan: 10 g (usda:170000)
+
+Rehber sayfası: 145. Pişme oranı: 0,9 (Tablo 9, Fricassee of chicken, with sauce). Pişmiş porsiyon: 283 g.
+1 porsiyon: 514,2 kcal, P 34,5, K 22,9, Y 31,1.
+
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+>
+> Rehber 250 g kemikli tavuk yazıyor. Bognár Tablo 9: kemiksiz 0,58, kemikli 0,75; buna göre 193 g et sayıldı.
+
+### Izgara tavuk
+
+- Tavuk göğsü: 175 g (usda:171077)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+- Ayçiçek yağı: 10 g (usda:171025), orana girmez
+
+Rehber sayfası: 144. Pişme oranı: 0,8 (Tablo 9, Escallop of chicken, pan fried). Pişmiş porsiyon: 141 g.
+1 porsiyon: 299,3 kcal, P 39,5, K 0,3, Y 14,7.
+
+> Rehber kemiksiz tavuk eti yazıyor, göğüs alındı.
+>
+> Akan yağ düşülmedi.
+
+### Etli bamya
+
+- Dana eti (kemikli): 50 g (usda:168694)
+- Bamya: 150 g (usda:169262)
+- Domates: 10 g (usda:170457)
+- Kuru soğan: 10 g (usda:170000)
+- Limon suyu: 12 g (usda:167747)
+- Un: 5 g (usda:169761)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 145. Pişme oranı: 0,87 (Tablo 16, Vegetable stew with beef). Pişmiş porsiyon: 218 g.
+1 porsiyon: 200,3 kcal, P 14,2, K 18,1, Y 8,9.
+
+> Rehber eti kemikli yazıyor; gramın tamamı et sayıldı.
+>
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+
+### Etli bezelye
+
+- Dana eti (kemikli): 50 g (usda:168694)
+- Bezelye: 125 g (usda:170016)
+- Patates: 20 g (usda:170026)
+- Havuç: 10 g (usda:170393)
+- Kuru soğan: 10 g (usda:170000)
+- Domates: 10 g (usda:170457)
+- Un: 5 g (usda:169761)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 145. Pişme oranı: 1,03 (Tablo 20, Green peas, stew). Pişmiş porsiyon: 251 g.
+1 porsiyon: 267,6 kcal, P 18,6, K 28,4, Y 9.
+
+> Rehber eti kemikli yazıyor; gramın tamamı et sayıldı.
+
+### Etli patates
+
+- Dana eti (kemikli): 50 g (usda:168694)
+- Patates: 200 g (usda:170026)
+- Domates: 10 g (usda:170457)
+- Kuru soğan: 10 g (usda:170000)
+- Maydanoz: 5 g (usda:170416)
+- Yeşil biber: 10 g (usda:170427)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Biber salçası: 2 g (usda:170459)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 145. Pişme oranı: 1,3 (Tablo 16, Potato stew). Pişmiş porsiyon: 391 g.
+1 porsiyon: 294 kcal, P 15,2, K 39,5, Y 8,6.
+
+> Rehber eti kemikli yazıyor; gramın tamamı et sayıldı.
+>
+> Biber salçası USDA'da yok, domates salçası sayıldı.
+
+### Etli pırasa
+
+- Dana eti (kemikli): 50 g (usda:168694)
+- Pırasa: 200 g (usda:169246)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Biber salçası: 2 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+- Pirinç (çiğ): 10 g (usda:169756)
+
+Rehber sayfası: 145. Pişme oranı: 0,965 (Dana eti (kemikli) ve sonrası 0,89: Tablo 17, Leek, stew; Pirinç (çiğ) ve sonrası 2,97: Tablo 29, Rice, long corn, polished, stew). Pişmiş porsiyon: 266 g.
+1 porsiyon: 288,9 kcal, P 14,6, K 38,8, Y 9,3.
+
+> Rehber eti kemikli yazıyor; gramın tamamı et sayıldı.
+>
+> Biber salçası USDA'da yok, domates salçası sayıldı.
+
+### Etli taze fasulye
+
+- Dana eti (kemikli): 50 g (usda:168694)
+- Taze fasulye: 175 g (usda:169962)
+- Domates: 10 g (usda:170457)
+- Un: 5 g (usda:169761)
+- Kuru soğan: 10 g (usda:170000)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 146. Pişme oranı: 1,06 (Tablo 16, Green bean stew with meat). Pişmiş porsiyon: 280 g.
+1 porsiyon: 210,6 kcal, P 14,6, K 20,4, Y 9.
+
+> Rehber eti kemikli yazıyor; gramın tamamı et sayıldı.
+
+### Etli türlü
+
+- Dana eti (kemikli): 50 g (usda:168694)
+- Taze fasulye: 50 g (usda:169962)
+- Domates: 40 g (usda:170457)
+- Havuç: 20 g (usda:170393)
+- Kabak: 30 g (usda:169291)
+- Patates: 50 g (usda:170026)
+- Patlıcan (soyulmuş): 38 g (usda:169228)
+- Yeşil biber: 10 g (usda:170427)
+- Un: 5 g (usda:169761)
+- Domates salçası: 10 g (usda:170459)
+- Tuz: 1 g (usda:173468)
+- Kızartma yağı: 15 g (usda:171025), orana girmez
+
+Rehber sayfası: 146. Pişme oranı: 0,87 (Tablo 16, Vegetable stew with beef). Pişmiş porsiyon: 264 g.
+1 porsiyon: 343,5 kcal, P 14,5, K 25,3, Y 21,4.
+
+> Rehber eti kemikli yazıyor; gramın tamamı et sayıldı.
+>
+> Rehber patlıcanı soyulmamış yazıyor; USDA'da 548 g patlıcan soyulunca 458 g.
+>
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+
+### Kabak kalye
+
+- Dana kıyma (%15 yağlı): 40 g (usda:171796)
+- Kabak: 200 g (usda:169291)
+- Kuru soğan: 10 g (usda:170000)
+- Domates: 10 g (usda:170457)
+- Dereotu: 5 g (usda:172233)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Tuz: 1 g (usda:173468)
+- Pirinç (çiğ): 10 g (usda:169756)
+
+Rehber sayfası: 147. Pişme oranı: 0,808 (Dana kıyma (%15 yağlı) ve sonrası 0,73: Tablo 19, Zucchini, stew; Pirinç (çiğ) ve sonrası 2,97: Tablo 29, Rice, long corn, polished, stew). Pişmiş porsiyon: 233 g.
+1 porsiyon: 194,8 kcal, P 11,4, K 17,7, Y 9,3.
+
+
+### Kabak musakka
+
+- Dana kıyma (%15 yağlı): 40 g (usda:171796)
+- Kabak: 200 g (usda:169291)
+- Dereotu: 3 g (usda:172233)
+- Domates: 10 g (usda:170457)
+- Kuru soğan: 10 g (usda:170000)
+- Un: 5 g (usda:169761)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+- Kızartma yağı: 25 g (usda:171025), orana girmez
+
+Rehber sayfası: 147. Pişme oranı: 0,73 (Tablo 19, Zucchini, stew). Pişmiş porsiyon: 204 g.
+1 porsiyon: 375,6 kcal, P 11,2, K 13,7, Y 31,8.
+
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+
+### Kıymalı ıspanak
+
+- Dana kıyma (%15 yağlı): 40 g (usda:171796)
+- Ispanak: 175 g (usda:169287)
+- Domates: 20 g (usda:170457)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+- Pirinç (çiğ): 10 g (usda:169756)
+
+Rehber sayfası: 147. Pişme oranı: 1,028 (Dana kıyma (%15 yağlı) ve sonrası 0,95: Tablo 18, Spinach, stew; Pirinç (çiğ) ve sonrası 2,97: Tablo 29, Rice, long corn, polished, stew). Pişmiş porsiyon: 266 g.
+1 porsiyon: 208,3 kcal, P 15,2, K 18,4, Y 9,6.
+
+
+### Kıymalı kapuska
+
+- Dana kıyma (%15 yağlı): 40 g (usda:171796)
+- Beyaz lahana: 200 g (usda:169975)
+- Domates: 10 g (usda:170457)
+- Yeşil biber: 10 g (usda:170427)
+- Kuru soğan: 10 g (usda:170000)
+- Un: 2 g (usda:169761)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+- Bulgur (çiğ): 10 g (usda:170688)
+
+Rehber sayfası: 147. Pişme oranı: 1,096 (Dana kıyma (%15 yağlı) ve sonrası 1,03: Tablo 18, White cabbage, stew; Bulgur (çiğ) ve sonrası 2,97: Tablo 29, Rice, long corn, polished, stew). Pişmiş porsiyon: 324 g.
+1 porsiyon: 216,4 kcal, P 12,3, K 24,6, Y 9,1.
+
+> Bulgur için oran yok, pirincinki kullanıldı.
+
+### Kıymalı karnabahar
+
+- Dana kıyma (%15 yağlı): 40 g (usda:171796)
+- Karnabahar: 175 g (usda:169986)
+- Kuru soğan: 10 g (usda:170000)
+- Domates: 10 g (usda:170457)
+- Un: 5 g (usda:169761)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Biber salçası: 2 g (usda:170459)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 147. Pişme oranı: 1,02 (Tablo 19, Flower vegetables, stew). Pişmiş porsiyon: 261 g.
+1 porsiyon: 186,6 kcal, P 12, K 16,4, Y 9,1.
+
+> Biber salçası USDA'da yok, domates salçası sayıldı.
+
+### Kıymalı semizotu
+
+- Dana kıyma (%15 yağlı): 40 g (usda:171796)
+- Semizotu: 200 g (usda:169274)
+- Domates: 10 g (usda:170457)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Biber salçası: 2 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+- Pirinç (çiğ): 10 g (usda:169756)
+
+Rehber sayfası: 148. Pişme oranı: 1,052 (Dana kıyma (%15 yağlı) ve sonrası 0,98: Tablo 18, Leafy vegetables, stew; Pirinç (çiğ) ve sonrası 2,97: Tablo 29, Rice, long corn, polished, stew). Pişmiş porsiyon: 290 g.
+1 porsiyon: 197,2 kcal, P 12,8, K 17,7, Y 9,3.
+
+> Biber salçası USDA'da yok, domates salçası sayıldı.
+
+### Patates oturtma
+
+- Dana kıyma (%15 yağlı): 40 g (usda:171796)
+- Patates: 200 g (usda:170026)
+- Kuru soğan: 10 g (usda:170000)
+- Un: 5 g (usda:169761)
+- Yeşil biber: 10 g (usda:170427)
+- Domates: 10 g (usda:170457)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+- Kızartma yağı: 25 g (usda:171025), orana girmez
+
+Rehber sayfası: 148. Pişme oranı: 0,87 (Tablo 16, Vegetable stew with beef). Pişmiş porsiyon: 249 g.
+1 porsiyon: 496,3 kcal, P 12,7, K 42,8, Y 31,4.
+
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+>
+> Maydanoz veya dereotu 1/50 demet yazıyor, ağırlığı yok; sayılmadı.
+
+### Etli biber dolması
+
+- Dana kıyma (%15 yağlı): 40 g (usda:171796)
+- Yeşil biber: 150 g (usda:170427)
+- Kuru soğan: 20 g (usda:170000)
+- Pirinç (çiğ): 25 g (usda:169756)
+- Un: 5 g (usda:169761)
+- Maydanoz: 5 g (usda:170416)
+- Dereotu: 5 g (usda:172233)
+- Domates: 20 g (usda:170457)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 149. Pişme oranı: 1 (Tablo 22, Paprika, filled, with tomato sauce). Pişmiş porsiyon: 284 g.
+1 porsiyon: 272,4 kcal, P 12,2, K 36,4, Y 9,1.
+
+
+### Etli kabak dolması
+
+- Dana kıyma (%15 yağlı): 40 g (usda:171796)
+- Kabak: 200 g (usda:169291)
+- Kuru soğan: 10 g (usda:170000)
+- Pirinç (çiğ): 10 g (usda:169756)
+- Un: 5 g (usda:169761)
+- Dereotu: 3 g (usda:172233)
+- Domates: 10 g (usda:170457)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 149. Pişme oranı: 1 (Tablo 22, Paprika, filled, with tomato sauce). Pişmiş porsiyon: 292 g.
+1 porsiyon: 213,2 kcal, P 12, K 21,6, Y 9,3.
+
+> Birebir oran yok, en yakın yemeğinki kullanıldı.
+
+### Etli karışık dolma
+
+- Dana kıyma (%15 yağlı): 40 g (usda:171796)
+- Kabak: 100 g (usda:169291)
+- Patlıcan (soyulmuş): 84 g (usda:169228)
+- Kuru soğan: 10 g (usda:170000)
+- Maydanoz: 5 g (usda:170416)
+- Domates: 20 g (usda:170457)
+- Un: 5 g (usda:169761)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 149. Pişme oranı: 1 (Tablo 22, Paprika, filled, with tomato sauce). Pişmiş porsiyon: 278 g.
+1 porsiyon: 182,9 kcal, P 10,8, K 16,1, Y 9,2.
+
+> Rehber patlıcanı soyulmamış yazıyor; USDA'da 548 g patlıcan soyulunca 458 g.
+>
+> Birebir oran yok, en yakın yemeğinki kullanıldı.
+
+### Etli lahana sarması
+
+- Dana kıyma (%15 yağlı): 40 g (usda:171796)
+- Beyaz lahana: 150 g (usda:169975)
+- Pirinç (çiğ): 10 g (usda:169756)
+- Kuru soğan: 20 g (usda:170000)
+- Domates: 10 g (usda:170457)
+- Un: 5 g (usda:169761)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 149. Pişme oranı: 0,96 (Tablo 22, Stuffed cabbage leaf, with sauce). Pişmiş porsiyon: 239 g.
+1 porsiyon: 219,4 kcal, P 11,5, K 24,9, Y 8,8.
+
+
+### Etli patlıcan dolması
+
+- Dana kıyma (%15 yağlı): 40 g (usda:171796)
+- Patlıcan (soyulmuş): 167 g (usda:169228)
+- Domates salçası: 10 g (usda:170459)
+- Un: 5 g (usda:169761)
+- Biber salçası: 2 g (usda:170459)
+- Domates: 10 g (usda:170457)
+- Kuru soğan: 20 g (usda:170000)
+- Maydanoz: 5 g (usda:170416)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 150. Pişme oranı: 1 (Tablo 22, Paprika, filled, with tomato sauce). Pişmiş porsiyon: 263 g.
+1 porsiyon: 190,4 kcal, P 10,5, K 18,7, Y 8,9.
+
+> Biber salçası USDA'da yok, domates salçası sayıldı.
+>
+> Rehber patlıcanı soyulmamış yazıyor; USDA'da 548 g patlıcan soyulunca 458 g.
+>
+> Birebir oran yok, en yakın yemeğinki kullanıldı.
+
+### Etli nohut
+
+- Dana eti (kemikli): 50 g (usda:168694)
+- Nohut (çiğ): 60 g (usda:173756)
+- Kuru soğan: 20 g (usda:170000)
+- Un: 5 g (usda:169761)
+- Domates: 10 g (usda:170457)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Biber salçası: 2 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 150. Pişme oranı: 2,03 (Tablo 16, Bean stew (white or red beans)). Pişmiş porsiyon: 327 g.
+1 porsiyon: 385,2 kcal, P 23,9, K 46,4, Y 12,1.
+
+> Rehber eti kemikli yazıyor; gramın tamamı et sayıldı.
+>
+> Biber salçası USDA'da yok, domates salçası sayıldı.
+>
+> Nohut yemeği için oran yok, kuru fasulyeninki kullanıldı.
+
+### Kıymalı yeşil mercimek
+
+- Dana kıyma (%15 yağlı): 40 g (usda:171796)
+- Yeşil mercimek (çiğ): 60 g (usda:172420)
+- Un: 5 g (usda:169761)
+- Domates: 10 g (usda:170457)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Biber salçası: 2 g (usda:170459)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 151. Pişme oranı: 2,81 (Tablo 16, Lentil stew with bacon). Pişmiş porsiyon: 368 g.
+1 porsiyon: 350 kcal, P 23,2, K 44,9, Y 9,2.
+
+> Biber salçası USDA'da yok, domates salçası sayıldı.
+
+### Kıymalı yumurta
+
+- Dana kıyma (%15 yağlı): 50 g (usda:171796)
+- Yumurta: 50 g (usda:171287)
+- Yeşil biber: 10 g (usda:170427)
+- Kuru soğan: 20 g (usda:170000)
+- Domates: 10 g (usda:170457)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Biber salçası: 2 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 151. Pişme oranı: 0,9 (Tablo 2, Scrambled eggs with ham). Pişmiş porsiyon: 140 g.
+1 porsiyon: 223,7 kcal, P 16,5, K 5,6, Y 14,8.
+
+> Biber salçası USDA'da yok, domates salçası sayıldı.
+>
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+
+### Menemen
+
+- Yumurta: 50 g (usda:171287)
+- Ayçiçek yağı: 5 g (usda:171025)
+- Yeşil biber: 20 g (usda:170427)
+- Domates: 100 g (usda:170457)
+- Kuru soğan: 30 g (usda:170000)
+- Domates salçası: 5 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 151. Pişme oranı: 0,796 (Yumurta ve sonrası 0,9: Tablo 2, Scrambled eggs with ham; Yeşil biber ve sonrası 0,76: Tablo 19, Fruit vegetables, stew). Pişmiş porsiyon: 168 g.
+1 porsiyon: 154,7 kcal, P 7,9, K 9,2, Y 10,1.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+
+### Yumurtalı ıspanak
+
+- Ispanak: 150 g (usda:169287)
+- Domates: 10 g (usda:170457)
+- Kuru soğan: 20 g (usda:170000)
+- Ayçiçek yağı: 2,5 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+- Yumurta: 50 g (usda:171287)
+
+Rehber sayfası: 152. Pişme oranı: 0,94 (Ispanak ve sonrası 0,95: Tablo 18, Spinach, stew; Yumurta ve sonrası 0,9: Tablo 2, Scrambled eggs with ham). Pişmiş porsiyon: 229 g.
+1 porsiyon: 156,2 kcal, P 12,6, K 11, Y 8,2.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+
+### Bezelye çorbası
+
+- Bezelye: 30 g (usda:170016)
+- Dereotu: 3 g (usda:172233)
+- Süt: 40 g (usda:171265)
+- Un: 15 g (usda:169761)
+- Ayçiçek yağı: 5 g (usda:171025)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 152. Pişme oranı: 2,81 (Tablo 20, Lentils, stew). Pişmiş porsiyon: 265 g.
+1 porsiyon: 148,7 kcal, P 4,5, K 18, Y 6,6.
+
+> Bu çorba için oran yok, mercimek yemeğininki kullanıldı.
+
+### Domates çorbası (kaşarlı)
+
+- Domates: 5 g (usda:170457)
+- Biber salçası: 2 g (usda:170459)
+- Domates salçası: 20 g (usda:170459)
+- Kaşar peyniri: 20 g (usda:170850)
+- Süt: 20 g (usda:171265)
+- Un: 15 g (usda:169761)
+- Ayçiçek yağı: 5 g (usda:171025)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 152. Pişme oranı: 2,81 (Tablo 20, Lentils, stew). Pişmiş porsiyon: 247 g.
+1 porsiyon: 200,1 kcal, P 8,4, K 17,3, Y 11,1.
+
+> Biber salçası USDA'da yok, domates salçası sayıldı.
+>
+> Kaşar USDA'da yok, provolone sayıldı.
+>
+> Bu çorba için oran yok, mercimek yemeğininki kullanıldı.
+
+### Düğün çorbası
+
+- Dana eti: 20 g (usda:168694)
+- Limon suyu: 12 g (usda:167747)
+- Un: 15 g (usda:169761)
+- Yumurta: 2 g (usda:171287)
+- Ayçiçek yağı: 5 g (usda:171025)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 152. Pişme oranı: 2,81 (Tablo 20, Lentils, stew). Pişmiş porsiyon: 155 g.
+1 porsiyon: 143,4 kcal, P 5,9, K 12,2, Y 7,8.
+
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+>
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Bu çorba için oran yok, mercimek yemeğininki kullanıldı.
+
+### Ezogelin çorbası
+
+- Kırmızı mercimek (çiğ): 20 g (usda:174284)
+- Bulgur (çiğ): 3 g (usda:170688)
+- Pirinç (çiğ): 3 g (usda:169756)
+- Limon suyu: 12 g (usda:167747)
+- Un: 10 g (usda:169761)
+- Ayçiçek yağı: 5 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 152. Pişme oranı: 2,81 (Tablo 20, Lentils, stew). Pişmiş porsiyon: 181 g.
+1 porsiyon: 185,3 kcal, P 6,9, K 27,9, Y 5,6.
+
+> Bulgur için oran yok, pirincinki kullanıldı.
+>
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+>
+> Bu çorba için oran yok, mercimek yemeğininki kullanıldı.
+>
+> Kuru nane sayılmadı.
+
+### Köylü çorbası
+
+- Yeşil mercimek (çiğ): 15 g (usda:172420)
+- Erişte (çiğ): 10 g (usda:169755)
+- Un: 5 g (usda:169761)
+- Ayçiçek yağı: 5 g (usda:171025)
+- Biber salçası: 2 g (usda:170459)
+- Domates salçası: 5 g (usda:170459)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 153. Pişme oranı: 2,81 (Tablo 20, Lentils, stew). Pişmiş porsiyon: 121 g.
+1 porsiyon: 159,4 kcal, P 5,9, K 21,8, Y 5,7.
+
+> Biber salçası USDA'da yok, domates salçası sayıldı.
+>
+> Bu çorba için oran yok, mercimek yemeğininki kullanıldı.
+>
+> Kuru nane sayılmadı.
+
+### Mantar çorbası (sütlü)
+
+- Mantar: 30 g (usda:169251)
+- Süt: 40 g (usda:171265)
+- Un: 15 g (usda:169761)
+- Ayçiçek yağı: 7,5 g (usda:171025)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 153. Pişme oranı: 2,81 (Tablo 20, Lentils, stew). Pişmiş porsiyon: 264 g.
+1 porsiyon: 152,9 kcal, P 3,7, K 14,5, Y 9.
+
+> Bu çorba için oran yok, mercimek yemeğininki kullanıldı.
+>
+> Maydanoz veya dereotu 1/50 demet yazıyor, ağırlığı yok; sayılmadı.
+
+### Mısır çorbası
+
+- Mısır: 30 g (usda:168398)
+- Süt: 40 g (usda:171265)
+- Un: 15 g (usda:169761)
+- Dereotu: 3 g (usda:172233)
+- Ayçiçek yağı: 7,5 g (usda:171025)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 153. Pişme oranı: 2,81 (Tablo 20, Lentils, stew). Pişmiş porsiyon: 272 g.
+1 porsiyon: 174,1 kcal, P 3,8, K 20,1, Y 9,2.
+
+> Bu çorba için oran yok, mercimek yemeğininki kullanıldı.
+
+### Patates çorbası
+
+- Patates: 30 g (usda:170026)
+- Süt: 40 g (usda:171265)
+- Un: 10 g (usda:169761)
+- Ayçiçek yağı: 5 g (usda:171025)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 154. Pişme oranı: 2,81 (Tablo 20, Lentils, stew). Pişmiş porsiyon: 243 g.
+1 porsiyon: 129 kcal, P 2,9, K 15,1, Y 6,3.
+
+> Bu çorba için oran yok, mercimek yemeğininki kullanıldı.
+
+### Pirinç çorbası
+
+- Pirinç (çiğ): 15 g (usda:169756)
+- Domates: 10 g (usda:170457)
+- Limon suyu: 12 g (usda:167747)
+- Maydanoz: 5 g (usda:170416)
+- Domates salçası: 10 g (usda:170459)
+- Un: 10 g (usda:169761)
+- Ayçiçek yağı: 5 g (usda:171025)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 154. Pişme oranı: 2,81 (Tablo 20, Lentils, stew). Pişmiş porsiyon: 191 g.
+1 porsiyon: 149,7 kcal, P 2,9, K 23,1, Y 5,3.
+
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+>
+> Bu çorba için oran yok, mercimek yemeğininki kullanıldı.
+
+### Romen çorbası
+
+- Dana kıyma (%15 yağlı): 20 g (usda:171796)
+- Limon suyu: 12 g (usda:167747)
+- Un: 10 g (usda:169761)
+- Yoğurt: 30 g (usda:171284)
+- Yumurta: 2 g (usda:171287)
+- Ayçiçek yağı: 5 g (usda:171025)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 154. Pişme oranı: 2,81 (Tablo 20, Lentils, stew). Pişmiş porsiyon: 225 g.
+1 porsiyon: 147,4 kcal, P 6,1, K 9,9, Y 9,2.
+
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+>
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Bu çorba için oran yok, mercimek yemeğininki kullanıldı.
+
+### Sebze çorbası (sütlü)
+
+- Patates: 10 g (usda:170026)
+- Havuç: 10 g (usda:170393)
+- Kabak: 10 g (usda:169291)
+- Süt: 40 g (usda:171265)
+- Un: 10 g (usda:169761)
+- Ayçiçek yağı: 5 g (usda:171025)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 154. Pişme oranı: 2,81 (Tablo 20, Lentils, stew). Pişmiş porsiyon: 242 g.
+1 porsiyon: 118,6 kcal, P 2,7, K 12,6, Y 6,5.
+
+> Bu çorba için oran yok, mercimek yemeğininki kullanıldı.
+>
+> Maydanoz veya dereotu 1/50 demet yazıyor, ağırlığı yok; sayılmadı.
+
+### Şehriye çorbası
+
+- Şehriye (çiğ): 10 g (usda:168927)
+- Un: 10 g (usda:169761)
+- Limon suyu: 12 g (usda:167747)
+- Maydanoz: 5 g (usda:170416)
+- Ayçiçek yağı: 5 g (usda:171025)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 154. Pişme oranı: 2,81 (Tablo 20, Lentils, stew). Pişmiş porsiyon: 150 g.
+1 porsiyon: 131,4 kcal, P 3, K 18,5, Y 5,4.
+
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+>
+> Bu çorba için oran yok, mercimek yemeğininki kullanıldı.
+
+### Toyga çorbası
+
+- Nohut (çiğ): 5 g (usda:173756)
+- Yarma (buğday): 15 g (usda:169721)
+- Yoğurt: 50 g (usda:171284)
+- Yumurta: 2 g (usda:171287)
+- Un: 10 g (usda:169761)
+- Ayçiçek yağı: 5 g (usda:171025)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 155. Pişme oranı: 2,81 (Tablo 20, Lentils, stew). Pişmiş porsiyon: 247 g.
+1 porsiyon: 183,8 kcal, P 6,2, K 23,7, Y 7,7.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Bu çorba için oran yok, mercimek yemeğininki kullanıldı.
+>
+> Kuru nane sayılmadı.
+
+### Yayla çorbası
+
+- Yoğurt: 50 g (usda:171284)
+- Pirinç (çiğ): 10 g (usda:169756)
+- Un: 10 g (usda:169761)
+- Yumurta: 2 g (usda:171287)
+- Ayçiçek yağı: 5 g (usda:171025)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 155. Pişme oranı: 2,81 (Tablo 20, Lentils, stew). Pişmiş porsiyon: 219 g.
+1 porsiyon: 150,5 kcal, P 3,7, K 18, Y 7.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Bu çorba için oran yok, mercimek yemeğininki kullanıldı.
+>
+> Kuru nane sayılmadı.
+
+### Yarmalı yoğurt çorbası
+
+- Yarma (buğday): 10 g (usda:169721)
+- Yoğurt: 25 g (usda:171284)
+- Süzme yoğurt: 25 g (usda:171304)
+- Yumurta: 2 g (usda:171287)
+- Un: 10 g (usda:169761)
+- Ayçiçek yağı: 5 g (usda:171025)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 155. Pişme oranı: 2,81 (Tablo 20, Lentils, stew). Pişmiş porsiyon: 219 g.
+1 porsiyon: 156,8 kcal, P 5,7, K 16,9, Y 7,7.
+
+> Süzme yoğurt USDA'da yok, tam yağlı Yunan yoğurdu sayıldı.
+>
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Bu çorba için oran yok, mercimek yemeğininki kullanıldı.
+>
+> Kuru nane sayılmadı.
+
+### Bulgur pilavı
+
+- Bulgur (çiğ): 50 g (usda:170688)
+- Yeşil biber: 10 g (usda:170427)
+- Domates salçası: 2 g (usda:170459)
+- Tuz: 1 g (usda:173468)
+- Ayçiçek yağı: 10 g (usda:171025), orana girmez
+
+Rehber sayfası: 155. Pişme oranı: 2,83 (Tablo 29, Risotto (rice, long corn, polished)). Pişmiş porsiyon: 178 g.
+1 porsiyon: 263,1 kcal, P 6,4, K 38,8, Y 10,7.
+
+> Bulgur için oran yok, pirincinki kullanıldı.
+
+### İç pilav
+
+- Pirinç (çiğ): 60 g (usda:169756)
+- Kuru soğan: 5 g (usda:170000)
+- Tuz: 1 g (usda:173468)
+- Ayçiçek yağı: 10 g (usda:171025), orana girmez
+- Çam fıstığı: 3 g (usda:170591)
+- Kuş üzümü: 2,5 g (usda:171724)
+- Karabiber: 0,4 g (usda:170931)
+
+Rehber sayfası: 155. Pişme oranı: 2,68 (Pirinç (çiğ) ve sonrası 2,83: Tablo 29, Risotto (rice, long corn, polished); Çam fıstığı ve sonrası 1: pişmeden eklenir). Pişmiş porsiyon: 193 g.
+1 porsiyon: 337,8 kcal, P 4,8, K 51, Y 12,5.
+
+> Yenibahar ve tarçın sayılmadı.
+
+### Kuskus pilavı
+
+- Kuskus (çiğ): 50 g (usda:169699)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+- Ayçiçek yağı: 10 g (usda:171025), orana girmez
+
+Rehber sayfası: 156. Pişme oranı: 3,05 (USDA 169700: 173 g kuru kuskus pişince 528 g). Pişmiş porsiyon: 157 g.
+1 porsiyon: 277,4 kcal, P 6,4, K 38,9, Y 10,4.
+
+
+### Mercimekli bulgur pilavı
+
+- Bulgur (çiğ): 50 g (usda:170688)
+- Yeşil mercimek (çiğ): 15 g (usda:172420)
+- Yeşil biber: 10 g (usda:170427)
+- Domates: 10 g (usda:170457)
+- Kuru soğan: 10 g (usda:170000)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+- Ayçiçek yağı: 10 g (usda:171025), orana girmez
+
+Rehber sayfası: 156. Pişme oranı: 2,83 (Tablo 29, Risotto (rice, long corn, polished)). Pişmiş porsiyon: 273 g.
+1 porsiyon: 321 kcal, P 10,1, K 49,4, Y 10,9.
+
+> Bulgur için oran yok, pirincinki kullanıldı.
+
+### Meyhane pilavı
+
+- Bulgur (çiğ): 50 g (usda:170688)
+- Yeşil biber: 10 g (usda:170427)
+- Domates: 10 g (usda:170457)
+- Kuru soğan: 10 g (usda:170000)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+- Ayçiçek yağı: 10 g (usda:171025), orana girmez
+
+Rehber sayfası: 156. Pişme oranı: 2,83 (Tablo 29, Risotto (rice, long corn, polished)). Pişmiş porsiyon: 259 g.
+1 porsiyon: 276,4 kcal, P 7, K 42, Y 10,9.
+
+> Bulgur için oran yok, pirincinki kullanıldı.
+>
+> Kuru nane sayılmadı.
+
+### Nohutlu pirinç pilavı
+
+- Pirinç (çiğ): 60 g (usda:169756)
+- Nohut (çiğ): 20 g (usda:173756)
+- Tuz: 1 g (usda:173468)
+- Ayçiçek yağı: 10 g (usda:171025), orana girmez
+
+Rehber sayfası: 156. Pişme oranı: 2,83 (Tablo 29, Risotto (rice, long corn, polished)). Pişmiş porsiyon: 229 g.
+1 porsiyon: 382,9 kcal, P 8,5, K 60,7, Y 11,7.
+
+
+### Sebzeli pirinç pilavı
+
+- Pirinç (çiğ): 60 g (usda:169756)
+- Tuz: 1 g (usda:173468)
+- Ayçiçek yağı: 10 g (usda:171025), orana girmez
+- Bezelye: 20 g (usda:170016)
+- Havuç: 10 g (usda:170393)
+
+Rehber sayfası: 157. Pişme oranı: 2,311 (Pirinç (çiğ) ve sonrası 2,97: Tablo 29, Rice, long corn, polished, stew; Bezelye ve sonrası 0,97: Tablo 17, Root and tuber vegetables, stew). Pişmiş porsiyon: 210 g.
+1 porsiyon: 327 kcal, P 5,5, K 51,7, Y 10,5.
+
+> Maydanoz veya dereotu 1/50 demet yazıyor, ağırlığı yok; sayılmadı.
+
+### Şehriyeli pirinç pilavı
+
+- Pirinç (çiğ): 60 g (usda:169756)
+- Şehriye (çiğ): 10 g (usda:168927)
+- Tuz: 1 g (usda:173468)
+- Ayçiçek yağı: 10 g (usda:171025), orana girmez
+
+Rehber sayfası: 157. Pişme oranı: 2,97 (Tablo 29, Rice, long corn, polished, stew). Pişmiş porsiyon: 211 g.
+1 porsiyon: 344,6 kcal, P 5,5, K 55,5, Y 10,6.
+
+
+### Cevizli erişte
+
+- Erişte (çiğ): 50 g (usda:169755)
+- Tuz: 1 g (usda:173468)
+- Ayçiçek yağı: 5 g (usda:171025), orana girmez
+- Tereyağı: 5 g (usda:173430), orana girmez
+- Ceviz içi: 5 g (usda:170187)
+- Karabiber: 0,4 g (usda:170931)
+
+Rehber sayfası: 157. Pişme oranı: 2,447 (Erişte (çiğ) ve sonrası 2,6: Tablo 30, Noodles, wheat flour with egg, boiled; Ceviz içi ve sonrası 1: pişmeden eklenir). Pişmiş porsiyon: 138 g.
+1 porsiyon: 305,8 kcal, P 8, K 36,6, Y 14,5.
+
+
+### Fırın makarna
+
+- Makarna (çiğ): 60 g (usda:168927)
+- Tuz: 1 g (usda:173468)
+- Ayçiçek yağı: 10 g (usda:171025), orana girmez
+- Beyaz peynir: 20 g (usda:173420)
+- Kaşar peyniri: 20 g (usda:170850)
+- Süt: 20 g (usda:171265)
+- Yumurta: 8,3 g (usda:171287)
+- Un: 20 g (usda:169761)
+- Maydanoz: 5 g (usda:170416)
+
+Rehber sayfası: 157. Pişme oranı: 1,405 (Makarna (çiğ) ve sonrası 2,1: Tablo 30, Noodles, hard wheat (egg-free pasta), boiled; Beyaz peynir ve sonrası 0,95: Tablo 30, Small pasta with egg and cheese). Pişmiş porsiyon: 217 g.
+1 porsiyon: 533 kcal, P 19,7, K 62,7, Y 22,1.
+
+> Kaşar USDA'da yok, provolone sayıldı.
+>
+> Beyaz peynir USDA'da yok, feta sayıldı.
+>
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+
+### Kıymalı makarna
+
+- Makarna (çiğ): 60 g (usda:168927)
+- Tuz: 1 g (usda:173468)
+- Ayçiçek yağı: 10 g (usda:171025), orana girmez
+- Dana kıyma (%15 yağlı): 20 g (usda:171796)
+- Domates: 20 g (usda:170457)
+- Yeşil biber: 10 g (usda:170427)
+- Kuru soğan: 20 g (usda:170000)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+
+Rehber sayfası: 157. Pişme oranı: 1,571 (Makarna (çiğ) ve sonrası 2,1: Tablo 30, Noodles, hard wheat (egg-free pasta), boiled; Dana kıyma (%15 yağlı) ve sonrası 1,17: Tablo 15, Minced meat sauce "Bolognese style"). Pişmiş porsiyon: 222 g.
+1 porsiyon: 376,7 kcal, P 12,4, K 50,2, Y 14.
+
+
+### Peynirli makarna
+
+- Makarna (çiğ): 60 g (usda:168927)
+- Tuz: 1 g (usda:173468)
+- Ayçiçek yağı: 10 g (usda:171025), orana girmez
+- Beyaz peynir: 20 g (usda:173420)
+- Karabiber: 0,4 g (usda:170931)
+
+Rehber sayfası: 157. Pişme oranı: 1,824 (Makarna (çiğ) ve sonrası 2,1: Tablo 30, Noodles, hard wheat (egg-free pasta), boiled; Beyaz peynir ve sonrası 1: pişmeden eklenir). Pişmiş porsiyon: 148 g.
+1 porsiyon: 365 kcal, P 10,7, K 45,9, Y 15,2.
+
+> Beyaz peynir USDA'da yok, feta sayıldı.
+>
+> Maydanoz veya dereotu 1/50 demet yazıyor, ağırlığı yok; sayılmadı.
+
+### Peynirli erişte
+
+- Erişte (çiğ): 50 g (usda:169755)
+- Tuz: 1 g (usda:173468)
+- Ayçiçek yağı: 10 g (usda:171025), orana girmez
+- Beyaz peynir: 20 g (usda:173420)
+
+Rehber sayfası: 158. Pişme oranı: 2,149 (Erişte (çiğ) ve sonrası 2,6: Tablo 30, Noodles, wheat flour with egg, boiled; Beyaz peynir ve sonrası 1: pişmeden eklenir). Pişmiş porsiyon: 153 g.
+1 porsiyon: 333,4 kcal, P 9,9, K 36,4, Y 16,5.
+
+> Beyaz peynir USDA'da yok, feta sayıldı.
+
+### Sade makarna (yağlı)
+
+- Makarna (çiğ): 60 g (usda:168927)
+- Tuz: 1 g (usda:173468)
+- Ayçiçek yağı: 10 g (usda:171025), orana girmez
+
+Rehber sayfası: 158. Pişme oranı: 2,1 (Tablo 30, Noodles, hard wheat (egg-free pasta), boiled). Pişmiş porsiyon: 128 g.
+1 porsiyon: 311 kcal, P 7,8, K 44,8, Y 10,9.
+
+
+### Salçalı makarna
+
+- Makarna (çiğ): 60 g (usda:168927)
+- Tuz: 1 g (usda:173468)
+- Ayçiçek yağı: 10 g (usda:171025), orana girmez
+- Domates salçası: 10 g (usda:170459)
+- Biber salçası: 2 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+
+Rehber sayfası: 158. Pişme oranı: 1,914 (Makarna (çiğ) ve sonrası 2,1: Tablo 30, Noodles, hard wheat (egg-free pasta), boiled; Domates salçası ve sonrası 1: pişmeden eklenir). Pişmiş porsiyon: 140 g.
+1 porsiyon: 321,9 kcal, P 8,4, K 47,3, Y 10,9.
+
+> Biber salçası USDA'da yok, domates salçası sayıldı.
+
+### Spagetti napoliten
+
+- Spagetti (çiğ): 60 g (usda:168927)
+- Tuz: 1 g (usda:173468)
+- Ayçiçek yağı: 10 g (usda:171025), orana girmez
+- Yeşil biber: 10 g (usda:170427)
+- Domates: 30 g (usda:170457)
+- Domates salçası: 10 g (usda:170459)
+- Biber salçası: 2 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+
+Rehber sayfası: 158. Pişme oranı: 1,481 (Spagetti (çiğ) ve sonrası 2,1: Tablo 30, Noodles, hard wheat (egg-free pasta), boiled; Yeşil biber ve sonrası 0,76: Tablo 19, Fruit vegetables, stew). Pişmiş porsiyon: 168 g.
+1 porsiyon: 329,3 kcal, P 8,7, K 49,1, Y 11,1.
+
+> Biber salçası USDA'da yok, domates salçası sayıldı.
+>
+> Maydanoz veya dereotu 1/50 demet yazıyor, ağırlığı yok; sayılmadı.
+
+### Spagetti bolonez
+
+- Spagetti (çiğ): 60 g (usda:168927)
+- Tuz: 1 g (usda:173468)
+- Ayçiçek yağı: 10 g (usda:171025), orana girmez
+- Dana kıyma (%15 yağlı): 20 g (usda:171796)
+- Havuç: 5 g (usda:170393)
+- Domates: 20 g (usda:170457)
+- Kuru soğan: 20 g (usda:170000)
+- Yeşil biber: 10 g (usda:170427)
+- Biber salçası: 2 g (usda:170459)
+- Domates salçası: 10 g (usda:170459)
+- Karabiber: 0,4 g (usda:170931)
+
+Rehber sayfası: 159. Pişme oranı: 1,552 (Spagetti (çiğ) ve sonrası 2,1: Tablo 30, Noodles, hard wheat (egg-free pasta), boiled; Dana kıyma (%15 yağlı) ve sonrası 1,17: Tablo 15, Minced meat sauce "Bolognese style"). Pişmiş porsiyon: 230 g.
+1 porsiyon: 380,4 kcal, P 12,7, K 50,8, Y 14.
+
+> Biber salçası USDA'da yok, domates salçası sayıldı.
+
+### Zeytinyağlı bakla
+
+- Taze bakla: 200 g (usda:168574)
+- Dereotu: 5 g (usda:172233)
+- Kuru soğan: 25 g (usda:170000)
+- Limon suyu: 12 g (usda:167747)
+- Un: 5 g (usda:169761)
+- Zeytinyağı: 10 g (usda:171413)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 159. Pişme oranı: 1,01 (Tablo 20, Green beans, stew). Pişmiş porsiyon: 261 g.
+1 porsiyon: 297,3 kcal, P 17, K 42,5, Y 11,7.
+
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+>
+> Taze bakla için oran yok, taze fasulyeninki kullanıldı.
+
+### Zeytinyağlı barbunya
+
+- Barbunya (çiğ): 60 g (usda:175189)
+- Kuru soğan: 10 g (usda:170000)
+- Limon suyu: 12 g (usda:167747)
+- Zeytinyağı: 10 g (usda:171413)
+- Domates salçası: 10 g (usda:170459)
+- Tuz: 1 g (usda:173468)
+- Havuç: 20 g (usda:170393)
+- Patates: 20 g (usda:170026)
+
+Rehber sayfası: 159. Pişme oranı: 1,733 (Barbunya (çiğ) ve sonrası 2,03: Tablo 16, Bean stew (white or red beans); Havuç ve sonrası 0,97: Tablo 17, Root and tuber vegetables, stew). Pişmiş porsiyon: 248 g.
+1 porsiyon: 327,9 kcal, P 14,9, K 45,1, Y 10,9.
+
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+>
+> Maydanoz veya dereotu 1/50 demet yazıyor, ağırlığı yok; sayılmadı.
+
+### Zeytinyağlı biber dolması
+
+- Yeşil biber: 150 g (usda:170427)
+- Pirinç (çiğ): 40 g (usda:169756)
+- Domates: 10 g (usda:170457)
+- Kuru soğan: 10 g (usda:170000)
+- Zeytinyağı: 10 g (usda:171413)
+- Limon suyu: 12 g (usda:167747)
+- Çam fıstığı: 3 g (usda:170591)
+- Kuş üzümü: 2 g (usda:171724)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 160. Pişme oranı: 1 (Tablo 22, Paprika, filled, with tomato sauce). Pişmiş porsiyon: 238 g.
+1 porsiyon: 299,9 kcal, P 5, K 43,3, Y 12,6.
+
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+>
+> Kuru nane sayılmadı.
+
+### Zeytinyağlı kereviz
+
+- Kereviz: 180 g (usda:170400)
+- Bezelye: 20 g (usda:170016)
+- Havuç: 20 g (usda:170393)
+- Patates: 70 g (usda:170026)
+- Limon suyu: 12 g (usda:167747)
+- Kuru soğan: 5 g (usda:170000)
+- Un: 5 g (usda:169761)
+- Zeytinyağı: 10 g (usda:171413)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 160. Pişme oranı: 0,97 (Tablo 17, Root and tuber vegetables, stew). Pişmiş porsiyon: 313 g.
+1 porsiyon: 264,5 kcal, P 5,9, K 38,5, Y 11.
+
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+>
+> Maydanoz veya dereotu 1/50 demet yazıyor, ağırlığı yok; sayılmadı.
+
+### Zeytinyağlı patlıcan
+
+- Patlıcan (soyulmuş): 167 g (usda:169228)
+- Domates: 5 g (usda:170457)
+- Kuru soğan: 10 g (usda:170000)
+- Yeşil biber: 5 g (usda:170427)
+- Zeytinyağı: 10 g (usda:171413)
+- Domates salçası: 5 g (usda:170459)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 160. Pişme oranı: 0,8 (Tablo 19, Egg-plants, stew). Pişmiş porsiyon: 162 g.
+1 porsiyon: 140,1 kcal, P 2,1, K 12,2, Y 10,4.
+
+> Rehber patlıcanı soyulmamış yazıyor; USDA'da 548 g patlıcan soyulunca 458 g.
+
+### Zeytinyağlı pırasa
+
+- Pırasa: 200 g (usda:169246)
+- Havuç: 10 g (usda:170393)
+- Limon suyu: 12 g (usda:167747)
+- Zeytinyağı: 10 g (usda:171413)
+- Domates salçası: 5 g (usda:170459)
+- Tuz: 1 g (usda:173468)
+- Pirinç (çiğ): 5 g (usda:169756)
+
+Rehber sayfası: 160. Pişme oranı: 0,933 (Pırasa ve sonrası 0,89: Tablo 17, Leek, stew; Pirinç (çiğ) ve sonrası 2,97: Tablo 29, Rice, long corn, polished, stew). Pişmiş porsiyon: 227 g.
+1 porsiyon: 239,5 kcal, P 3,6, K 35,2, Y 10,7.
+
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+
+### Zeytinyağlı taze fasulye
+
+- Taze fasulye: 175 g (usda:169962)
+- Domates: 10 g (usda:170457)
+- Kuru soğan: 10 g (usda:170000)
+- Zeytinyağı: 10 g (usda:171413)
+- Domates salçası: 5 g (usda:170459)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 161. Pişme oranı: 1,01 (Tablo 20, Green beans, stew). Pişmiş porsiyon: 213 g.
+1 porsiyon: 156,1 kcal, P 3,6, K 15,5, Y 10,4.
+
+
+### Havuç kızartması
+
+- Havuç: 200 g (usda:170393)
+- Un: 20 g (usda:169761)
+- Yumurta: 25 g (usda:171287)
+- Tuz: 1 g (usda:173468)
+- Kızartma yağı: 31 g (usda:171025), orana girmez
+
+Rehber sayfası: 161. Pişme oranı: 0,74 (Tablo 21, Potato pancake, deep fried). Pişmiş porsiyon: 182 g.
+1 porsiyon: 464,6 kcal, P 7,1, K 34,6, Y 34.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+>
+> Birebir oran yok, en yakın yemeğinki kullanıldı.
+
+### Yoğurtlu karışık kızartma
+
+- Yeşil biber: 10 g (usda:170427)
+- Patlıcan (soyulmuş): 42 g (usda:169228)
+- Kabak: 50 g (usda:169291)
+- Patates: 100 g (usda:170026)
+- Tuz: 1 g (usda:173468)
+- Kızartma yağı: 25 g (usda:171025), orana girmez
+- Yoğurt: 100 g (usda:171284)
+
+Rehber sayfası: 161. Pişme oranı: 0,692 (Yeşil biber ve sonrası 0,54: Tablo 21, French fries; Yoğurt ve sonrası 1: pişmeden eklenir). Pişmiş porsiyon: 210 g.
+1 porsiyon: 380,1 kcal, P 6,7, K 26,7, Y 28,6.
+
+> Rehber patlıcanı soyulmamış yazıyor; USDA'da 548 g patlıcan soyulunca 458 g.
+>
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+>
+> Bütün sebzelere patates kızartmasının oranı uygulandı.
+
+### Kabak kızartması
+
+- Kabak: 200 g (usda:169291)
+- Un: 20 g (usda:169761)
+- Tuz: 1 g (usda:173468)
+- Kızartma yağı: 28 g (usda:171025), orana girmez
+
+Rehber sayfası: 161. Pişme oranı: 0,74 (Tablo 21, Potato pancake, deep fried). Pişmiş porsiyon: 164 g.
+1 porsiyon: 354,2 kcal, P 4,4, K 21,5, Y 28,9.
+
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+>
+> Birebir oran yok, en yakın yemeğinki kullanıldı.
+
+### Soslu kızartma
+
+- Patates: 50 g (usda:170026)
+- Patlıcan (soyulmuş): 84 g (usda:169228)
+- Kabak: 50 g (usda:169291)
+- Kızartma yağı: 23 g (usda:171025), orana girmez
+- Domates: 50 g (usda:170457)
+- Domates salçası: 10 g (usda:170459)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 161. Pişme oranı: 0,595 (Patates ve sonrası 0,54: Tablo 21, French fries; Domates ve sonrası 0,76: Tablo 19, Fruit vegetables, stew). Pişmiş porsiyon: 146 g.
+1 porsiyon: 288,5 kcal, P 3,4, K 19,1, Y 23,5.
+
+> Rehber patlıcanı soyulmamış yazıyor; USDA'da 548 g patlıcan soyulunca 458 g.
+>
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+>
+> Bütün sebzelere patates kızartmasının oranı uygulandı.
+
+### Şakşuka
+
+- Patates: 50 g (usda:170026)
+- Patlıcan (soyulmuş): 167 g (usda:169228)
+- Yeşil biber: 10 g (usda:170427)
+- Kızartma yağı: 28 g (usda:171025), orana girmez
+- Domates: 20 g (usda:170457)
+- Kuru soğan: 15 g (usda:170000)
+- Domates salçası: 10 g (usda:170459)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 161. Pişme oranı: 0,577 (Patates ve sonrası 0,54: Tablo 21, French fries; Domates ve sonrası 0,76: Tablo 19, Fruit vegetables, stew). Pişmiş porsiyon: 158 g.
+1 porsiyon: 347,6 kcal, P 3,5, K 23,1, Y 28,4.
+
+> Rehber patlıcanı soyulmamış yazıyor; USDA'da 548 g patlıcan soyulunca 458 g.
+>
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+>
+> Bütün sebzelere patates kızartmasının oranı uygulandı.
+
+### Karnabahar kızartması
+
+- Karnabahar: 200 g (usda:169986)
+- Un: 20 g (usda:169761)
+- Yumurta: 25 g (usda:171287)
+- Tuz: 1 g (usda:173468)
+- Kızartma yağı: 31 g (usda:171025), orana girmez
+
+Rehber sayfası: 162. Pişme oranı: 0,74 (Tablo 21, Potato pancake, deep fried). Pişmiş porsiyon: 182 g.
+1 porsiyon: 432,6 kcal, P 9,1, K 25,3, Y 34,2.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+>
+> Birebir oran yok, en yakın yemeğinki kullanıldı.
+
+### Kıymalı kol böreği
+
+- Yufka: 85 g (usda:172791)
+- Dana kıyma (%15 yağlı): 25 g (usda:171796)
+- Kuru soğan: 10 g (usda:170000)
+- Süt: 50 g (usda:171265)
+- Yumurta: 10 g (usda:171287)
+- Ayçiçek yağı: 20 g (usda:171025)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 162. Pişme oranı: 0,86 (Tablo 31, Pizza Margherita). Pişmiş porsiyon: 173 g.
+1 porsiyon: 533,5 kcal, P 13,7, K 48,1, Y 31,5.
+
+> Yufka USDA'da yok, phyllo hamuru sayıldı.
+>
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Maydanoz veya dereotu 1/50 demet yazıyor, ağırlığı yok; sayılmadı.
+>
+> Börek için oran yok, pizzanınki kullanıldı.
+
+### Kıymalı tepsi böreği
+
+- Yufka: 85 g (usda:172791)
+- Dana kıyma (%15 yağlı): 25 g (usda:171796)
+- Kuru soğan: 10 g (usda:170000)
+- Süt: 50 g (usda:171265)
+- Yumurta: 10 g (usda:171287)
+- Ayçiçek yağı: 20 g (usda:171025)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 162. Pişme oranı: 0,86 (Tablo 31, Pizza Margherita). Pişmiş porsiyon: 173 g.
+1 porsiyon: 533,5 kcal, P 13,7, K 48,1, Y 31,5.
+
+> Yufka USDA'da yok, phyllo hamuru sayıldı.
+>
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Maydanoz veya dereotu 1/50 demet yazıyor, ağırlığı yok; sayılmadı.
+>
+> Börek için oran yok, pizzanınki kullanıldı.
+
+### Sigara böreği
+
+- Yufka: 85 g (usda:172791)
+- Beyaz peynir: 30 g (usda:173420)
+- Maydanoz: 5 g (usda:170416)
+- Kızartma yağı: 15 g (usda:171025), orana girmez
+
+Rehber sayfası: 162. Pişme oranı: 0,86 (Tablo 31, Pizza Margherita). Pişmiş porsiyon: 103 g.
+1 porsiyon: 468 kcal, P 10,4, K 46,1, Y 26,6.
+
+> Yufka USDA'da yok, phyllo hamuru sayıldı.
+>
+> Beyaz peynir USDA'da yok, feta sayıldı.
+>
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+>
+> 1/30 yumurta sayılmadı.
+>
+> Börek için oran yok, pizzanınki kullanıldı.
+
+### Peynirli tepsi böreği
+
+- Yufka: 85 g (usda:172791)
+- Beyaz peynir: 30 g (usda:173420)
+- Süt: 50 g (usda:171265)
+- Yumurta: 10 g (usda:171287)
+- Ayçiçek yağı: 20 g (usda:171025)
+
+Rehber sayfası: 162. Pişme oranı: 0,86 (Tablo 31, Pizza Margherita). Pişmiş porsiyon: 168 g.
+1 porsiyon: 555,2 kcal, P 13,1, K 48,4, Y 34,1.
+
+> Yufka USDA'da yok, phyllo hamuru sayıldı.
+>
+> Beyaz peynir USDA'da yok, feta sayıldı.
+>
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Maydanoz veya dereotu 1/50 demet yazıyor, ağırlığı yok; sayılmadı.
+>
+> Börek için oran yok, pizzanınki kullanıldı.
+
+### Talaş böreği
+
+- Milföy hamuru: 100 g (usda:172790)
+- Yumurta: 5 g (usda:171287)
+- Dana eti: 30 g (usda:168694)
+- Havuç: 10 g (usda:170393)
+- Bezelye: 10 g (usda:170016)
+- Kuru soğan: 10 g (usda:170000)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+- Ayçiçek yağı: 20 g (usda:171025), orana girmez
+
+Rehber sayfası: 163. Pişme oranı: 0,857 (Milföy hamuru ve sonrası 0,85: USDA 172790 ve 172738: 47 g çiğ milföy pişince 40 g; Dana eti ve sonrası 0,87: Tablo 16, Vegetable stew with beef). Pişmiş porsiyon: 143 g.
+1 porsiyon: 810,2 kcal, P 14,9, K 48,6, Y 62,2.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+
+### Patatesli kol böreği
+
+- Yufka: 85 g (usda:172791)
+- Patates: 50 g (usda:170026)
+- Kuru soğan: 10 g (usda:170000)
+- Süt: 50 g (usda:171265)
+- Yumurta: 10 g (usda:171287)
+- Ayçiçek yağı: 20 g (usda:171025)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 163. Pişme oranı: 0,86 (Tablo 31, Pizza Margherita). Pişmiş porsiyon: 195 g.
+1 porsiyon: 519,3 kcal, P 10,1, K 57,1, Y 27,7.
+
+> Yufka USDA'da yok, phyllo hamuru sayıldı.
+>
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Maydanoz veya dereotu 1/50 demet yazıyor, ağırlığı yok; sayılmadı.
+>
+> Börek için oran yok, pizzanınki kullanıldı.
+
+### Puf böreği (milföy)
+
+- Milföy hamuru: 100 g (usda:172790)
+- Dana kıyma (%15 yağlı): 25 g (usda:171796)
+- Yumurta: 5 g (usda:171287)
+- Karabiber: 0,4 g (usda:170931)
+- Tuz: 1 g (usda:173468)
+
+Rehber sayfası: 163. Pişme oranı: 0,85 (USDA 172790 ve 172738: 47 g çiğ milföy pişince 40 g). Pişmiş porsiyon: 112 g.
+1 porsiyon: 612,9 kcal, P 12,7, K 45,4, Y 42,3.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Maydanoz veya dereotu 1/50 demet yazıyor, ağırlığı yok; sayılmadı.
+
+### Armut tatlısı
+
+- Armut: 200 g (usda:169118)
+- Şeker: 50 g (usda:169655)
+- Toz şanti: 15 g (usda:170865)
+- Ceviz içi: 5 g (usda:170187)
+- Süt: 5 g (usda:171265)
+
+Rehber sayfası: 164. Pişme oranı: 1,473 (Armut ve sonrası 1,52: Tablo 25, Pome fruits, stewed; Toz şanti ve sonrası 1: pişmeden eklenir). Pişmiş porsiyon: 405 g.
+1 porsiyon: 429,7 kcal, P 2,4, K 89,1, Y 9,7.
+
+
+### Ayva tatlısı
+
+- Ayva: 250 g (usda:168163)
+- Elma: 50 g (usda:171688)
+- Şeker: 50 g (usda:169655)
+- Ceviz içi: 10 g (usda:170187)
+- Toz şanti: 15 g (usda:170865)
+
+Rehber sayfası: 164. Pişme oranı: 1,485 (Ayva ve sonrası 1,52: Tablo 25, Pome fruits, stewed; Ceviz içi ve sonrası 1: pişmeden eklenir). Pişmiş porsiyon: 557 g.
+1 porsiyon: 514,1 kcal, P 3,3, K 104,2, Y 12,8.
+
+
+### Cevizli baklava
+
+- Ceviz içi: 15 g (usda:170187)
+- Nişasta: 20 g (usda:169698)
+- Un: 25 g (usda:169761)
+- Yumurta: 5 g (usda:171287)
+- Margarin: 20 g (usda:173585)
+- Şeker: 50 g (usda:169655)
+
+Rehber sayfası: 164. Pişme oranı: 1,005 (Ceviz içi ve sonrası 0,72: Tablo 31, Biscuits (flaky paste); Şeker ve sonrası 1,49: şerbet: USDA 169661, 100 g akçaağaç şurubunda 67 g şeker). Pişmiş porsiyon: 136 g.
+1 porsiyon: 609,4 kcal, P 5,6, K 89,6, Y 26,7.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+
+### Çikolatalı puding
+
+- Süt: 200 g (usda:171265)
+- Kakao: 0,8 g (usda:169593)
+- Bitter çikolata: 10 g (usda:170271)
+- Nişasta: 10 g (usda:169698)
+- Pralin: 10 g (usda:168791)
+- Şeker: 40 g (usda:169655)
+- Yumurta: 5 g (usda:171287)
+
+Rehber sayfası: 164. Pişme oranı: 0,95 (Tablo 1, Vanilla blancmange). Pişmiş porsiyon: 262 g.
+1 porsiyon: 427,1 kcal, P 7,9, K 71,3, Y 12,8.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Vanilya ve kabartıcı sayılmadı.
+
+### Aşure
+
+- Yarma (buğday): 15 g (usda:169721)
+- Ceviz içi: 10 g (usda:170187)
+- Fındık: 10 g (usda:170581)
+- Kuru incir: 10 g (usda:174665)
+- Kuru kayısı: 10 g (usda:173941)
+- Kuru fasulye (çiğ): 10 g (usda:175202)
+- Kuru üzüm: 10 g (usda:168165)
+- Nişasta: 10 g (usda:169698)
+- Nohut (çiğ): 10 g (usda:173756)
+- Şeker: 40 g (usda:169655)
+
+Rehber sayfası: 164. Pişme oranı: 2,03 (Tablo 16, Bean stew (white or red beans)). Pişmiş porsiyon: 274 g.
+1 porsiyon: 522 kcal, P 10,4, K 95,6, Y 13,7.
+
+> Aşure için oran yok, kuru fasulyeninki kullanıldı.
+>
+> Tarçın sayılmadı.
+
+### Dilber dudağı
+
+- Un: 25 g (usda:169761)
+- Yumurta: 16,7 g (usda:171287)
+- Kızartma yağı: 5 g (usda:171025), orana girmez
+- Şeker: 50 g (usda:169655)
+
+Rehber sayfası: 165. Pişme oranı: 1,226 (Un ve sonrası 0,91: Tablo 31, Lemon cake; Şeker ve sonrası 1,49: şerbet: USDA 169661, 100 g akçaağaç şurubunda 67 g şeker). Pişmiş porsiyon: 112 g.
+1 porsiyon: 352,6 kcal, P 4,7, K 69,2, Y 6,8.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+>
+> Hamura giren su rehberde yazmıyor. Yağda kızaran çöreğin oranı bu yüzden uymuyor, kekinki kullanıldı.
+
+### Ekler pasta
+
+- Un: 15 g (usda:169761)
+- Yumurta: 50 g (usda:171287)
+- Margarin: 25 g (usda:173585)
+- Süt: 60 g (usda:171265)
+- Nişasta: 6 g (usda:169698)
+- Şeker: 15 g (usda:169655)
+- Pralin: 15 g (usda:168791)
+- Bitter çikolata: 5 g (usda:170271)
+
+Rehber sayfası: 165. Pişme oranı: 0,879 (Un ve sonrası 0,8: Tablo 31, Biscuits (short crust paste); Süt ve sonrası 0,95: Tablo 1, Vanilla blancmange). Pişmiş porsiyon: 168 g.
+1 porsiyon: 523 kcal, P 10,6, K 47,4, Y 32,4.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Vanilya ve kabartıcı sayılmadı.
+
+### Şekerpare
+
+- İrmik: 10 g (usda:168933)
+- Pudra şekeri: 10 g (usda:169656)
+- Un: 30 g (usda:169761)
+- Yumurta: 10 g (usda:171287)
+- Margarin: 15 g (usda:173585)
+- Şeker: 50 g (usda:169655)
+
+Rehber sayfası: 165. Pişme oranı: 1,076 (İrmik ve sonrası 0,8: Tablo 31, Biscuits (short crust paste); Şeker ve sonrası 1,49: şerbet: USDA 169661, 100 g akçaağaç şurubunda 67 g şeker). Pişmiş porsiyon: 135 g.
+1 porsiyon: 499,5 kcal, P 5,7, K 90,3, Y 13,5.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Vanilya ve kabartıcı sayılmadı.
+
+### Keşkül
+
+- Süt: 200 g (usda:171265)
+- Nişasta: 10 g (usda:169698)
+- Şeker: 40 g (usda:169655)
+- Yumurta: 5 g (usda:171287)
+
+Rehber sayfası: 165. Pişme oranı: 0,95 (Tablo 1, Vanilla blancmange). Pişmiş porsiyon: 242 g.
+1 porsiyon: 322,1 kcal, P 7, K 58,8, Y 7.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Vanilya ve kabartıcı sayılmadı.
+
+### Fırın sütlaç
+
+- Süt: 200 g (usda:171265)
+- Nişasta: 10 g (usda:169698)
+- Pirinç (çiğ): 10 g (usda:169756)
+- Şeker: 40 g (usda:169655)
+- Yumurta: 5 g (usda:171287)
+
+Rehber sayfası: 165. Pişme oranı: 0,91 (Tablo 29, Rice round corn, polished, pudding). Pişmiş porsiyon: 241 g.
+1 porsiyon: 358,6 kcal, P 7,7, K 66,8, Y 7.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Vanilya ve kabartıcı sayılmadı.
+
+### Hurma tatlısı
+
+- İrmik: 10 g (usda:168933)
+- Pudra şekeri: 10 g (usda:169656)
+- Un: 40 g (usda:169761)
+- Yumurta: 5 g (usda:171287)
+- Margarin: 10 g (usda:173585)
+- Şeker: 40 g (usda:169655)
+
+Rehber sayfası: 165. Pişme oranı: 1,04 (İrmik ve sonrası 0,8: Tablo 31, Biscuits (short crust paste); Şeker ve sonrası 1,49: şerbet: USDA 169661, 100 g akçaağaç şurubunda 67 g şeker). Pişmiş porsiyon: 120 g.
+1 porsiyon: 454,2 kcal, P 6, K 87,8, Y 9.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> 1 g maya sayılmadı.
+
+### İrmik helvası
+
+- Çam fıstığı: 5 g (usda:170591)
+- İrmik: 50 g (usda:168933)
+- Antep fıstığı: 2,5 g (usda:170184)
+- Süt: 30 g (usda:171265)
+- Şeker: 40 g (usda:169655)
+- Margarin: 20 g (usda:173585)
+
+Rehber sayfası: 165. Pişme oranı: 0,88 (Tablo 30, Semolina pudding). Pişmiş porsiyon: 130 g.
+1 porsiyon: 544,2 kcal, P 8,6, K 79,3, Y 22,2.
+
+> Rehber yalnızca "fıstık" yazıyor, Antep fıstığı alındı.
+
+### Kabak tatlısı
+
+- Bal kabağı: 350 g (usda:170489)
+- Şeker: 40 g (usda:169655)
+- Ceviz içi: 15 g (usda:170187)
+
+Rehber sayfası: 166. Pişme oranı: 0,923 (Bal kabağı ve sonrası 0,92: Tablo 19, Pumpkin (squash), boiled; Ceviz içi ve sonrası 1: pişmeden eklenir). Pişmiş porsiyon: 374 g.
+1 porsiyon: 371,8 kcal, P 5,6, K 72,2, Y 10,1.
+
+> Rehber kabağı soyulmamış yazıyor olabilir; gramın tamamı sayıldı.
+
+### Tulumba tatlısı
+
+- Un: 25 g (usda:169761)
+- Yumurta: 16,7 g (usda:171287)
+- Kızartma yağı: 5 g (usda:171025), orana girmez
+- Şeker: 50 g (usda:169655)
+
+Rehber sayfası: 166. Pişme oranı: 1,226 (Un ve sonrası 0,91: Tablo 31, Lemon cake; Şeker ve sonrası 1,49: şerbet: USDA 169661, 100 g akçaağaç şurubunda 67 g şeker). Pişmiş porsiyon: 112 g.
+1 porsiyon: 352,6 kcal, P 4,7, K 69,2, Y 6,8.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+>
+> Hamura giren su rehberde yazmıyor. Yağda kızaran çöreğin oranı bu yüzden uymuyor, kekinki kullanıldı.
+
+### Un helvası
+
+- Çam fıstığı: 5 g (usda:170591)
+- Un: 50 g (usda:169761)
+- Margarin: 20 g (usda:173585)
+- Şeker: 40 g (usda:169655)
+
+Rehber sayfası: 166. Pişme oranı: 1,092 (Çam fıstığı ve sonrası 0,88: Tablo 30, Semolina pudding; Şeker ve sonrası 1,49: şerbet: USDA 169661, 100 g akçaağaç şurubunda 67 g şeker). Pişmiş porsiyon: 126 g.
+1 porsiyon: 513,8 kcal, P 5,9, K 79, Y 20.
+
+> Un helvası için oran yok, irmik tatlısınınki kullanıldı.
+
+### Kalburabastı
+
+- Un: 50 g (usda:169761)
+- Ceviz içi: 10 g (usda:170187)
+- Süt: 20 g (usda:171265)
+- Yumurta: 5 g (usda:171287)
+- Margarin: 25 g (usda:173585)
+- Şeker: 50 g (usda:169655)
+
+Rehber sayfası: 166. Pişme oranı: 1,016 (Un ve sonrası 0,8: Tablo 31, Biscuits (short crust paste); Şeker ve sonrası 1,49: şerbet: USDA 169661, 100 g akçaağaç şurubunda 67 g şeker). Pişmiş porsiyon: 163 g.
+1 porsiyon: 639,4 kcal, P 8, K 90,6, Y 28,4.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> 1 g maya ve karbonat sayılmadı.
+
+### Kazandibi
+
+- Süt: 200 g (usda:171265)
+- Nişasta: 10 g (usda:169698)
+- Pudra şekeri: 5 g (usda:169656)
+- Şeker: 40 g (usda:169655)
+- Yumurta: 5 g (usda:171287)
+
+Rehber sayfası: 166. Pişme oranı: 0,95 (Tablo 1, Vanilla blancmange). Pişmiş porsiyon: 247 g.
+1 porsiyon: 341,6 kcal, P 6,9, K 63,7, Y 6,9.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Vanilya ve kabartıcı sayılmadı.
+
+### Krem şokola
+
+- Süt: 200 g (usda:171265)
+- Bitter çikolata: 10 g (usda:170271)
+- Kakao: 0,8 g (usda:169593)
+- Nişasta: 8 g (usda:169698)
+- Şeker: 40 g (usda:169655)
+- Yumurta: 5 g (usda:171287)
+- Pralin: 5 g (usda:168791)
+
+Rehber sayfası: 166. Pişme oranı: 0,95 (Tablo 1, Vanilla blancmange). Pişmiş porsiyon: 255 g.
+1 porsiyon: 395 kcal, P 7,7, K 66,6, Y 11,5.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+
+### Supangle
+
+- Süt: 200 g (usda:171265)
+- Kakao: 0,8 g (usda:169593)
+- Bitter çikolata: 10 g (usda:170271)
+- Nişasta: 8 g (usda:169698)
+- Pralin: 10 g (usda:168791)
+- Şeker: 40 g (usda:169655)
+- Yumurta: 5 g (usda:171287)
+
+Rehber sayfası: 167. Pişme oranı: 0,95 (Tablo 1, Vanilla blancmange). Pişmiş porsiyon: 260 g.
+1 porsiyon: 419,4 kcal, P 7,8, K 69,4, Y 12,7.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+
+### Muzlu rulo pasta
+
+- Un: 12 g (usda:169761)
+- Yumurta: 75 g (usda:171287)
+- Şeker: 30 g (usda:169655)
+- Nişasta: 10 g (usda:169698)
+- Süt: 60 g (usda:171265)
+- Toz şanti: 6 g (usda:170865)
+- Muz: 30 g (usda:173944)
+
+Rehber sayfası: 167. Pişme oranı: 0,949 (Un ve sonrası 0,91: Tablo 31, Lemon cake; Süt ve sonrası 1: pişmeden eklenir). Pişmiş porsiyon: 212 g.
+1 porsiyon: 403 kcal, P 13,1, K 61,7, Y 11,7.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Vanilya ve kabartıcı sayılmadı.
+
+### Revani
+
+- İrmik: 30 g (usda:168933)
+- Un: 20 g (usda:169761)
+- Yumurta: 50 g (usda:171287)
+- Hindistan cevizi: 10 g (usda:170170)
+- Şeker: 40 g (usda:169655)
+
+Rehber sayfası: 167. Pişme oranı: 1,065 (İrmik ve sonrası 0,91: Tablo 31, Lemon cake; Şeker ve sonrası 1,49: şerbet: USDA 169661, 100 g akçaağaç şurubunda 67 g şeker). Pişmiş porsiyon: 160 g.
+1 porsiyon: 473,1 kcal, P 12,8, K 79,8, Y 11,7.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+
+### Vezir parmağı
+
+- Un: 25 g (usda:169761)
+- Yumurta: 16,7 g (usda:171287)
+- Margarin: 10 g (usda:173585)
+- Şeker: 50 g (usda:169655)
+
+Rehber sayfası: 167. Pişme oranı: 1,195 (Un ve sonrası 0,91: Tablo 31, Lemon cake; Şeker ve sonrası 1,49: şerbet: USDA 169661, 100 g akçaağaç şurubunda 67 g şeker). Pişmiş porsiyon: 122 g.
+1 porsiyon: 380 kcal, P 4,6, K 69,3, Y 9,9.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Hamura giren su rehberde yazmıyor. Yağda kızaran çöreğin oranı bu yüzden uymuyor, kekinki kullanıldı.
+
+### İrmikli puding
+
+- İrmik: 30 g (usda:168933)
+- Süt: 200 g (usda:171265)
+- Şeker: 40 g (usda:169655)
+- Yumurta: 5 g (usda:171287)
+- Pralin: 20 g (usda:168791)
+
+Rehber sayfası: 168. Pişme oranı: 0,88 (Tablo 30, Semolina pudding). Pişmiş porsiyon: 260 g.
+1 porsiyon: 489,1 kcal, P 11,4, K 83,5, Y 12,5.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Vanilya ve kabartıcı sayılmadı.
+
+### Hanım göbeği
+
+- Un: 25 g (usda:169761)
+- Yumurta: 16,7 g (usda:171287)
+- Kızartma yağı: 5 g (usda:171025), orana girmez
+- Şeker: 50 g (usda:169655)
+
+Rehber sayfası: 168. Pişme oranı: 1,226 (Un ve sonrası 0,91: Tablo 31, Lemon cake; Şeker ve sonrası 1,49: şerbet: USDA 169661, 100 g akçaağaç şurubunda 67 g şeker). Pişmiş porsiyon: 112 g.
+1 porsiyon: 352,6 kcal, P 4,7, K 69,2, Y 6,8.
+
+> Rehber yumurtayı tane olarak yazıyor; USDA'da büyük yumurta 50 g.
+>
+> Rehber, kızaran besinin %10-15'i kadar yağ çektiğini yazıyor; %12,5 sayıldı.
+>
+> Hamura giren su rehberde yazmıyor. Yağda kızaran çöreğin oranı bu yüzden uymuyor, kekinki kullanıldı.
+
+### Beyaz lahana salatası
+
+- Beyaz lahana: 200 g (usda:169975)
+- Limon suyu: 12 g (usda:167747)
+- Zeytinyağı: 5 g (usda:171413)
+
+Rehber sayfası: 169. Pişme oranı: 1 (pişmeden eklenir). Pişmiş porsiyon: 217 g.
+1 porsiyon: 96,8 kcal, P 2,6, K 12,4, Y 5,2.
+
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+>
+> Maydanoz veya dereotu 1/50 demet yazıyor, ağırlığı yok; sayılmadı.
+
+### Çoban salata
+
+- Yeşil biber: 20 g (usda:170427)
+- Domates: 130 g (usda:170457)
+- Limon suyu: 12 g (usda:167747)
+- Mısır: 10 g (usda:168398)
+- Salatalık: 50 g (usda:168409)
+- Kuru soğan: 20 g (usda:170000)
+- Zeytinyağı: 5 g (usda:171413)
+
+Rehber sayfası: 169. Pişme oranı: 1 (pişmeden eklenir). Pişmiş porsiyon: 247 g.
+1 porsiyon: 98,6 kcal, P 2,2, K 12,6, Y 5,4.
+
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+>
+> Maydanoz veya dereotu 1/50 demet yazıyor, ağırlığı yok; sayılmadı.
+
+### Domatesli aysberg salata
+
+- Aysberg marul: 77 g (usda:169248)
+- Domates: 50 g (usda:170457)
+- Limon suyu: 12 g (usda:167747)
+- Zeytinyağı: 5 g (usda:171413)
+
+Rehber sayfası: 169. Pişme oranı: 1 (pişmeden eklenir). Pişmiş porsiyon: 144 g.
+1 porsiyon: 66,7 kcal, P 1,2, K 5, Y 5,2.
+
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+>
+> Rehber marulu tane olarak yazıyor; USDA'da orta boy aysberg 539 g.
+>
+> Maydanoz veya dereotu 1/50 demet yazıyor, ağırlığı yok; sayılmadı.
+
+### Fasulye piyazı
+
+- Kuru fasulye (çiğ): 60 g (usda:175202)
+- Yeşil soğan: 20 g (usda:170005)
+- Limon suyu: 12 g (usda:167747)
+- Siyah zeytin: 20 g (usda:169094)
+- Zeytinyağı: 5 g (usda:171413)
+
+Rehber sayfası: 169. Pişme oranı: 1,769 (Kuru fasulye (çiğ) ve sonrası 2,5: Tablo 20, Beans (white and red), boiled; Yeşil soğan ve sonrası 1: pişmeden eklenir). Pişmiş porsiyon: 207 g.
+1 porsiyon: 276,1 kcal, P 14,7, K 39,7, Y 7,7.
+
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+>
+> Maydanoz veya dereotu 1/50 demet yazıyor, ağırlığı yok; sayılmadı.
+>
+> 1/4 yumurta beyazı sayılmadı.
+>
+> Zeytinin rengi yazmıyor, siyah zeytin alındı.
+
+### Havuç salatası
+
+- Havuç: 200 g (usda:170393)
+- Limon suyu: 12 g (usda:167747)
+- Zeytinyağı: 5 g (usda:171413)
+
+Rehber sayfası: 169. Pişme oranı: 1 (pişmeden eklenir). Pişmiş porsiyon: 217 g.
+1 porsiyon: 128,9 kcal, P 2, K 20, Y 5,4.
+
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+>
+> Maydanoz veya dereotu 1/50 demet yazıyor, ağırlığı yok; sayılmadı.
+
+### Mevsim salata (kış)
+
+- Havuç: 50 g (usda:170393)
+- Mor lahana: 50 g (usda:169977)
+- Aysberg marul: 108 g (usda:169248)
+- Limon suyu: 12 g (usda:167747)
+- Mısır: 20 g (usda:168398)
+- Zeytinyağı: 5 g (usda:171413)
+
+Rehber sayfası: 169. Pişme oranı: 1 (pişmeden eklenir). Pişmiş porsiyon: 245 g.
+1 porsiyon: 115,6 kcal, P 2,7, K 16,7, Y 5,6.
+
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+>
+> Rehber marulu tane olarak yazıyor; USDA'da orta boy aysberg 539 g.
+
+### Mevsim salata (yaz)
+
+- Domates: 50 g (usda:170457)
+- Salatalık: 50 g (usda:168409)
+- Aysberg marul: 108 g (usda:169248)
+- Limon suyu: 12 g (usda:167747)
+- Zeytinyağı: 5 g (usda:171413)
+
+Rehber sayfası: 170. Pişme oranı: 1 (pişmeden eklenir). Pişmiş porsiyon: 225 g.
+1 porsiyon: 78,5 kcal, P 1,8, K 7,9, Y 5,4.
+
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+>
+> Rehber marulu tane olarak yazıyor; USDA'da orta boy aysberg 539 g.
+>
+> Maydanoz veya dereotu 1/50 demet yazıyor, ağırlığı yok; sayılmadı.
+
+### Mısırlı aysberg salata
+
+- Aysberg marul: 108 g (usda:169248)
+- Mısır: 10 g (usda:168398)
+- Limon suyu: 12 g (usda:167747)
+- Zeytinyağı: 5 g (usda:171413)
+
+Rehber sayfası: 170. Pişme oranı: 1 (pişmeden eklenir). Pişmiş porsiyon: 135 g.
+1 porsiyon: 70,7 kcal, P 1,4, K 6,1, Y 5,3.
+
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+>
+> Rehber marulu tane olarak yazıyor; USDA'da orta boy aysberg 539 g.
+>
+> Maydanoz veya dereotu 1/50 demet yazıyor, ağırlığı yok; sayılmadı.
+
+### Patates salatası (zeytinyağlı)
+
+- Patates: 150 g (usda:170026)
+- Yeşil soğan: 20 g (usda:170005)
+- Taze nane: 10 g (usda:173475)
+- Yeşil biber: 10 g (usda:170427)
+- Siyah zeytin: 10 g (usda:169094)
+- Zeytinyağı: 5 g (usda:171413)
+- Limon suyu: 12 g (usda:167747)
+
+Rehber sayfası: 170. Pişme oranı: 1 (Patates ve sonrası 1: Tablo 21, Potato, without peel, boiled; Yeşil soğan ve sonrası 1: pişmeden eklenir). Pişmiş porsiyon: 217 g.
+1 porsiyon: 186,8 kcal, P 3,9, K 30,4, Y 6,3.
+
+> Rehber limonu tane olarak yazıyor; USDA'da 1 limonun suyu 48 g.
+>
+> Maydanoz veya dereotu 1/50 demet yazıyor, ağırlığı yok; sayılmadı.
