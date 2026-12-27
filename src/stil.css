@@ -2409,6 +2409,24 @@ input::-webkit-date-and-time-value {
   overflow-wrap: anywhere;
 }
 
+.kesin-kart {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 1.25rem;
+  background: var(--kat-yag);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+section.kesin-kart p {
+  margin: 0 0 0.75rem;
+}
+
+section.kesin-kart strong {
+  display: block;
+  font-size: 1.125rem;
+}
+
 /* Su */
 .su-ustu {
   display: flex;

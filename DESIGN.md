@@ -146,6 +146,7 @@ Seçilen tasarım: **Şerit**. Bugün'de makroların altında yan yana üç hede
 
 - Adım (`--kat-ekmek`) ve günün hedefi (`--kat-yag`) dokununca işaretlenir ve renklenir.
 - Su kutusu `--su` rengiyle alttan dolar; dokununca sürahi açılır, + düğmesi bardak ekler. Hedefe ulaşınca kendiliğinden tamam olur.
+- 22.00'den sonra şeridin altında `--kat-yag` renginde, yarının hedefini onaylatan kart çıkar; onaylanınca tek satıra iner.
 - Geçmiş günün işareti değişir, hedefi değişmez. Yapılmayan hedef uyarı rengiyle gösterilmez.
 
 - Sürahi 3 litredir, hedef `--vurgu` renginde kesikli çizgidir. Hedefi aşmak uyarı değildir.

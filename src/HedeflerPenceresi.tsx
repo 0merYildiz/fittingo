@@ -21,8 +21,8 @@ import {
 
 interface Ozellikler {
   bugun: string
-  /** Yalnızca bugünün hedefi yazdırılır, liste görünmez. */
-  tekGun?: boolean
+  /** Verilirse yalnızca o günün hedefi yazdırılır, liste görünmez. */
+  tekGun?: string
   kapat: () => void
   /** Arkadaki Bugün ekranını yeniler. */
   degisti: () => Promise<void>
@@ -39,7 +39,7 @@ export function HedeflerPenceresi({ bugun, tekGun, kapat, degisti }: Ozellikler)
   const [okunan, setOkunan] = useState<Okunan>()
   const [hata, setHata] = useState('')
   const [form, setForm] = useState<'adim' | 'su' | { gun: string } | undefined>(
-    tekGun ? { gun: bugun } : undefined,
+    tekGun ? { gun: tekGun } : undefined,
   )
 
   const oku = useCallback(async () => {

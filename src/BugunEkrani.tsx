@@ -8,6 +8,8 @@ import { HedeflerPenceresi } from './HedeflerPenceresi'
 import { HedefSeridi } from './HedefSeridi'
 import { degerleriTopla } from './hesap'
 import { Ikon } from './Ikon'
+import { kesinGunler, yariniKesinlestir } from './kesin'
+import { KesinlestirmeKarti } from './KesinlestirmeKarti'
 import { sayiGoster } from './metin'
 import { OgunDuzenle, OgunEkle } from './OgunFormu'
 import { OgunKarti } from './OgunKarti'
@@ -41,36 +43,51 @@ type AcikForm =
   | { tur: 'hedef' }
   | { tur: 'su' }
   | { tur: 'hedefler' }
-  | { tur: 'gun-hedefi' }
+  | { tur: 'gun-hedefi'; gun: string }
 
 interface Okunan extends GununHedefleri {
   gun: string
   kayitlar: OgunKaydi[]
   hedef: Hedef | null
+  /** Yarına seçilen hedef; seçilmediyse boş */
+  yarinMetni: string
+  yarinKesin: boolean
 }
 
 export function BugunEkrani({ acik }: { acik: boolean }) {
-  const { bugun, gun, gunSec } = useGun()
+  const { bugun, gun, aksam, gunSec } = useGun()
+  const yarin = gunEkle(bugun, 1)
   const [okunan, setOkunan] = useState<Okunan>()
   const [form, setForm] = useState<AcikForm>()
   const [hata, setHata] = useState('')
 
   const oku = useCallback(async () => {
     try {
-      const [kayitlar, hedef, su, suHedefi, adimHedefi, gunHedefi] = await Promise.all([
+      const [kayitlar, hedef, su, suHedefi, adimHedefi, gunHedefi, yarinki] = await Promise.all([
         ogunKayitlariniGetir(gun),
         hedefGetir(gun),
         suKayitlariniGetir(gun),
         suHedefiGetir(gun),
         adimHedefiGetir(gun),
         gunHedefiGetir(gun),
+        gunHedefiGetir(yarin),
       ])
-      setOkunan({ gun, kayitlar, hedef, su, suHedefi, adimHedefi, gunHedefi })
+      setOkunan({
+        gun,
+        kayitlar,
+        hedef,
+        su,
+        suHedefi,
+        adimHedefi,
+        gunHedefi,
+        yarinMetni: yarinki?.metin ?? '',
+        yarinKesin: kesinGunler().includes(yarin),
+      })
       setHata('')
     } catch {
       setHata('Kayıtlar okunamadı. Uygulamayı kapatıp yeniden aç.')
     }
-  }, [gun])
+  }, [gun, yarin])
 
   // Hedef başka sekmede değişebildiği için sekme her açıldığında yeniden okunur.
   useEffect(() => {
@@ -148,7 +165,16 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
               bardakEkle={() => void kaydet(() => suEkle(gun, BARDAK_ML))}
               surahiyiAc={() => setForm({ tur: 'su' })}
               hedefleriAc={() => setForm({ tur: 'hedefler' })}
-              hedefSec={() => setForm({ tur: 'gun-hedefi' })}
+              hedefSec={() => setForm({ tur: 'gun-hedefi', gun: bugun })}
+            />
+          )}
+          {gunluk && aksam && gun === bugun && (
+            <KesinlestirmeKarti
+              yarin={yarin}
+              metin={gunluk.yarinMetni}
+              kesin={gunluk.yarinKesin}
+              kesinlestir={() => void kaydet(async () => yariniKesinlestir(bugun))}
+              hedefSec={() => setForm({ tur: 'gun-hedefi', gun: yarin })}
             />
           )}
           {gun !== bugun && (
@@ -201,7 +227,7 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
       {(form?.tur === 'hedefler' || form?.tur === 'gun-hedefi') && (
         <HedeflerPenceresi
           bugun={bugun}
-          tekGun={form.tur === 'gun-hedefi'}
+          tekGun={form.tur === 'gun-hedefi' ? form.gun : undefined}
           degisti={oku}
           kapat={() => setForm(undefined)}
         />

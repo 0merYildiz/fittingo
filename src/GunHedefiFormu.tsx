@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { FormAlti, useFormIslemi } from './FormAlti'
-import { gunTarihi } from './gun'
+import { gunEkle, gunTarihi } from './gun'
+import { aksamMi, kesinGunler, yariniKesinlestir } from './kesin'
 import { Pencere } from './Pencere'
 import { gunHedefiniDegistir } from './veritabani'
 
@@ -14,9 +15,12 @@ interface Ozellikler {
   degisti: () => Promise<void>
 }
 
-/** Bir günün değişen hedefini yazdırır. */
+const duzelt = (yazi: string) => yazi.trim().replace(/\s+/g, ' ')
+
+/** Bir günün değişen hedefini yazdırır. Kesinleşmiş hedefi değiştirmeden önce sorar. */
 export function GunHedefiFormu({ gun, bugun, metin, oneriler, kapat, degisti }: Ozellikler) {
   const [yazi, setYazi] = useState(metin)
+  const [kesin] = useState(() => metin !== '' && kesinGunler().includes(gun))
   const islem = useFormIslemi()
 
   function vazgec() {
@@ -24,12 +28,21 @@ export function GunHedefiFormu({ gun, bugun, metin, oneriler, kapat, degisti }: 
     else kapat()
   }
 
+  async function sakla(yeni: string) {
+    await gunHedefiniDegistir(gun, { metin: duzelt(yeni) })
+    // Akşam yarın için seçilen hedef ayrıca onay beklemez.
+    if (duzelt(yeni) && aksamMi(new Date()) && gun === gunEkle(bugun, 1)) yariniKesinlestir(bugun)
+    await degisti()
+    kapat()
+  }
+
   function kaydet(yeni: string) {
-    void islem.calistir(async () => {
-      await gunHedefiniDegistir(gun, { metin: yeni.trim().replace(/\s+/g, ' ') })
-      await degisti()
-      kapat()
-    }, 'Kaydedilemedi. Yeniden dene.')
+    if (kesin && duzelt(yeni) !== metin) {
+      setYazi(yeni)
+      islem.setSoru('uzerine')
+      return
+    }
+    void islem.calistir(() => sakla(yeni), 'Kaydedilemedi. Yeniden dene.')
   }
 
   return (
@@ -76,7 +89,17 @@ export function GunHedefiFormu({ gun, bugun, metin, oneriler, kapat, degisti }: 
             </section>
           )}
         </div>
-        <FormAlti islem={islem} vazgec={vazgec} kapat={kapat} silSorusu="" sil={async () => {}} />
+        <FormAlti
+          islem={islem}
+          vazgec={vazgec}
+          kapat={kapat}
+          silSorusu=""
+          sil={async () => {}}
+          uzerine={{
+            yazi: 'Bu hedefi kesinleştirmiştin. Yine de değiştirilsin mi?',
+            kaydet: () => sakla(yazi),
+          }}
+        />
       </form>
     </Pencere>
   )

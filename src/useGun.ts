@@ -1,20 +1,24 @@
 import { useEffect, useState } from 'react'
 import { gunYaz } from './gun'
+import { aksamMi } from './kesin'
 
-/** Bugünün tarihi ve görünen gün. Uygulama gece açık kalırsa yeni güne geçer. */
+/** Bugünün tarihi ve görünen gün. Uygulama gece açık kalırsa yeni güne geçer; `aksam` 22.00'de açılır. */
 export function useGun() {
   const [durum, setDurum] = useState(() => {
-    const bugun = gunYaz(new Date())
-    return { bugun, gun: bugun }
+    const an = new Date()
+    const bugun = gunYaz(an)
+    return { bugun, gun: bugun, aksam: aksamMi(an) }
   })
 
   useEffect(() => {
     function denetle() {
-      const bugun = gunYaz(new Date())
+      const an = new Date()
+      const bugun = gunYaz(an)
+      const aksam = aksamMi(an)
       setDurum((onceki) =>
-        onceki.bugun === bugun
+        onceki.bugun === bugun && onceki.aksam === aksam
           ? onceki
-          : { bugun, gun: onceki.gun === onceki.bugun ? bugun : onceki.gun },
+          : { bugun, gun: onceki.gun === onceki.bugun ? bugun : onceki.gun, aksam },
       )
     }
     const sayac = setInterval(denetle, 30_000)
