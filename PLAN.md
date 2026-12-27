@@ -201,8 +201,9 @@ Sırası: önce G0-G6, sonra 6.3b, 6.4 ve 7. Her parça ayrı anlatılır, onayl
 | G1 (V, tamam) | Gün 04.00'te başlar. 00.00-03.59 arasındaki kayıt önceki güne yazılır; öğün, su, adım, spor, hedefler, seri ve takvim tek gün hesabını kullanır. 22.00 kartı 04.00'e kadar görünür, "yarın" bu hesaba göredir | 23.59, 00.30, 03.59, 04.00, ay ve yıl sonu testli; elle seçilen geçmiş gün değişmez; eski kayıtların tarihi değişmez |
 | G2a (tamam) | Besin eklerken üstte son yenen 8 farklı besin veya tarif; hangi yoldan seçilirse seçilsin son kullanılan miktarla açılır | Güncel besin değerleri kullanılır; silinen besin çıkmaz; arama yazınca bölüm gizlenir |
 | G2b (tamam) | Bir öğünü başka günden kopyalama; eklemeden önce besin çıkarma ve miktar değiştirme; geri al | Kopya, eski kayıttaki besin değerlerini kullanır; hepsi birlikte eklenir; geri al yalnızca kopyayla eklenenleri siler |
-| G3 (V, yayında, iPhone denemesi bekliyor) | Değişen hedef seçeneklerine "Kalori açığı". "Bugünkü öğünlerim tamam" düğmesine basınca değerlendirilir: toplam, kalori hedefinin %85-105'i arasındaysa tamam. Günde yine üç hedef olur | Sınırlar testli; kayıtsız gün tamam sayılmaz; hedef açığı zaten içerir, yakılan kalori eklenmez; az yemek ödüllendirilmez, dil suçlamaz; seri hesabı değişmez |
-| G4 | Antrenman: ayarlanabilir set arası sayaç, kişisel rekor işareti, harekete ve antrenmana kısa not, geçen seferki not. Yarım antrenmana devam etme zaten var, yalnızca yeniden denenir | Sayaç bitiş saatinden hesaplanır, kilit açılınca doğrudur; rekor en yüksek ağırlık veya aynı ağırlıkta en çok tekrardır, ilk kayıt rekor değildir |
+| G3 (V, tamam) | Değişen hedef seçeneklerine "Kalori açığı". "Bugünkü öğünlerim tamam" düğmesine basınca değerlendirilir: toplam, kalori hedefinin %85-105'i arasındaysa tamam. Günde yine üç hedef olur | Sınırlar testli; kayıtsız gün tamam sayılmaz; hedef açığı zaten içerir, yakılan kalori eklenmez; az yemek ödüllendirilmez, dil suçlamaz; seri hesabı değişmez |
+| G4 | Antrenman: kişisel rekor işareti, harekete ve antrenmana kısa not, geçen seferki not. Yarım antrenmana devam etme zaten var, yalnızca yeniden denenir | Rekor en yüksek ağırlık veya aynı ağırlıkta en çok tekrardır, ilk kayıt rekor değildir |
+| Simge (yayında, iPhone denemesi bekliyor) | Yeni uygulama simgesi: "Denge", gece zemininde dört taş; yazısız | iPhone ve manifest boyutları tam; yayından önce yedek beklenir; eski uygulama silinmeden yenisinde yedek geri yüklenip kontrol edilir |
 | G5 | "Kalanıma ne sığar?": Bugün'de kalan kalori ve proteine göre favori, son yenen ve tariflerden en çok 5 öneri; tek dokunuşla ekleme | Alışılan porsiyonla hesaplanır, eklenince ne kalacağı yazar; kalan kalori yoksa öneri yerine sakin bir cümle çıkar |
 | G6 | Günün sözü: ilk açılışta tam ekran fotoğraf ve söz, sonra Bugün'de küçük kart; ayardan kapatılır. Söz ekleme, düzenleme, silme, favori; türler antrenman, dinlenme, ara sonrası dönüş, genel | Fotoğraf galeriden eklenir, küçültülür, yalnızca telefonda durur, yedeğe girer; söz günün durumuna göre seçilir. Başlangıçtaki 60 kısa, özgün, isimsiz söz önce kullanıcı onayına sunulur; gerçek kişiye doğrulanmamış söz yazılmaz |
 
@@ -212,9 +213,9 @@ Kodda bulunan durum:
 - **Yarım antrenman:** her set anında kaydedilir, "Devam et" düğmesi vardır.
 - **Notlar:** şablondan gelen "Isınma ve notlar" vardır; antrenmanda elle not yazılamaz. Geçen seferki setler görünür.
 - **Antrenmanın günü** eskiden saklanmazdı, başlangıç saatinden bulunurdu. G1 ile kayda yazılır; eski antrenmanlara o ana dek göründükleri takvim günü yazılır.
-- Kapalı ekranda sayaç uyarı veremez, bildirim kapsam dışıdır.
 
 **Sonraya not, şimdi yapılmaz:**
+- Set arası sayaç. Kullanıcı durdurdu: uygulama spor sırasında yönlendirmek için değil, genel hayatı takip etmek için.
 - Huawei Watch GT 4 adımlarını Apple Sağlık ve Kestirmeler üzerinden alma denemesi.
 - Kültür bölümü (Diğer sekmesinde): kitap ve film kaydı; durum, puan, kısa not, kitapta kalınan sayfa. Bitirilen ve okunan günler takvimde ikonla görünür. "Kitap oku" değişen günlük hedef seçeneği olabilir.
 

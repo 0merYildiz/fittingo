@@ -21,8 +21,10 @@ export default defineConfig({
         background_color: '#ffffff',
         theme_color: '#ffe3d1',
         icons: [
-          { src: 'simge-192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'simge-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'denge-180.png', sizes: '180x180', type: 'image/png' },
+          { src: 'denge-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'denge-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'denge-maskeli-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
     }),

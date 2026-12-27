@@ -76,6 +76,10 @@ Yazı ile zemini arasındaki kontrast en az 4,5:1, kutu kenarı ve anlamlı ikon
 - Sekmede 23 px, öğün kutusunda 24 px, düğmede 22 px.
 - Yalnızca ikon olan düğmenin ekran okuyucu için adı olur: "Kahvaltı için ekle".
 
+## Uygulama simgesi
+
+"Denge": lacivert gece zemininde üst üste dengede duran dört taş (mavi, mercan, krem, sarı). Yazı içermez. 3B görüntüyü `araclar/simge/ciz.mjs` üretir; boyutları `public/denge-...png` dosyalarıdır. Simge değişirse dosya adı da değişir, yoksa telefon eskisini göstermeye devam edebilir.
+
 ## Ölçüler ve parçalar
 
 - Sayfanın yan boşluğu 16–20 px, kartların arası 9 px.
