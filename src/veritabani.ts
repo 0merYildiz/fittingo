@@ -889,6 +889,19 @@ export async function gunHedefiniDegistir(
   await islem.done
 }
 
+/** Serinin hesaplandığı kayıtlar; hepsi aynı andaki haliyle okunur. */
+export async function seriKayitlariniGetir() {
+  const db = await veritabaniniAc()
+  const islem = db.transaction(['adimHedefleri', 'suHedefleri', 'suKayitlari', 'gunHedefleri'])
+  const [adimHedefleri, suHedefleri, suKayitlari, gunHedefleri] = await Promise.all([
+    islem.objectStore('adimHedefleri').getAll(),
+    islem.objectStore('suHedefleri').getAll(),
+    islem.objectStore('suKayitlari').getAll(),
+    islem.objectStore('gunHedefleri').getAll(),
+  ])
+  return { adimHedefleri, suHedefleri, suKayitlari, gunHedefleri }
+}
+
 /** Bütün haftaların hedefleri; ilk eklenen başta. */
 export async function haftaHedefleriniGetir(): Promise<HaftaHedefi[]> {
   const db = await veritabaniniAc()

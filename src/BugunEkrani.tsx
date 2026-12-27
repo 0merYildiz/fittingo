@@ -16,6 +16,8 @@ import { sayiGoster } from './metin'
 import { OgunDuzenle, OgunEkle } from './OgunFormu'
 import { OgunKarti } from './OgunKarti'
 import { BARDAK_ML } from './su'
+import { gunSeviyeleri, seriyiHesapla, type Seri } from './seri'
+import { SeriPenceresi } from './SeriPenceresi'
 import { SuPenceresi } from './SuPenceresi'
 import { useGun } from './useGun'
 import {
@@ -27,6 +29,7 @@ import {
   haftaIsaretiniGeriAl,
   hedefGetir,
   ogunKayitlariniGetir,
+  seriKayitlariniGetir,
   suEkle,
   suHedefiGetir,
   suKayitlariniGetir,
@@ -49,6 +52,7 @@ type AcikForm =
   | { tur: 'hedef' }
   | { tur: 'su' }
   | { tur: 'hedefler' }
+  | { tur: 'seri' }
   | { tur: 'gun-hedefi'; gun: string }
 
 interface Okunan extends GununHedefleri {
@@ -60,6 +64,9 @@ interface Okunan extends GununHedefleri {
   yarinKesin: boolean
   /** Görünen günün haftasındaki hedefler */
   haftalik: HaftaHedefi[]
+  /** Her günün tamamlanan hedef sayısı */
+  seviyeler: Map<string, number>
+  seri: Seri
 }
 
 export function BugunEkrani({ acik }: { acik: boolean }) {
@@ -71,7 +78,7 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
 
   const oku = useCallback(async () => {
     try {
-      const [kayitlar, hedef, su, suHedefi, adimHedefi, gunHedefi, yarinki, haftalar] = await Promise.all([
+      const [kayitlar, hedef, su, suHedefi, adimHedefi, gunHedefi, yarinki, haftalar, seriKayitlari] = await Promise.all([
         ogunKayitlariniGetir(gun),
         hedefGetir(gun),
         suKayitlariniGetir(gun),
@@ -80,7 +87,9 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
         gunHedefiGetir(gun),
         gunHedefiGetir(yarin),
         haftaHedefleriniGetir(),
+        seriKayitlariniGetir(),
       ])
+      const seviyeler = gunSeviyeleri(seriKayitlari)
       setOkunan({
         gun,
         kayitlar,
@@ -90,6 +99,8 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
         adimHedefi,
         gunHedefi,
         yarinMetni: yarinki?.metin ?? '',
+        seviyeler,
+        seri: seriyiHesapla(seviyeler, bugun),
         yarinKesin: kesinGunler().includes(yarin),
         haftalik: haftalar.filter((hedef) => hedef.hafta === haftaninGunleri(gun)[0]),
       })
@@ -97,7 +108,7 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
     } catch {
       setHata('Kayıtlar okunamadı. Uygulamayı kapatıp yeniden aç.')
     }
-  }, [gun, yarin])
+  }, [gun, bugun, yarin])
 
   // Hedef başka sekmede değişebildiği için sekme her açıldığında yeniden okunur.
   useEffect(() => {
@@ -170,6 +181,8 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
           {gunluk && (
             <HedefSeridi
               hedefler={gunluk}
+              seri={gunluk.seri.uzunluk}
+              seriyiAc={() => setForm({ tur: 'seri' })}
               bugunMu={gun === bugun}
               isaretle={(isaret) => void kaydet(() => gunHedefiniDegistir(gun, isaret))}
               bardakEkle={() => void kaydet(() => suEkle(gun, BARDAK_ML))}
@@ -239,6 +252,14 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
           kayitlar={gunluk.su}
           hedefMl={gunluk.suHedefi?.ml}
           degisti={oku}
+          kapat={() => setForm(undefined)}
+        />
+      )}
+      {gunluk && form?.tur === 'seri' && (
+        <SeriPenceresi
+          bugun={bugun}
+          seri={gunluk.seri}
+          seviyeler={gunluk.seviyeler}
           kapat={() => setForm(undefined)}
         />
       )}

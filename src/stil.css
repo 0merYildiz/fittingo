@@ -2226,6 +2226,7 @@ input::-webkit-date-and-time-value {
 /* Üç hedef */
 .hedefler > header {
   display: flex;
+  margin-bottom: 0.45rem;
   align-items: center;
   gap: 0.6rem;
   padding: 0 0.25rem;
@@ -2245,11 +2246,186 @@ input::-webkit-date-and-time-value {
 }
 
 .hedefler > header button {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   min-height: 2.75rem;
-  padding: 0 0 0 1rem;
+  padding: 0 0.9rem 0 0.65rem;
+  border-radius: 1.4rem;
+  background: var(--kart);
+  font-weight: 800;
+}
+
+.hedefler > header .alev {
+  width: 1.6rem;
+}
+
+.hedef-duzenle {
+  display: block;
+  min-height: 2.75rem;
+  margin-left: auto;
+  padding: 0 0.25rem;
   background: none;
   font-size: 0.9375rem;
   font-weight: 700;
+}
+
+/* Alev */
+.alev {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+
+.alev-cizgisi {
+  fill: none;
+  stroke: var(--kenar);
+  stroke-width: 7;
+  stroke-linejoin: round;
+}
+
+.buyuk .alev-cizgisi {
+  stroke-width: 2.5;
+  stroke-dasharray: 5 5;
+}
+
+.alev-kati {
+  opacity: 0;
+  transform: scale(0.6);
+  transform-origin: 50px 114px;
+  transition:
+    transform 0.45s cubic-bezier(0.3, 1.5, 0.6, 1),
+    opacity 0.25s;
+}
+
+.alev-kati.yanan {
+  opacity: 1;
+  transform: none;
+}
+
+.alev-kati.dis {
+  fill: var(--ogle);
+}
+
+.alev-kati.orta {
+  fill: var(--kahvalti);
+}
+
+.alev-kati.ic {
+  fill: #fff3ea;
+}
+
+/* Tek başına yanan iç kat açık zeminde kaybolmasın */
+.seviye-1 .alev-kati.ic {
+  fill: var(--kahvalti);
+}
+
+.alev-sayisi text {
+  fill: var(--ogun-yazi);
+  font-size: 27px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.alev-sayisi .kucuk {
+  font-size: 9px;
+}
+
+/* Alev küçükken sayı dışına taşabilir; çevresindeki kalın çizgi okunur tutar. */
+.seviye-0 .alev-sayisi text,
+.seviye-1 .alev-sayisi text {
+  stroke: var(--kahvalti);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.seviye-0 .alev-sayisi text {
+  fill: var(--yazi);
+  stroke: var(--zemin);
+}
+
+.seri-ici {
+  text-align: center;
+}
+
+.seri-ici > .alev {
+  width: min(14.5rem, 62%);
+  margin: 0 auto 0.75rem;
+}
+
+.seri-ici > p {
+  margin: 0;
+}
+
+.seri-durumu {
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.seri-haftasi {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin: 1rem 0 0.6rem;
+  padding: 0.8rem 0.4rem;
+  border-radius: 1.25rem;
+  background: var(--kart);
+  list-style: none;
+}
+
+.seri-haftasi li {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.seri-haftasi .alev {
+  width: 1.9rem;
+}
+
+.seri-haftasi .bugunku {
+  font-weight: 800;
+}
+
+.seri-haftasi .gelecek {
+  color: var(--soluk);
+}
+
+.seri-haftasi .gelecek .alev {
+  opacity: 0.35;
+}
+
+.seri-kutulari {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin: 0;
+  text-align: left;
+}
+
+.seri-kutulari > div {
+  padding: 0.75rem 1rem;
+  border-radius: 1.25rem;
+  background: var(--kart);
+}
+
+.seri-kutulari dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.seri-kutulari dt {
+  color: var(--soluk);
+  font-size: 0.9375rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alev-kati {
+    transition: none;
+  }
 }
 
 .hedef-seridi {

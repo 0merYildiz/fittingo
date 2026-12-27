@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Alev } from './AlevCizimi'
 import { tamamlananlar, type GununHedefleri } from './hedefler'
 import { Ikon } from './Ikon'
 import { sayiGoster } from './metin'
@@ -6,6 +7,9 @@ import { BARDAK_ML, dolulukOrani, litreYazisi, suToplami } from './su'
 
 interface Ozellikler {
   hedefler: GununHedefleri
+  /** Süren serinin gün sayısı */
+  seri: number
+  seriyiAc: () => void
   /** Yeni hedef yalnızca bugünden itibaren seçilebilir; geçmişte yalnızca işaret değişir. */
   bugunMu: boolean
   isaretle: (isaret: { adimYapildi: boolean } | { yapildi: boolean }) => void
@@ -18,17 +22,19 @@ interface Ozellikler {
 
 /** Bugün ekranında yan yana üç hedef: adım, su ve o güne seçilen hedef */
 export function HedefSeridi(ozellikler: Ozellikler) {
-  const { hedefler, bugunMu, isaretle, bardakEkle, surahiyiAc, hedefleriAc, hedefSec } = ozellikler
+  const { hedefler, seri, seriyiAc, bugunMu, isaretle, bardakEkle, surahiyiAc, hedefleriAc, hedefSec } = ozellikler
   const { adimHedefi, suHedefi, su, gunHedefi } = hedefler
   const tamam = tamamlananlar(hedefler)
+  const tamamSayisi = Object.values(tamam).filter(Boolean).length
   const ml = suToplami(su)
   return (
     <section className="hedefler" aria-label="Hedefler">
       <header>
         <h2>Hedefler</h2>
-        <span role="status">{Object.values(tamam).filter(Boolean).length} / 3 tamam</span>
-        <button type="button" onClick={hedefleriAc}>
-          Düzenle
+        <span role="status">{tamamSayisi} / 3 tamam</span>
+        <button type="button" aria-label={`Seri ${seri} gün`} onClick={seriyiAc}>
+          <Alev seviye={tamamSayisi} />
+          {seri} gün
         </button>
       </header>
       <div className="hedef-seridi">
@@ -79,6 +85,9 @@ export function HedefSeridi(ozellikler: Ozellikler) {
           gir={hedefSec}
         />
       </div>
+      <button type="button" className="hedef-duzenle" onClick={hedefleriAc}>
+        Hedefleri düzenle
+      </button>
     </section>
   )
 }

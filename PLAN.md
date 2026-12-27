@@ -81,7 +81,7 @@ Henüz olmayan, ilgili parçada kesinleşecek alanlar:
 |---|---|---|
 | `besinler` (ek alanlar) | kategori, kaynak, kaynak ID'si, tahmini mi, kullanıcı düzeltti mi | 3.4 |
 | `olculer` | gün, kilo, bel | 5.1 |
-| disiplin hedefleri ve işaretleri | günlük ve haftalık hedefler, yapıldı işareti, planlı dinlenme ve hafif gün | 6.1 |
+| disiplin hedefleri ve işaretleri | günlük ve haftalık hedefler, yapıldı işareti | 6.1 |
 
 **Kopya kuralı:** Öğün kaydı adı, birim değerlerini ve hesaplanan toplamı kendi içinde saklar. Besin veya tarif sonradan değişse de silinse de eski kayıt değişmez.
 
@@ -183,9 +183,10 @@ Kurallar:
 |---|---|---|
 | 6.1a (tamam) | Su: bardakla veya yazarak ekleme, sürahi, litre hedefi | Toplam doğru, geçmiş günün hedefi değişmez |
 | 6.1b (tamam) | Günde 3 hedef: adım, su, haftalık plandan gelen değişen hedef; işaretleme | Geçmiş günün hedefi sonradan değişmez |
-| 6.1c (tamam) | 22.00'den sonra yarının hedefini kesinleştirme kartı | Kesinleştirilmeyen günde haftalık planda seçilen hedef geçerli |
-| 6.2 (V) | Haftalık hedef: haftada en çok 3, ad ve kaç kez; elle işaretlenir | Hafta sınırları testli; biten haftaya yeni hedef eklenmez |
-| 6.3 (V) | Seri, planlı dinlenme ve hafif gün | İkisi de seriyi bozmaz; kaçırılan gün bozar |
+| 6.1c (yayında, iPhone denemesi bekliyor) | 22.00'den sonra yarının hedefini kesinleştirme kartı | Kesinleştirilmeyen günde haftalık planda seçilen hedef geçerli |
+| 6.2 (V, yayında, iPhone denemesi bekliyor) | Haftalık hedef: haftada en çok 3, ad ve kaç kez; elle işaretlenir | Hafta sınırları testli; biten haftaya yeni hedef eklenmez |
+| 6.3a | Seri ve alev: Bugün'de gün sayısı, Seri penceresi (yayında, iPhone denemesi bekliyor) | 2-3 hedef sürdürür, 1-0 bozar; bugün bitmeden bozulmaz; mevcut kayıtlardan hesaplanır, ayrıca saklanmaz. Ayrı dinlenme veya hafif gün yok: hedefe "Dinlenme" yazılır |
+| 6.3b | Spor takviminde üç hedefli günlere alev | Haftalık ve aylık görünümde doğru günlerde çıkar |
 | 6.4 | Haftalık özet | Sayılar kayıtlarla tutar |
 
 ### 7. Son kontrol
@@ -198,7 +199,6 @@ Tahmin edilmeyecek; ilgili parçadan önce sorulacak.
 
 | Parça | Soru |
 |---|---|
-| 6.3 | 2/3 kuralı varken ayrı bir hafif güne gerek var mı? |
 
 Yukarıdaki kararlar ilk düşüncedir; kullanıcı ilgili parçada değiştirebilir.
 
