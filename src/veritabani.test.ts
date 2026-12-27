@@ -619,3 +619,40 @@ test('aynı güne birden çok aktivite girilir; düzenleme ve silme yalnızca se
   expect((await vt.aktiviteleriGetir('2026-12-27')).map(({ tur }) => tur)).toEqual(['dinlenme'])
   expect(await vt.aktiviteleriGetir('2026-12-26')).toHaveLength(1)
 })
+
+test('onuncu sürümdeki aktiviteler ve öbür kayıtlar aynen korunur, yeni spor eklenebilir', async () => {
+  // Yeni sporlardan önce yayınlanan sürümün veritabanı birebir böyleydi.
+  const eski = await openDB('fittingo', 10, {
+    upgrade(db) {
+      db.createObjectStore('hedefler', { keyPath: 'baslangic' })
+      db.createObjectStore('gelenHazirBesinler', { keyPath: 'kaynakId' })
+      for (const ad of ['besinler', 'tarifler', 'hareketler', 'sablonlar', 'antrenmanlar']) {
+        db.createObjectStore(ad, { keyPath: 'id' })
+      }
+      for (const ad of ['ogunKayitlari', 'aktiviteler']) {
+        db.createObjectStore(ad, { keyPath: 'id' }).createIndex('gun', 'gun')
+      }
+    },
+  })
+  const gun = '2026-12-27'
+  const aktiviteler = [
+    { id: 'a', gun, eklenme: 1, tur: 'kosu', sure: 1872, mesafe: 5.2, not: 'Sahilde' },
+    { id: 'b', gun, eklenme: 2, tur: 'saha', biz: 7, onlar: 5, gol: 2, asist: 1, sure: null, not: '' },
+    { id: 'c', gun, eklenme: 3, tur: 'yuruyus', sure: 2700, mesafe: null, not: '' },
+    { id: 'd', gun, eklenme: 4, tur: 'dinlenme', not: '' },
+    { id: 'e', gun, eklenme: 5, tur: 'ozel', ad: 'Yüzme', sure: 1800, not: '' },
+  ]
+  const besin = { ...yulaf, ...KENDI, id: 'a', favori: true }
+  for (const aktivite of aktiviteler) await eski.add('aktiviteler', aktivite)
+  await eski.add('besinler', besin)
+  eski.close()
+
+  const vt = await import('./veritabani')
+  const veriler = await vt.tumVerileriGetir()
+  expect(veriler.aktiviteler).toEqual(aktiviteler)
+  expect(veriler.besinler).toEqual([besin])
+  await vt.aktiviteEkle(gun, { tur: 'yuzme', sure: 1800, olculer: { metre: 1500 }, cesit: null, not: '' })
+  const sonra = await vt.aktiviteleriGetir(gun)
+  expect(sonra.slice(0, 5)).toEqual(aktiviteler)
+  expect(sonra[5]).toMatchObject({ tur: 'yuzme', olculer: { metre: 1500 } })
+})

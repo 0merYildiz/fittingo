@@ -105,6 +105,26 @@ function ornek(): TumVeriler {
       { id: 'k3', gun: '2026-12-25', eklenme: 3, tur: 'yuruyus', sure: 2700, mesafe: null, not: '' },
       { id: 'k4', gun: '2026-12-26', eklenme: 4, tur: 'dinlenme', not: '' },
       { id: 'k5', gun: '2026-12-27', eklenme: 5, tur: 'ozel', ad: 'Yüzme', sure: 1800, not: '' },
+      {
+        id: 'k6',
+        gun: '2026-12-27',
+        eklenme: 6,
+        tur: 'bisiklet',
+        sure: 3600,
+        olculer: { km: 24.5, tirmanis: 350 },
+        cesit: 'Yol',
+        not: '',
+      },
+      {
+        id: 'k7',
+        gun: '2026-12-27',
+        eklenme: 7,
+        tur: 'basketbol',
+        sure: null,
+        olculer: { biz: 78, onlar: 65, sayi: 14 },
+        cesit: null,
+        not: '',
+      },
     ],
     hedefler: [{ baslangic: '2026-12-24', kalori: 2200, protein: 150, karbonhidrat: 220, yag: 70 }],
   } satisfies TumVeriler)
@@ -250,6 +270,13 @@ test('tek hatalı kayıt bile yedeğin tamamını reddettirir', async () => {
     (d) => (d.veriler.aktiviteler[1].biz = -1),
     (d) => (d.veriler.aktiviteler[4].ad = ''),
     (d) => (d.veriler.aktiviteler[1].id = 'k1'),
+    (d) => (d.veriler.aktiviteler[5].sure = null),
+    (d) => (d.veriler.aktiviteler[5].olculer.km = '24'),
+    (d) => (d.veriler.aktiviteler[5].olculer.raunt = 3),
+    (d) => (d.veriler.aktiviteler[5].cesit = ''),
+    (d) => (d.veriler.aktiviteler[5].tur = 'toString'),
+    (d) => delete d.veriler.aktiviteler[6].olculer.biz,
+    (d) => delete d.veriler.aktiviteler[6].olculer,
   ]
   for (const boz of bozmalar) expect(await hataVer(boz), boz.toString()).toContain('hatalı kayıt')
 })
@@ -339,6 +366,15 @@ test('aktivitelerden önce alınmış yedek bütün kayıtlarıyla yüklenir', a
   if ('hata' in sonuc) throw new Error(sonuc.hata)
   await vt.verileriDegistir(sonuc.yedek.veriler)
   expect(await vt.tumVerileriGetir()).toEqual({ ...ornek(), aktiviteler: [] })
+})
+
+test('yeni sporlardan önce alınmış yedek aktiviteleriyle birlikte yüklenir', async () => {
+  const { y } = await yukle()
+  const veriler = { ...ornek(), aktiviteler: ornek().aktiviteler.slice(0, 5) }
+  const eski = { ...JSON.parse(y.yedekOlustur(veriler, simdi).icerik), surum: 10 }
+  const sonuc = y.yedegiOku(JSON.stringify(eski))
+  if ('hata' in sonuc) throw new Error(sonuc.hata)
+  expect(sonuc.yedek.veriler).toEqual(veriler)
 })
 
 test('silinen hazır besin, yedekten dönünce de geri gelmez', async () => {

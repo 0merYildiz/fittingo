@@ -1,5 +1,6 @@
 import { gunYaz } from './gun'
-import { KENDI_BESINI, SURUM, type TumVeriler } from './veritabani'
+import { SPORLAR, sporMu } from './sporlar'
+import { KENDI_BESINI, SURUM, type Olcu, type TumVeriler } from './veritabani'
 
 export interface Yedek {
   uygulama: 'fittingo'
@@ -152,6 +153,23 @@ const antrenmanlarMi = (x: unknown) =>
 
 const tamSayiMi = (x: unknown) => sayiMi(x) && Number.isInteger(x)
 
+/** Skorlu sporda skor bulunmalı, öbürlerinde süre; yalnızca o sporun ölçüleri olabilir. */
+function sporVerisiMi(x: Nesne): boolean {
+  if (typeof x.tur !== 'string' || !sporMu(x.tur) || !nesneMi(x.olculer)) return false
+  const { skor, yazilan, sayilan } = SPORLAR[x.tur]
+  const { olculer } = x
+  const skorlar: Olcu[] = skor ? ['biz', 'onlar'] : []
+  const izinli: string[] = [...skorlar, ...yazilan, ...sayilan]
+  return (
+    (x.cesit === null || yaziMi(x.cesit)) &&
+    (artiMi(x.sure) || (!!skor && x.sure === null)) &&
+    skorlar.every((olcu) => olcu in olculer) &&
+    Object.entries(olculer).every(
+      ([olcu, sayi]) => izinli.includes(olcu) && (olcu === 'km' ? artiMi(sayi) : tamSayiMi(sayi)),
+    )
+  )
+}
+
 function aktiviteMi(x: unknown): boolean {
   if (!nesneMi(x)) return false
   if (!yaziMi(x.id) || !gunMu(x.gun) || !sayiMi(x.eklenme) || typeof x.not !== 'string') return false
@@ -167,7 +185,7 @@ function aktiviteMi(x: unknown): boolean {
     case 'ozel':
       return yaziMi(x.ad) && artiMi(x.sure)
     default:
-      return false
+      return sporVerisiMi(x)
   }
 }
 

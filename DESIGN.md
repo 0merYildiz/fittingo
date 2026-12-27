@@ -118,11 +118,12 @@ Yazı ile zemini arasındaki kontrast en az 4,5:1, kutu kenarı ve anlamlı ikon
 
 Seçilen tasarım: **Saha.** Üstte iki bölüm bulunur: Spor (günün aktiviteleri) ve Antrenman (şablonlar, hareketler, geçmiş).
 
-- Her aktivite, kendi renginde ve kendi çizimiyle bir karttır: halı sahada saha, koşuda pist, ağırlıkta halter çizgileri. Çizim yazının arkasında, %32 görünürlüktedir. Köşe 24 px.
+- Her aktivite, kendi renginde ve kendi çizimiyle bir karttır: halı sahada saha, koşuda pist, yüzmede kulvar ve kulaç, bisiklette tekerlekler, ağırlıkta halter. Yeni sporun da kendi rengi, ikonu ve çizimi olur; çizgiler yazının tam üstünden geçmez. Çizim yazının arkasında, %32 görünürlüktedir. Köşe 24 px.
 - Renkler `--akt-...` değişkenleridir; üstlerindeki yazı `--yazi` rengindedir. Tür her zaman ikonu ve adıyla birlikte gösterilir.
 - Kartta en önemli değer büyüktür: skor 60 px, mesafe veya süre 46 px.
 - Biten ağırlık antrenmanı kart olarak kendiliğinden görünür, ikinci kez girilmez.
-- Formun üstü aktivitenin rengindedir. Skor, sahanın üstündeki artı ve eksiyle girilir; koşunun temposu yazarken görünür.
+- Formun üstü aktivitenin rengindedir. Skor, sahanın üstündeki artı ve eksiyle girilir; sayıya dokununca yazılabilir. Tempo ve hız yazarken görünür.
+- Tür seçimi üç sütun renkli kutudur; bütün türler kaydırmadan görünür.
 
 ## Sekmeler
 

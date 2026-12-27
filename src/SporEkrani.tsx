@@ -233,7 +233,7 @@ function TurSecimi({ gunYazisi, dinlenmeVar, kapat, sec }: SecimOzellikleri) {
           <p className="antrenman-zamani soluk">{gunYazisi}</p>
         </header>
         <div className="kaydirilan">
-          <div className="raflar">
+          <div className="raflar tur-kutulari">
             {AKTIVITE_TURLERI.map((tur) => (
               <button
                 key={tur}
@@ -243,9 +243,9 @@ function TurSecimi({ gunYazisi, dinlenmeVar, kapat, sec }: SecimOzellikleri) {
                 onClick={() => sec(tur)}
               >
                 <strong>{AKTIVITE_ADLARI[tur]}</strong>
-                {tur === 'ozel' && <span>Yüzme, bisiklet…</span>}
+                {tur === 'ozel' && <span>Kendi sporun</span>}
                 {tur === 'dinlenme' && dinlenmeVar && <span>İşaretli</span>}
-                <Ikon ad={tur} boyut={88} />
+                <Ikon ad={tur} boyut={60} />
               </button>
             ))}
           </div>

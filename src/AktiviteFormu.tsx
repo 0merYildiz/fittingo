@@ -11,12 +11,15 @@ import { AktiviteCizimi } from './AktiviteKarti'
 import { FormAlti, useFormIslemi } from './FormAlti'
 import { Ikon } from './Ikon'
 import { Pencere } from './Pencere'
+import { HIZ_BIRIMLERI, OLCULER, SPORLAR, sporHizi, sporMu } from './sporlar'
 import {
   aktiviteEkle,
   aktiviteGuncelle,
   aktiviteSil,
   type Aktivite,
   type AktiviteTuru,
+  type AktiviteVerisi,
+  type Olcu,
 } from './veritabani'
 
 interface Ozellikler {
@@ -65,7 +68,7 @@ export function AktiviteFormu({ tur, gun, gunYazisi, aktivite, kapat, degisti }:
     }, 'Kaydedilemedi. Yeniden dene.')
   }
 
-  const kutu = (alan: AktiviteAlani, ad: string, ek: HTMLAttributes<HTMLInputElement> = {}) => (
+  const kutu = (alan: 'ad' | 'dakika' | 'saniye' | 'mesafe', ad: string, ek: HTMLAttributes<HTMLInputElement> = {}) => (
     <Kutu
       alan={alan}
       ad={ad}
@@ -80,29 +83,37 @@ export function AktiviteFormu({ tur, gun, gunYazisi, aktivite, kapat, degisti }:
     deger: taslak[alan],
     degistir: (deger: number) => degistir({ [alan]: deger }),
   })
-  const tempo =
-    'veri' in sonuc && sonuc.veri.tur === 'kosu'
-      ? tempoYazisi(sonuc.veri.sure, sonuc.veri.mesafe)
-      : undefined
+  const spor = sporMu(tur) ? SPORLAR[tur] : undefined
+  const sporSayisi = (olcu: Olcu, ad = OLCULER[olcu].ad) => ({
+    ad,
+    deger: taslak.sayilar[olcu] ?? 0,
+    degistir: (deger: number) => degistir({ sayilar: { ...taslak.sayilar, [olcu]: deger } }),
+  })
+  const skor =
+    tur === 'saha'
+      ? [sayi('biz', 'Biz'), sayi('onlar', 'Onlar')]
+      : spor?.skor && [sporSayisi('biz', spor.skor.biz), sporSayisi('onlar', spor.skor.onlar)]
+  const hizBirimi = tur === 'kosu' ? 'dk/km' : spor?.hiz && HIZ_BIRIMLERI[spor.hiz]
 
   return (
     <Pencere baslikKimligi="aktivite-basligi" vazgec={vazgec}>
       <form onSubmit={kaydet} noValidate>
         <header className={`akt akt-${tur} aktivite-ustu`}>
-          {tur !== 'saha' && <AktiviteCizimi tur={tur} />}
+          {!skor && <AktiviteCizimi tur={tur} />}
           <h1 id="aktivite-basligi">{tur === 'ozel' ? 'Özel aktivite' : AKTIVITE_ADLARI[tur]}</h1>
           <p className="gun-yazisi">{gunYazisi}</p>
-          {tur === 'kosu' && (
+          {hizBirimi && (
             <p className="aktivite-sayisi">
-              {tempo ?? '–:––'} <small>dk/km</small>
+              {('veri' in sonuc && hizi(sonuc.veri)) || '–'} <small>{hizBirimi}</small>
             </p>
           )}
-          {tur === 'saha' && (
+          {skor && (
             <div className="saha-alani">
-              <AktiviteCizimi tur="saha" />
+              <AktiviteCizimi tur={tur} />
               <div className="skor">
-                <Skor {...sayi('biz', 'Biz')} />
-                <Skor {...sayi('onlar', 'Onlar')} />
+                {skor.map((taraf) => (
+                  <Skor key={taraf.ad} {...taraf} birim={spor?.skor?.birim} />
+                ))}
               </div>
             </div>
           )}
@@ -115,6 +126,36 @@ export function AktiviteFormu({ tur, gun, gunYazisi, aktivite, kapat, degisti }:
               <Sayac {...sayi('asist', 'Asistim')} />
             </>
           )}
+          {spor && spor.cesitler.length > 0 && (
+            <fieldset className="alan">
+              <legend>Çeşit (isteğe bağlı)</legend>
+              <div className="secenekler cesitler">
+                {spor.cesitler.map((cesit) => (
+                  <label key={cesit}>
+                    {/* Seçili olana yeniden dokununca seçim kalkar. */}
+                    <input
+                      type="checkbox"
+                      checked={taslak.cesit === cesit}
+                      onChange={(olay) => degistir({ cesit: olay.target.checked ? cesit : '' })}
+                    />
+                    {cesit}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
+          {spor?.sayilan.map((olcu) => <Sayac key={olcu} {...sporSayisi(olcu)} />)}
+          {spor?.yazilan.map((olcu) => (
+            <Kutu
+              key={olcu}
+              alan={olcu}
+              ad={`${OLCULER[olcu].ad.replace(')', '')}${OLCULER[olcu].ad.includes('(') ? ', ' : ' ('}isteğe bağlı)`}
+              deger={taslak.yazilar[olcu] ?? ''}
+              hata={hata?.alan === olcu ? hata.hata : ''}
+              degistir={(deger) => degistir({ yazilar: { ...taslak.yazilar, [olcu]: deger } })}
+              inputMode={OLCULER[olcu].ondalikli ? 'decimal' : 'numeric'}
+            />
+          ))}
           {tur === 'ozel' && kutu('ad', 'Ad', { inputMode: 'text' })}
           {tur === 'kosu' && kutu('mesafe', 'Mesafe (km)')}
           {tur === 'kosu' ? (
@@ -124,7 +165,7 @@ export function AktiviteFormu({ tur, gun, gunYazisi, aktivite, kapat, degisti }:
             </div>
           ) : (
             tur !== 'dinlenme' &&
-            kutu('dakika', tur === 'saha' ? 'Süre (dakika, isteğe bağlı)' : 'Süre (dakika)', {
+            kutu('dakika', skor ? 'Süre (dakika, isteğe bağlı)' : 'Süre (dakika)', {
               inputMode: 'numeric',
             })
           )}
@@ -160,6 +201,12 @@ export function AktiviteFormu({ tur, gun, gunYazisi, aktivite, kapat, degisti }:
       </form>
     </Pencere>
   )
+}
+
+/** Yazarken üstte görünen tempo veya hız */
+function hizi(veri: AktiviteVerisi): string | undefined {
+  if (veri.tur === 'kosu') return tempoYazisi(veri.sure, veri.mesafe)
+  return 'olculer' in veri ? sporHizi(veri) : undefined
 }
 
 interface KutuOzellikleri extends HTMLAttributes<HTMLInputElement> {
@@ -199,6 +246,26 @@ interface SayiOzellikleri {
   degistir: (deger: number) => void
 }
 
+const EN_COK_SAYI = 199
+
+/** Büyük skor tek tek artırılmasın diye sayının kendisi de yazılabilir. */
+function SayiKutusu({ ad, deger, degistir }: SayiOzellikleri) {
+  return (
+    <input
+      className="sayi-kutusu"
+      aria-label={ad}
+      inputMode="numeric"
+      autoComplete="off"
+      value={deger}
+      onFocus={(olay) => olay.target.select()}
+      onChange={(olay) => {
+        const rakamlar = olay.target.value.replace(/\D/g, '')
+        degistir(Math.min(EN_COK_SAYI, Number(rakamlar)))
+      }}
+    />
+  )
+}
+
 function Eksi({ ad, deger, degistir }: SayiOzellikleri) {
   return (
     <button
@@ -217,7 +284,7 @@ function Arti({ ad, deger, degistir }: SayiOzellikleri) {
     <button
       type="button"
       aria-label={`${ad} artır`}
-      disabled={deger === 99}
+      disabled={deger >= EN_COK_SAYI}
       onClick={() => degistir(deger + 1)}
     >
       <Ikon ad="arti" boyut={22} />
@@ -226,11 +293,14 @@ function Arti({ ad, deger, degistir }: SayiOzellikleri) {
 }
 
 /** Sahanın üstündeki skorun bir yarısı */
-function Skor(ozellikler: SayiOzellikleri) {
+function Skor({ birim, ...ozellikler }: SayiOzellikleri & { birim?: string }) {
   return (
     <div role="group" aria-label={ozellikler.ad}>
-      <span className="aktivite-adi skor-adi">{ozellikler.ad}</span>
-      <strong aria-live="polite">{ozellikler.deger}</strong>
+      <span className="aktivite-adi skor-adi">
+        {ozellikler.ad}
+        {birim && ` (${birim})`}
+      </span>
+      <SayiKutusu {...ozellikler} />
       <div className="arti-eksi">
         <Eksi {...ozellikler} />
         <Arti {...ozellikler} />
@@ -244,7 +314,7 @@ function Sayac(ozellikler: SayiOzellikleri) {
     <div className="sayac" role="group" aria-label={ozellikler.ad}>
       <span>{ozellikler.ad}</span>
       <Eksi {...ozellikler} />
-      <strong aria-live="polite">{ozellikler.deger}</strong>
+      <SayiKutusu {...ozellikler} />
       <Arti {...ozellikler} />
     </div>
   )

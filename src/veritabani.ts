@@ -155,6 +155,43 @@ export interface Antrenman {
   hareketler: AntrenmanHareketi[]
 }
 
+export type SporTuru =
+  | 'yuzme'
+  | 'bisiklet'
+  | 'basketbol'
+  | 'voleybol'
+  | 'tenis'
+  | 'doga'
+  | 'ip'
+  | 'boks'
+  | 'yoga'
+  | 'kurek'
+
+/** Hangi sporda hangisinin girildiği sporlar.ts'te yazar. */
+export type Olcu =
+  | 'km'
+  | 'metre'
+  | 'tirmanis'
+  | 'atlama'
+  | 'biz'
+  | 'onlar'
+  | 'sayi'
+  | 'ribaunt'
+  | 'asist'
+  | 'blok'
+  | 'as'
+  | 'raunt'
+
+export interface SporVerisi {
+  tur: SporTuru
+  /** null: girilmedi; yalnızca skorlu sporlarda boş kalabilir */
+  sure: number | null
+  /** Girilmeyen ölçü burada bulunmaz. */
+  olculer: Partial<Record<Olcu, number>>
+  /** Seçilen çeşidin o anki adı, örneğin "Kurbağa". null: seçilmedi */
+  cesit: string | null
+}
+
 /** Süreler saniye, mesafeler km. Ağırlık antrenmanı burada değil, antrenmanlar tablosundadır. */
 export type AktiviteVerisi = { not: string } & (
   | { tur: 'kosu'; sure: number; mesafe: number }
@@ -170,6 +207,7 @@ export type AktiviteVerisi = { not: string } & (
   | { tur: 'yuruyus'; sure: number; mesafe: number | null }
   | { tur: 'dinlenme' }
   | { tur: 'ozel'; ad: string; sure: number }
+  | SporVerisi
 )
 
 export type AktiviteTuru = AktiviteVerisi['tur']
@@ -195,7 +233,7 @@ interface FittingoSemasi extends DBSchema {
 
 // Tablo yapısı değişince bu sayı artırılır ve upgrade içine yeni bir adım eklenir.
 // Yayınlanmış adımlar değiştirilmez; telefondaki kayıtlar böyle korunur.
-export const SURUM = 10
+export const SURUM = 11
 
 /** Kullanıcının kendi eklediği besinin, hazır besinlerle ilgili alanları */
 export const KENDI_BESINI = { kaynakId: null, kategori: null, tahmini: false, duzeltildi: false }
@@ -252,6 +290,8 @@ function veritabaniniAc() {
       if (eskiSurum < 10) {
         db.createObjectStore('aktiviteler', { keyPath: 'id' }).createIndex('gun', 'gun')
       }
+      // 11: yeni spor türleri. Tablolar ve eski kayıtlar aynı; sayı, eski uygulamanın
+      // yeni yedeği tanıyıp güncelleme istemesi için arttı.
     },
     // Uygulamanın yeni sürümü tabloları güncellemek isterse ona engel olma.
     blocking(_eski, _yeni, olay) {

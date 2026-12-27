@@ -55,7 +55,17 @@
   --akt-saha: var(--kat-sebze);
   --akt-yuruyus: var(--kat-ekmek);
   --akt-dinlenme: #d9dde3;
-  --akt-ozel: var(--kat-balik);
+  --akt-ozel: #e8dfd2;
+  --akt-yuzme: var(--kat-balik);
+  --akt-bisiklet: var(--kat-meyve);
+  --akt-basketbol: var(--kat-yemek);
+  --akt-voleybol: #f3dc9a;
+  --akt-tenis: var(--kat-bakla);
+  --akt-doga: var(--kat-yemis);
+  --akt-ip: var(--kat-tatli);
+  --akt-boks: var(--kat-et);
+  --akt-yoga: #cdd0f7;
+  --akt-kurek: var(--kat-sut);
   --akt-antrenman: var(--kat-yag);
   font-family: Nunito, -apple-system, system-ui, sans-serif;
   font-weight: 500;
@@ -99,6 +109,9 @@
   --kat-tatli: #74325f;
   --kat-icecek: #27477a;
   --akt-dinlenme: #3f434a;
+  --akt-ozel: #514d5e;
+  --akt-voleybol: #5b3d99;
+  --akt-yoga: #343f86;
 }
 
 * {
@@ -1349,6 +1362,46 @@ h1:focus {
   background: var(--akt-yuruyus);
 }
 
+.akt-yuzme {
+  background: var(--akt-yuzme);
+}
+
+.akt-bisiklet {
+  background: var(--akt-bisiklet);
+}
+
+.akt-basketbol {
+  background: var(--akt-basketbol);
+}
+
+.akt-voleybol {
+  background: var(--akt-voleybol);
+}
+
+.akt-tenis {
+  background: var(--akt-tenis);
+}
+
+.akt-doga {
+  background: var(--akt-doga);
+}
+
+.akt-ip {
+  background: var(--akt-ip);
+}
+
+.akt-boks {
+  background: var(--akt-boks);
+}
+
+.akt-yoga {
+  background: var(--akt-yoga);
+}
+
+.akt-kurek {
+  background: var(--akt-kurek);
+}
+
 .akt-dinlenme {
   background: var(--akt-dinlenme);
 }
@@ -1426,7 +1479,8 @@ h1:focus {
   text-align: center;
 }
 
-.skor strong {
+.skor strong,
+.skor input {
   display: block;
   font-size: 3.75rem;
   line-height: 1;
@@ -1463,9 +1517,23 @@ h1:focus {
   position: relative;
 }
 
-.saha-alani .skor strong {
-  margin: 0.2rem 0 0.6rem;
-  font-size: 4.5rem;
+/* Sayının üstüne dokununca yazılabilir. */
+.sayi-kutusu {
+  padding: 0;
+  border: 0;
+  border-bottom: 2px dotted var(--soluk);
+  border-radius: 0;
+  background: none;
+  font-weight: 800;
+  text-align: center;
+}
+
+.saha-alani .skor input {
+  width: 8.25rem;
+  min-height: 4.75rem;
+  margin: 0.2rem auto 0.7rem;
+  border-color: currentColor;
+  font-size: 4.25rem;
 }
 
 .arti-eksi {
@@ -1514,10 +1582,10 @@ h1:focus {
   font-weight: 800;
 }
 
-.sayac strong {
-  width: 3.25rem;
-  font-size: 1.625rem;
-  text-align: center;
+.sayac input {
+  width: 3rem;
+  margin: 0 0.35rem;
+  font-size: 1.5rem;
 }
 
 .sayac + .alan,
@@ -1528,4 +1596,35 @@ h1:focus {
 
 .skor-adi {
   justify-content: center;
+}
+
+.cesitler {
+  grid-template-columns: repeat(auto-fit, minmax(6.25rem, 1fr));
+  gap: 0.5rem;
+}
+
+.cesitler label {
+  border-radius: 1.5rem;
+}
+
+.tur-kutulari {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.tur-kutulari .raf {
+  height: 6.25rem;
+  padding: 0.65rem 0.7rem;
+  font-size: 0.8125rem;
+}
+
+.tur-kutulari .raf strong {
+  font-size: 0.9375rem;
+  line-height: 1.15;
+}
+
+.tur-kutulari .raf .ikon {
+  right: -0.5rem;
+  bottom: -0.6rem;
+  stroke-width: 1.5;
 }

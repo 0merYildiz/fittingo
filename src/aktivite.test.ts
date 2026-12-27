@@ -7,7 +7,8 @@ import {
   tempoYazisi,
   type AktiviteTaslagi,
 } from './aktivite'
-import type { AktiviteTuru, AktiviteVerisi } from './veritabani'
+import { SPORLAR, sporHizi } from './sporlar'
+import type { AktiviteTuru, AktiviteVerisi, SporTuru, SporVerisi } from './veritabani'
 
 const denetle = (tur: AktiviteTuru, alanlar: Partial<AktiviteTaslagi>) =>
   aktiviteyiDenetle(tur, { ...aktiviteTaslagiOlustur(null), ...alanlar })
@@ -71,6 +72,10 @@ test('kayıt düzenlemeye açılıp değiştirilmeden kaydedilince aynı kalır'
     { tur: 'yuruyus', sure: 2700, mesafe: 3, not: '' },
     { tur: 'dinlenme', not: 'Yorgun' },
     { tur: 'ozel', ad: 'Yüzme', sure: 1800, not: '' },
+    { tur: 'yuzme', sure: 1800, olculer: { metre: 1500 }, cesit: 'Kurbağa', not: 'Havuz' },
+    { tur: 'bisiklet', sure: 3600, olculer: { km: 24.5, tirmanis: 350 }, cesit: null, not: '' },
+    { tur: 'basketbol', sure: null, olculer: { biz: 78, onlar: 0, sayi: 14 }, cesit: null, not: '' },
+    { tur: 'yoga', sure: 1200, olculer: {}, cesit: 'Pilates', not: '' },
   ]
   for (const veri of kayitlar) {
     const taslak = aktiviteTaslagiOlustur({ ...veri, id: 'a', gun: '2026-12-27', eklenme: 1 })
@@ -87,4 +92,63 @@ test('kart özeti türüne göre yazılır', () => {
   expect(aktiviteOzeti({ ...mac, sure: null }).ayrinti).toBe('2 gol, 1 asist')
   expect(aktiviteOzeti({ ...mac, sure: 3600 }).ayrinti).toBe('2 gol, 1 asist, 1 sa')
   expect(aktiviteOzeti({ tur: 'yuruyus', sure: 2700, mesafe: null, not: '' }).buyuk?.sayi).toBe('45 dk')
+})
+
+test('her sporun hızı kendi birimiyle hesaplanır', () => {
+  const hiz = (tur: SporTuru, sure: number, olculer: SporVerisi['olculer']) =>
+    sporHizi({ tur, sure, olculer, cesit: null })
+  expect(hiz('yuzme', 30 * 60, { metre: 1500 })).toBe('2:00')
+  expect(hiz('yuzme', 25 * 60, { metre: 1100 })).toBe('2:16')
+  expect(hiz('bisiklet', 60 * 60, { km: 24.5 })).toBe('24,5')
+  expect(hiz('bisiklet', 90 * 60, { km: 40 })).toBe('26,7')
+  expect(hiz('kurek', 10 * 60, { metre: 2500 })).toBe('2:00')
+  expect(hiz('ip', 10 * 60, { atlama: 1200 })).toBe('120')
+  expect(hiz('yuzme', 1800, {})).toBeUndefined()
+  expect(hiz('doga', 3600, { km: 5 })).toBeUndefined()
+})
+
+test('sporlarda ölçüler isteğe bağlıdır; süre yalnızca skorlu sporda boş kalabilir', () => {
+  for (const tur of Object.keys(SPORLAR) as SporTuru[]) {
+    const yalnizSure = denetle(tur, { dakika: '30' })
+    expect(yalnizSure, tur).toHaveProperty('veri.sure', 1800)
+    if (SPORLAR[tur].skor) {
+      expect(denetle(tur, {}), tur).toHaveProperty('veri.olculer', { biz: 0, onlar: 0 })
+    } else expect(denetle(tur, {}), tur).toHaveProperty('alan', 'dakika')
+  }
+  const yuzme = (metre: string) => denetle('yuzme', { dakika: '30', yazilar: { metre } })
+  expect(yuzme('1500')).toHaveProperty('veri.olculer', { metre: 1500 })
+  expect(yuzme('1,5')).toHaveProperty('alan', 'metre')
+  expect(yuzme('0')).toHaveProperty('alan', 'metre')
+  expect(yuzme('100001')).toHaveProperty('alan', 'metre')
+  expect(denetle('bisiklet', { dakika: '30', yazilar: { km: '12,5' } })).toHaveProperty('veri.olculer', {
+    km: 12.5,
+  })
+})
+
+test('spor kartında en önemli değer büyük yazılır', () => {
+  expect(
+    aktiviteOzeti({ tur: 'yuzme', sure: 1800, olculer: { metre: 1500 }, cesit: 'Kurbağa', not: '' }),
+  ).toEqual({ buyuk: { sayi: '1.500', birim: 'm' }, ayrinti: 'Kurbağa, 30 dk, 2:00 /100 m' })
+  expect(
+    aktiviteOzeti({ tur: 'bisiklet', sure: 3600, olculer: { km: 24.5, tirmanis: 350 }, cesit: null, not: '' }),
+  ).toEqual({ buyuk: { sayi: '24,5', birim: 'km' }, ayrinti: '1 sa, 24,5 km/sa, 350 m tırmanış' })
+  expect(
+    aktiviteOzeti({
+      tur: 'basketbol',
+      sure: null,
+      olculer: { biz: 78, onlar: 65, sayi: 14, asist: 3 },
+      cesit: null,
+      not: '',
+    }),
+  ).toEqual({
+    skor: [
+      { taraf: 'Biz', sayi: 78 },
+      { taraf: 'Onlar', sayi: 65 },
+    ],
+    ayrinti: '14 sayı, 3 asist',
+  })
+  expect(aktiviteOzeti({ tur: 'yoga', sure: 1200, olculer: {}, cesit: 'Pilates', not: '' })).toEqual({
+    buyuk: { sayi: '20 dk', birim: '' },
+    ayrinti: 'Pilates',
+  })
 })
