@@ -121,7 +121,7 @@ Seçilen tasarım: **Saha.** Üstte iki bölüm bulunur: Spor (günün aktivitel
 - Her aktivite, kendi renginde ve kendi çizimiyle bir karttır: halı sahada saha, koşuda pist, yüzmede kulvar ve kulaç, bisiklette tekerlekler, ağırlıkta halter. Yeni sporun da kendi rengi, ikonu ve çizimi olur; çizgiler yazının tam üstünden geçmez. Çizim yazının arkasında, %32 görünürlüktedir. Köşe 24 px.
 - Renkler `--akt-...` değişkenleridir; üstlerindeki yazı `--yazi` rengindedir. Tür her zaman ikonu ve adıyla birlikte gösterilir.
 - **Hafta şeridi** (seçilen taslak: Şerit): pazartesiden pazara yedi sütun. Her günde en çok iki ikon bulunur, fazlası "+2" gibi yazılır. Seçili gün `--dugme` zeminli, bugün `--vurgu` çerçevelidir; gelecek gün kesikli dairedir ve seçilemez.
-- Günün altında yenen ile hedefin farkı yazar: "−200" veya "+200". Renkle iyi veya kötü denmez. Öğün ya da hedef yoksa boş kalır; hafta toplamına bitmemiş bugün girmez.
+- Günün altında yenen ile hedefin farkı yazar: "−200" veya "+200". Renkle iyi veya kötü denmez. Kartların altındaki dipnot da yalnızca seçili günün farkıdır. Öğün ya da hedef yoksa ikisi de yazmaz.
 - Kartta en önemli değer büyüktür: skor 60 px, mesafe veya süre 46 px.
 - Biten ağırlık antrenmanı kart olarak kendiliğinden görünür, ikinci kez girilmez.
 - Formun üstü aktivitenin rengindedir. Skor, sahanın üstündeki artı ve eksiyle girilir; sayıya dokununca yazılabilir. Tempo ve hız yazarken görünür.

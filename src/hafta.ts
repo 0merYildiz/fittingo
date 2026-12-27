@@ -69,24 +69,12 @@ export function gunuOzetle(gun: string, kayitlar: HaftaKayitlari): GunOzeti {
 export interface HaftaToplami {
   aktivite: number
   dinlenme: number
-  /** Bugün henüz bitmediği için toplama girmez. */
-  kaloriFarki: number
-  /** Toplama giren gün sayısı */
-  kaloriGunu: number
 }
 
-export function haftayiTopla(gunler: GunOzeti[], bugun: string): HaftaToplami {
+export function haftayiTopla(gunler: GunOzeti[]): HaftaToplami {
   const turler = gunler.flatMap(({ kayitlar }) => kayitlar.map(({ tur }) => tur))
   const dinlenme = turler.filter((tur) => tur === 'dinlenme').length
-  const farklar = gunler.flatMap(({ gun, kaloriFarki }) =>
-    kaloriFarki === null || gun >= bugun ? [] : [kaloriFarki],
-  )
-  return {
-    aktivite: turler.length - dinlenme,
-    dinlenme,
-    kaloriFarki: farklar.reduce((toplam, fark) => toplam + fark, 0),
-    kaloriGunu: farklar.length,
-  }
+  return { aktivite: turler.length - dinlenme, dinlenme }
 }
 
 /** "+200", "−1.250" veya "0" */

@@ -91,7 +91,7 @@ test('kalori farkı, o gün geçerli olan hedefe göre hesaplanır', () => {
   expect(fark('2026-10-10')).toBeNull()
 })
 
-test('haftanın toplamına bugün ve kayıtsız günler girmez', () => {
+test('hafta toplamı sporları ve dinlenmeyi sayar, her günün kalori farkı kendisinindir', () => {
   const kayitlar = {
     ...bos,
     aktiviteler: [dinlenme('2026-10-21', 1)],
@@ -100,13 +100,16 @@ test('haftanın toplamına bugün ve kayıtsız günler girmez', () => {
     hedefler: [hedef('2026-10-01', 2000)],
   }
   const gunler = haftaninGunleri('2026-10-24').map((gun) => gunuOzetle(gun, kayitlar))
-  expect(gunler[5]!.kaloriFarki).toBe(-1700)
-  expect(haftayiTopla(gunler, '2026-10-24')).toEqual({
-    aktivite: 1,
-    dinlenme: 1,
-    kaloriFarki: -200,
-    kaloriGunu: 2,
-  })
+  expect(gunler.map(({ kaloriFarki }) => kaloriFarki)).toEqual([
+    -300,
+    100,
+    null,
+    null,
+    null,
+    -1700,
+    null,
+  ])
+  expect(haftayiTopla(gunler)).toEqual({ aktivite: 1, dinlenme: 1 })
 })
 
 test('biten antrenman başladığı günde görünür, süren görünmez; sıra zamana göredir', () => {

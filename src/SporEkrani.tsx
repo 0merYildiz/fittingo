@@ -163,12 +163,7 @@ function SporGunu({ acik, ustRenkDegisti }: Ozellikler) {
           </p>
         )}
         {suren && <DevamEt suren={suren} ac={() => setForm({ tur: 'antrenman', antrenman: suren })} />}
-        <h2 className="gun-basligi">
-          {gunTarihi(gun, bugun)}
-          {gunun && gunun.kaloriFarki !== null && (
-            <span className="soluk">{farkYazisi(gunun.kaloriFarki)} kcal</span>
-          )}
-        </h2>
+        <h2 className="gun-basligi">{gunTarihi(gun, bugun)}</h2>
         <div className="aktiviteler">
           {gunun?.kayitlar.map((kayit) =>
             kayit.tur === 'antrenman' ? (
@@ -204,7 +199,17 @@ function SporGunu({ acik, ustRenkDegisti }: Ozellikler) {
             </button>
           )}
         </div>
-        {hafta && <HaftaDipnotu {...haftayiTopla(hafta, bugun)} />}
+        {hafta && gunun && (
+          <div className="gun-dipnotu soluk">
+            {gunun.kaloriFarki !== null && (
+              <p>
+                {gunTarihi(gun, bugun)}, hedefe göre{' '}
+                <strong>{farkYazisi(gunun.kaloriFarki)} kcal</strong>
+              </p>
+            )}
+            <HaftaToplamiYazisi {...haftayiTopla(hafta)} />
+          </div>
+        )}
       </div>
 
       <div className="alt-islem">
@@ -249,18 +254,11 @@ function SporGunu({ acik, ustRenkDegisti }: Ozellikler) {
   )
 }
 
-function HaftaDipnotu({ aktivite, dinlenme, kaloriFarki, kaloriGunu }: HaftaToplami) {
+function HaftaToplamiYazisi({ aktivite, dinlenme }: HaftaToplami) {
   return (
-    <div className="hafta-dipnotu soluk">
-      <p>
-        Hafta toplamı: {aktivite} aktivite{dinlenme > 0 && `, ${dinlenme} dinlenme`}
-      </p>
-      {kaloriGunu > 0 && (
-        <p>
-          Hedefe göre {farkYazisi(kaloriFarki)} kcal (biten {kaloriGunu} gün)
-        </p>
-      )}
-    </div>
+    <p>
+      Hafta toplamı: {aktivite} aktivite{dinlenme > 0 && `, ${dinlenme} dinlenme`}
+    </p>
   )
 }
 

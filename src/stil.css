@@ -1703,22 +1703,13 @@ h1:focus {
 }
 
 .gun-basligi {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
   margin: 0 0 0.6rem;
 }
 
-.gun-basligi .soluk {
-  flex: none;
-  font-weight: 700;
-}
-
-.hafta-dipnotu {
+.gun-dipnotu {
   margin-top: 1rem;
 }
 
-.hafta-dipnotu p {
+.gun-dipnotu p {
   margin: 0.15rem 0 0;
 }
