@@ -4,6 +4,7 @@ import { SPORLAR, sporMu } from './sporlar'
 import {
   antrenmanaGunEkle,
   antrenmaniTamamla,
+  gunHedefiniTamamla,
   KENDI_BESINI,
   sablonuTamamla,
   SURUM,
@@ -230,6 +231,9 @@ const gunHedefiMi = (x: unknown) =>
   typeof x.adimYapildi === 'boolean' &&
   typeof x.metin === 'string' &&
   typeof x.yapildi === 'boolean' &&
+  typeof x.kaloriAcigi === 'boolean' &&
+  typeof x.ogunlerTamam === 'boolean' &&
+  (x.kaloriAcigi ? x.metin !== '' && !x.yapildi : !x.ogunlerTamam) &&
   (x.metin !== '' || !x.yapildi)
 
 const haftaHedefiMi = (x: unknown) =>
@@ -292,7 +296,14 @@ function bugunkuYapiyaCevir(veriler: unknown, surum: unknown): unknown {
   }
   const vucut = surum < 13 ? { vucutOlculeri: [], vucutBilgileri: [] } : {}
   const su = surum < 14 ? { suKayitlari: [], suHedefleri: [] } : {}
-  const gunluk = surum < 15 ? { adimHedefleri: [], gunHedefleri: [] } : {}
+  const gunluk =
+    surum < 15
+      ? { adimHedefleri: [], gunHedefleri: [] }
+      : surum < 18 && Array.isArray(veriler.gunHedefleri)
+        ? {
+            gunHedefleri: veriler.gunHedefleri.map((x) => (nesneMi(x) ? gunHedefiniTamamla(x) : x)),
+          }
+        : {}
   const haftalik = surum < 16 ? { haftaHedefleri: [] } : {}
   return {
     ...veriler,

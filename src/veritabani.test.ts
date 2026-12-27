@@ -28,6 +28,8 @@ const tamamla = (v: { sablonlar: object[]; antrenmanlar?: { hareketler: object[]
 const KENDI = { kaynakId: null, kategori: null, tahmini: false, duzeltildi: false }
 /** Vücut ölçülerinden önceki sürümden gelen telefonda bu tablolar boştur. */
 const HAFTASIZ = { haftaHedefleri: [] }
+/** Elle işaretlenen hedefin, kalori açığıyla gelen alanları */
+const ELLE = { kaloriAcigi: false, ogunlerTamam: false }
 const HEDEFSIZ = { adimHedefleri: [], gunHedefleri: [], ...HAFTASIZ }
 const SUSUZ = { suKayitlari: [], suHedefleri: [], ...HEDEFSIZ }
 const VUCUTSUZ = { vucutOlculeri: [], vucutBilgileri: [], ...SUSUZ }
@@ -915,7 +917,7 @@ test('on dördüncü sürümdeki su kayıtları ve öbür kayıtlar aynen korunu
   const vt = await import('./veritabani')
   expect(await vt.tumVerileriGetir()).toEqual({ ...veriler, ...HEDEFSIZ })
   await vt.gunHedefiniDegistir('2026-12-27', { metin: '5 km koşu' })
-  const gunHedefleri = [{ gun: '2026-12-27', adimYapildi: false, metin: '5 km koşu', yapildi: false }]
+  const gunHedefleri = [{ gun: '2026-12-27', adimYapildi: false, metin: '5 km koşu', yapildi: false, ...ELLE }]
   expect(await vt.tumVerileriGetir()).toEqual({ ...veriler, ...HEDEFSIZ, gunHedefleri })
 })
 
@@ -927,11 +929,11 @@ test('işaretler birbirini bozmaz; hedef değişince yalnızca onun işareti kal
     vt.gunHedefiniDegistir(gun, { adimYapildi: true }),
     vt.gunHedefiniDegistir(gun, { yapildi: true }),
   ])
-  expect(await vt.gunHedefiGetir(gun)).toEqual({ gun, adimYapildi: true, metin: '5 km koşu', yapildi: true })
+  expect(await vt.gunHedefiGetir(gun)).toEqual({ gun, adimYapildi: true, metin: '5 km koşu', yapildi: true, ...ELLE })
   await vt.gunHedefiniDegistir(gun, { metin: '5 km koşu' })
   expect((await vt.gunHedefiGetir(gun))!.yapildi).toBe(true)
   await vt.gunHedefiniDegistir(gun, { metin: 'Yüzme' })
-  expect(await vt.gunHedefiGetir(gun)).toEqual({ gun, adimYapildi: true, metin: 'Yüzme', yapildi: false })
+  expect(await vt.gunHedefiGetir(gun)).toEqual({ gun, adimYapildi: true, metin: 'Yüzme', yapildi: false, ...ELLE })
   await vt.gunHedefiniDegistir(gun, { metin: '', adimYapildi: false })
   expect(await vt.gunHedefiGetir(gun)).toBeNull()
 })
@@ -992,12 +994,13 @@ test('on beşinci sürümdeki hedefler ve öbür kayıtlar aynen korunur, haftal
   }
   eski.close()
 
+  const gunHedefleri = veriler.gunHedefleri.map((kayit) => ({ ...kayit, ...ELLE }))
   const vt = await import('./veritabani')
-  expect(await vt.tumVerileriGetir()).toEqual({ ...veriler, ...HAFTASIZ })
+  expect(await vt.tumVerileriGetir()).toEqual({ ...veriler, gunHedefleri, ...HAFTASIZ })
   await vt.haftaHedefiEkle('2026-12-21', 'Antrenman', 3)
   const { haftaHedefleri, ...digerleri } = await vt.tumVerileriGetir()
   expect(haftaHedefleri).toMatchObject([{ hafta: '2026-12-21', ad: 'Antrenman', kez: 3, isaretler: [] }])
-  expect(digerleri).toEqual(veriler)
+  expect(digerleri).toEqual({ ...veriler, gunHedefleri })
 })
 
 test('haftalık işaretler art arda dokununca kaybolmaz, son konan geri alınır', async () => {
@@ -1078,6 +1081,7 @@ test('on altıncı sürümdeki antrenmanlar takvimde göründükleri günde kal�
   expect(await vt.tumVerileriGetir()).toEqual({
     ...veriler,
     antrenmanlar: veriler.antrenmanlar.map((kayit, i) => ({ ...kayit, gun: gunler[i] })),
+    gunHedefleri: veriler.gunHedefleri.map((kayit) => ({ ...kayit, ...ELLE })),
   })
 })
 
@@ -1115,4 +1119,51 @@ test('öğünler birlikte ve sırasıyla eklenir, geri alma yalnızca onları si
   const bozuk = { ...veri('Bozuk'), miktar: (() => {}) as never }
   await expect(vt.ogunKayitlariniEkle([veri('D'), bozuk])).rejects.toThrow()
   expect(await adlar()).toEqual(['Önceki'])
+})
+
+test('on yedinci sürümdeki hedefler ve işaretler aynen korunur, eski "Kalori açığı" elle işaretli kalır', async () => {
+  const eski = await openDB('fittingo', 17, {
+    upgrade(db) {
+      db.createObjectStore('gunHedefleri', { keyPath: 'gun' })
+      for (const ad of ['hedefler', 'suHedefleri', 'adimHedefleri']) db.createObjectStore(ad, { keyPath: 'baslangic' })
+      for (const ad of ['ogunKayitlari', 'suKayitlari']) db.createObjectStore(ad, { keyPath: 'id' }).createIndex('gun', 'gun')
+    },
+  })
+  const hedefler = [
+    { gun: '2026-12-24', adimYapildi: true, metin: 'Kalori açığı', yapildi: true },
+    { gun: '2026-12-25', adimYapildi: false, metin: 'Koşu', yapildi: false },
+    { gun: '2026-12-26', adimYapildi: true, metin: '', yapildi: false },
+  ]
+  for (const hedef of hedefler) await eski.add('gunHedefleri', hedef)
+  eski.close()
+  const vt = await import('./veritabani')
+  expect(await vt.gunHedefleriniGetir()).toEqual(hedefler.map((hedef) => ({ ...hedef, ...ELLE })))
+  expect((await vt.seriKayitlariniGetir()).gunHedefleri).toHaveLength(3)
+})
+
+test('kalori açığı elle işaretlenemez; hedef değişince öğünler tamam işareti kalkar', async () => {
+  const vt = await import('./veritabani')
+  const gun = '2026-12-27'
+  const oku = () => vt.gunHedefiGetir(gun)
+  await vt.gunHedefiniDegistir(gun, { metin: 'Kalori açığı' })
+  await vt.gunHedefiniDegistir(gun, { yapildi: true, ogunlerTamam: true, adimYapildi: true })
+  expect(await oku()).toEqual({ gun, adimYapildi: true, metin: 'Kalori açığı', yapildi: false, kaloriAcigi: true, ogunlerTamam: true })
+  await vt.gunHedefiniDegistir(gun, { metin: 'Kalori açığı' })
+  expect((await oku())!.ogunlerTamam).toBe(true)
+  await vt.gunHedefiniDegistir(gun, { metin: 'Koşu' })
+  expect(await oku()).toMatchObject({ yapildi: false, adimYapildi: true, ...ELLE })
+  await vt.gunHedefiniDegistir(gun, { ogunlerTamam: true })
+  expect((await oku())!.ogunlerTamam).toBe(false)
+})
+
+test('seri yalnızca öğünleri tamam denen günlerin öğünlerini okur', async () => {
+  const vt = await import('./veritabani')
+  const { kalori, protein, karbonhidrat, yag } = yulaf.degerler!
+  const degerler = { kalori, protein, karbonhidrat, yag }
+  for (const gun of ['2026-12-26', '2026-12-27']) {
+    await vt.gunHedefiniDegistir(gun, { metin: 'Kalori açığı' })
+    await vt.ogunKaydiEkle({ gun, ogun: 'ara', besinId: 'a', kopya: { ad: 'a', birim: 'g', degerler, porsiyon: null }, miktar: { tur: 'birim', sayi: 100 }, toplam: degerler })
+  }
+  await vt.gunHedefiniDegistir('2026-12-26', { ogunlerTamam: true })
+  expect((await vt.seriKayitlariniGetir()).ogunKayitlari.map(({ gun }) => gun)).toEqual(['2026-12-26'])
 })

@@ -6,7 +6,9 @@ const tam: GununHedefleri = {
   adimHedefi: { baslangic: gun, adim: 6500 },
   suHedefi: { baslangic: gun, ml: 1500 },
   su: [{ id: '1', gun, ml: 1500, eklenme: 1 }],
-  gunHedefi: { gun, adimYapildi: true, metin: 'Koşu', yapildi: true },
+  gunHedefi: { gun, adimYapildi: true, metin: 'Koşu', yapildi: true, kaloriAcigi: false, ogunlerTamam: false },
+  kayitlar: [],
+  hedef: null,
 }
 
 test('üç hedef ayrı ayrı tamamlanır, su içilenden hesaplanır', () => {
@@ -29,8 +31,24 @@ test('adım hedefi binlik noktasıyla da okunur', () => {
 })
 
 test('önceki hedefler yinelenmeden, en son kullanılandan başlar', () => {
-  const h = (g: string, metin: string) => ({ gun: g, adimYapildi: true, metin, yapildi: false })
-  const liste = [h('2026-12-01', 'Koşu'), h('2026-12-02', 'Yüzme'), h('2026-12-03', ''), h('2026-12-04', 'koşu')]
+  const h = (g: string, metin: string) => ({ gun: g, adimYapildi: true, metin, yapildi: false, kaloriAcigi: false, ogunlerTamam: false })
+  const liste = [h('2026-12-01', 'Koşu'), h('2026-12-02', 'Yüzme'), h('2026-12-03', ''), h('2026-12-04', 'koşu'), h('2026-12-05', 'Kalori açığı')]
   expect(oncekiMetinler(liste)).toEqual(['koşu', 'Yüzme'])
   expect(oncekiMetinler(liste, 1)).toEqual(['koşu'])
+})
+
+test('kalori açığı yalnızca öğünler tamam denince ve toplam aralıktaysa tamamlanır', () => {
+  const degerler = { protein: 0, karbonhidrat: 0, yag: 0 }
+  const degisen = (ogunlerTamam: boolean, ...kaloriler: number[]) =>
+    tamamlananlar({
+      ...tam,
+      gunHedefi: { ...tam.gunHedefi!, metin: 'Kalori açığı', yapildi: false, kaloriAcigi: true, ogunlerTamam },
+      hedef: { baslangic: gun, kalori: 2000, ...degerler },
+      kayitlar: kaloriler.map((kalori) => ({ toplam: { kalori, ...degerler } })) as GununHedefleri['kayitlar'],
+    }).degisen
+  expect(degisen(true, 1000, 900)).toBe(true)
+  expect(degisen(false, 1000, 900)).toBe(false)
+  expect(degisen(true, 1200)).toBe(false)
+  expect(degisen(true, 2500)).toBe(false)
+  expect(degisen(true)).toBe(false)
 })

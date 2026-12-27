@@ -151,8 +151,9 @@ function ornek(): TumVeriler {
     suHedefleri: [{ baslangic: '2026-12-20', ml: 1500 }],
     adimHedefleri: [{ baslangic: '2026-12-20', adim: 6500 }],
     gunHedefleri: [
-      { gun: '2026-12-24', adimYapildi: true, metin: '5 km koşu', yapildi: true },
-      { gun: '2026-12-25', adimYapildi: true, metin: '', yapildi: false },
+      { gun: '2026-12-24', adimYapildi: true, metin: '5 km koşu', yapildi: true, kaloriAcigi: false, ogunlerTamam: false },
+      { gun: '2026-12-25', adimYapildi: true, metin: '', yapildi: false, kaloriAcigi: false, ogunlerTamam: false },
+      { gun: '2026-12-26', adimYapildi: false, metin: 'Kalori açığı', yapildi: false, kaloriAcigi: true, ogunlerTamam: true },
     ],
     haftaHedefleri: [
       { id: 'hh', hafta: '2026-12-21', ad: 'Antrenman', kez: 3, isaretler: ['2026-12-22', '2026-12-24'], eklenme: 7 },
@@ -339,6 +340,9 @@ test('tek hatalı kayıt bile yedeğin tamamını reddettirir', async () => {
     (d) => delete d.veriler.gunHedefleri,
     (d) => (d.veriler.gunHedefleri[0].yapildi = 'evet'),
     (d) => (d.veriler.gunHedefleri[1].yapildi = true),
+    (d) => delete d.veriler.gunHedefleri[0].kaloriAcigi,
+    (d) => (d.veriler.gunHedefleri[0].ogunlerTamam = true),
+    (d) => (d.veriler.gunHedefleri[2].yapildi = true),
     (d) => delete d.veriler.haftaHedefleri,
     (d) => (d.veriler.haftaHedefleri[0].hafta = '2026-12-22'),
     (d) => (d.veriler.haftaHedefleri[0].kez = 0),
@@ -537,6 +541,21 @@ test('antrenmanın gününden önce alınmış yedekte antrenmanlar göründükl
   expect(sonuc.yedek.veriler).toEqual(veriler)
   // Yeni yedekte gün eksik olamaz.
   expect(y.yedegiOku(JSON.stringify({ ...eski, surum: 17 }))).toHaveProperty('hata')
+})
+
+test('kalori açığından önce alınmış yedekte hedefler ve işaretler aynı kalır', async () => {
+  const { y } = await yukle()
+  const veriler = ornek()
+  veriler.gunHedefleri.pop()
+  const eski = { ...JSON.parse(y.yedekOlustur(veriler, simdi).icerik), surum: 17 }
+  for (const hedef of eski.veriler.gunHedefleri) {
+    delete hedef.kaloriAcigi
+    delete hedef.ogunlerTamam
+  }
+  const sonuc = y.yedegiOku(JSON.stringify(eski))
+  if ('hata' in sonuc) throw new Error(sonuc.hata)
+  expect(sonuc.yedek.veriler).toEqual(veriler)
+  expect(y.yedegiOku(JSON.stringify({ ...eski, surum: 18 }))).toHaveProperty('hata')
 })
 
 test('silinen hazır besin, yedekten dönünce de geri gelmez', async () => {

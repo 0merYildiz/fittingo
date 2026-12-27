@@ -75,7 +75,8 @@ export function HedeflerPenceresi({ bugun, tekGun, kapat, degisti }: Ozellikler)
   const kaydedildi = async () => {
     await Promise.all([oku(), degisti()])
   }
-  const metin = (gun: string) => okunan?.gunler.find((kayit) => kayit.gun === gun)?.metin ?? ''
+  const gununHedefi = (gun: string) => okunan?.gunler.find((kayit) => kayit.gun === gun)
+  const metin = (gun: string) => gununHedefi(gun)?.metin ?? ''
   const buHafta = haftaninGunleri(bugun)
   const haftalar = [
     { ad: 'Bu hafta', gunler: buHafta },
@@ -87,6 +88,7 @@ export function HedeflerPenceresi({ bugun, tekGun, kapat, degisti }: Ozellikler)
       gun={form.gun}
       bugun={bugun}
       metin={metin(form.gun)}
+      kaloriAcigi={gununHedefi(form.gun)?.kaloriAcigi ?? false}
       oneriler={oncekiMetinler(okunan.gunler).filter((oneri) => oneri !== metin(form.gun))}
       degisti={kaydedildi}
       kapat={() => (tekGun ? kapat() : setForm(undefined))}

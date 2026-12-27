@@ -2,6 +2,7 @@ import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
 import type { HazirBesin } from '../araclar/besinler/besinler'
 import { hareketKopyala } from './antrenmanKaydi'
 import { gunYaz, gununuBul } from './gun'
+import { kaloriAcigiMi } from './kaloriAcigi'
 import { adAnahtari, type ProgramSablonu } from './program'
 
 export type Birim = 'g' | 'ml'
@@ -273,13 +274,20 @@ export interface AdimHedefi {
   adim: number
 }
 
-/** Bir günün kendi hedefi ve elle konan işaretleri. Su işareti saklanmaz, içilenden hesaplanır. */
+/**
+ * Bir günün kendi hedefi ve elle konan işaretleri.
+ * Su ve kalori açığının işareti saklanmaz, içilenden ve yenenden hesaplanır.
+ */
 export interface GunHedefi {
   gun: string
   adimYapildi: boolean
   /** O güne seçilen hedef; seçilmediyse boş */
   metin: string
   yapildi: boolean
+  /** Günün hedefi kalori açığı mı? Öyleyse `yapildi` hep false kalır. */
+  kaloriAcigi: boolean
+  /** Kullanıcı o günkü öğünlerinin bittiğini söyledi; yalnızca kalori açığında kullanılır. */
+  ogunlerTamam: boolean
 }
 
 /** Bir hafta için seçilen, güne bağlı olmayan hedef: "Antrenman, 3 kez" */
@@ -315,7 +323,7 @@ interface FittingoSemasi extends DBSchema {
 
 // Tablo yapısı değişince bu sayı artırılır ve upgrade içine yeni bir adım eklenir.
 // Yayınlanmış adımlar değiştirilmez; telefondaki kayıtlar böyle korunur.
-export const SURUM = 17
+export const SURUM = 18
 
 /** Kullanıcının kendi eklediği besinin, hazır besinlerle ilgili alanları */
 export const KENDI_BESINI = { kaynakId: null, kategori: null, tahmini: false, duzeltildi: false }
@@ -338,6 +346,13 @@ export const antrenmaniTamamla = <T extends { hareketler: object[] }>(eski: T) =
 export const antrenmanaGunEkle = <T extends { baslangic: number }>(eski: T) => ({
   ...eski,
   gun: gunYaz(new Date(eski.baslangic)),
+})
+
+/** Kalori açığından önce kaydedilen hedef, adı ne olursa olsun elle işaretlenen hedef kalır. */
+export const gunHedefiniTamamla = <T extends object>(eski: T) => ({
+  kaloriAcigi: false,
+  ogunlerTamam: false,
+  ...eski,
 })
 
 let baglanti: Promise<IDBPDatabase<FittingoSemasi>> | undefined
@@ -423,6 +438,13 @@ function veritabaniniAc() {
         let imlec = await islem.objectStore('antrenmanlar').openCursor()
         while (imlec) {
           await imlec.update(antrenmanaGunEkle(imlec.value))
+          imlec = await imlec.continue()
+        }
+      }
+      if (eskiSurum < 18) {
+        let imlec = await islem.objectStore('gunHedefleri').openCursor()
+        while (imlec) {
+          await imlec.update(gunHedefiniTamamla(imlec.value))
           imlec = await imlec.continue()
         }
       }
@@ -929,13 +951,20 @@ export async function gunHedefleriniGetir(): Promise<GunHedefi[]> {
 /** Yalnızca verilen alanları değiştirir. Hedefin yazısı değişirse yapıldı işareti kalkar. */
 export async function gunHedefiniDegistir(
   gun: string,
-  degisim: Partial<Omit<GunHedefi, 'gun'>>,
+  degisim: Partial<Omit<GunHedefi, 'gun' | 'kaloriAcigi'>>,
 ): Promise<void> {
   const db = await veritabaniniAc()
   const islem = db.transaction('gunHedefleri', 'readwrite')
-  const eski = (await islem.store.get(gun)) ?? { gun, adimYapildi: false, metin: '', yapildi: false }
+  const eski = (await islem.store.get(gun)) ??
+    gunHedefiniTamamla({ gun, adimYapildi: false, metin: '', yapildi: false })
   const yeni = { ...eski, ...degisim }
-  if (yeni.metin !== eski.metin || !yeni.metin) yeni.yapildi = false
+  if (degisim.metin !== undefined) yeni.kaloriAcigi = kaloriAcigiMi(yeni.metin)
+  if (yeni.metin !== eski.metin || yeni.kaloriAcigi !== eski.kaloriAcigi) {
+    yeni.yapildi = false
+    yeni.ogunlerTamam = false
+  }
+  if (!yeni.metin || yeni.kaloriAcigi) yeni.yapildi = false
+  if (!yeni.kaloriAcigi) yeni.ogunlerTamam = false
   if (yeni.metin || yeni.adimYapildi) await islem.store.put(yeni)
   else await islem.store.delete(gun)
   await islem.done
@@ -944,14 +973,34 @@ export async function gunHedefiniDegistir(
 /** Serinin hesaplandığı kayıtlar; hepsi aynı andaki haliyle okunur. */
 export async function seriKayitlariniGetir() {
   const db = await veritabaniniAc()
-  const islem = db.transaction(['adimHedefleri', 'suHedefleri', 'suKayitlari', 'gunHedefleri'])
-  const [adimHedefleri, suHedefleri, suKayitlari, gunHedefleri] = await Promise.all([
+  const islem = db.transaction([
+    'adimHedefleri',
+    'suHedefleri',
+    'suKayitlari',
+    'gunHedefleri',
+    'hedefler',
+    'ogunKayitlari',
+  ])
+  const [adimHedefleri, suHedefleri, suKayitlari, gunHedefleri, hedefler] = await Promise.all([
     islem.objectStore('adimHedefleri').getAll(),
     islem.objectStore('suHedefleri').getAll(),
     islem.objectStore('suKayitlari').getAll(),
     islem.objectStore('gunHedefleri').getAll(),
+    islem.objectStore('hedefler').getAll(),
   ])
-  return { adimHedefleri, suHedefleri, suKayitlari, gunHedefleri }
+  // Öğünler yalnızca kalori açığı değerlendirilen günler için gerekir.
+  const gunun = islem.objectStore('ogunKayitlari').index('gun')
+  const ogunKayitlari = await Promise.all(
+    gunHedefleri.filter((hedef) => hedef.ogunlerTamam).map(({ gun }) => gunun.getAll(gun)),
+  )
+  return {
+    adimHedefleri,
+    suHedefleri,
+    suKayitlari,
+    gunHedefleri,
+    hedefler,
+    ogunKayitlari: ogunKayitlari.flat(),
+  }
 }
 
 /** Bütün haftaların hedefleri; ilk eklenen başta. */

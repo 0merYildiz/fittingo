@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { FormAlti, useFormIslemi } from './FormAlti'
 import { gunEkle, gunTarihi } from './gun'
+import { Ikon } from './Ikon'
 import { aksamMi, kesinGunler, yariniKesinlestir } from './kesin'
+import { KALORI_ACIGI } from './kaloriAcigi'
 import { Pencere } from './Pencere'
 import { gunHedefiniDegistir } from './veritabani'
 
@@ -9,6 +11,7 @@ interface Ozellikler {
   gun: string
   bugun: string
   metin: string
+  kaloriAcigi: boolean
   /** Daha önce yazılanlar; dokununca hemen kaydedilir. */
   oneriler: string[]
   kapat: () => void
@@ -18,7 +21,7 @@ interface Ozellikler {
 const duzelt = (yazi: string) => yazi.trim().replace(/\s+/g, ' ')
 
 /** Bir günün değişen hedefini yazdırır. Kesinleşmiş hedefi değiştirmeden önce sorar. */
-export function GunHedefiFormu({ gun, bugun, metin, oneriler, kapat, degisti }: Ozellikler) {
+export function GunHedefiFormu({ gun, bugun, metin, kaloriAcigi, oneriler, kapat, degisti }: Ozellikler) {
   const [yazi, setYazi] = useState(metin)
   const [kesin] = useState(() => metin !== '' && kesinGunler().includes(gun))
   const islem = useFormIslemi()
@@ -58,8 +61,24 @@ export function GunHedefiFormu({ gun, bugun, metin, oneriler, kapat, degisti }: 
           <h1 id="gun-hedefi-basligi">{gunTarihi(gun, bugun)}</h1>
         </header>
         <div className="kaydirilan">
+          <section className="acik-secimi">
+            {!kaloriAcigi && (
+              <button
+                type="button"
+                className="ikincil"
+                disabled={islem.mesgul}
+                onClick={() => kaydet(KALORI_ACIGI)}
+              >
+                <Ikon ad="hedef" boyut={22} /> {KALORI_ACIGI}
+              </button>
+            )}
+            <p className="soluk">
+              {kaloriAcigi ? 'Bu günün hedefi kalori açığı. ' : ''}
+              Öğünlerin bitince Bugün ekranında değerlendirirsin.
+            </p>
+          </section>
           <div className="alan">
-            <label htmlFor="gun-hedefi">O günün hedefi</label>
+            <label htmlFor="gun-hedefi">{kaloriAcigi ? 'O günün hedefi' : 'Veya kendi hedefini yaz'}</label>
             <input
               id="gun-hedefi"
               value={yazi}

@@ -2839,6 +2839,55 @@ section.kesin-kart strong {
   font-size: 1.125rem;
 }
 
+/* Kalori açığı */
+.acik-secimi {
+  margin-bottom: 1.25rem;
+}
+
+.acik-secimi button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.acik-secimi p {
+  margin: 0.5rem 0 0;
+}
+
+.ogunler-tamam {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 1.25rem;
+  background: var(--kart);
+}
+
+div.ogunler-tamam {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.35rem 0.6rem 1rem;
+}
+
+.ogunler-tamam p {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+}
+
+.ogunler-tamam button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0 0.65rem;
+  background: none;
+  font-weight: 800;
+}
+
 /* Su */
 .su-ustu {
   display: flex;

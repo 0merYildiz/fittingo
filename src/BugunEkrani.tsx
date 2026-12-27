@@ -14,6 +14,7 @@ import { kesinGunler, yariniKesinlestir } from './kesin'
 import { KesinlestirmeKarti } from './KesinlestirmeKarti'
 import { sayiGoster } from './metin'
 import { OgunDuzenle, OgunEkle } from './OgunFormu'
+import { OGUNLER_TAMAM_KIMLIGI, OgunlerTamam } from './OgunlerTamam'
 import { OgunKarti } from './OgunKarti'
 import { OGUNLER, type OgunYeri } from './ogunKopyasi'
 import { BARDAK_ML } from './su'
@@ -36,7 +37,6 @@ import {
   suHedefiGetir,
   suKayitlariniGetir,
   type HaftaHedefi,
-  type Hedef,
   type OgunKaydi,
   type OgunTuru,
 } from './veritabani'
@@ -52,8 +52,6 @@ type AcikForm =
 
 interface Okunan extends GununHedefleri {
   gun: string
-  kayitlar: OgunKaydi[]
-  hedef: Hedef | null
   /** Yarına seçilen hedef; seçilmediyse boş */
   yarinMetni: string
   yarinKesin: boolean
@@ -190,6 +188,11 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
               surahiyiAc={() => setForm({ tur: 'su' })}
               hedefleriAc={() => setForm({ tur: 'hedefler' })}
               hedefSec={() => setForm({ tur: 'gun-hedefi', gun: bugun })}
+              acigaGit={() =>
+                document
+                  .getElementById(OGUNLER_TAMAM_KIMLIGI)
+                  ?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+              }
             />
           )}
           {gunluk && aksam && gun === bugun && (
@@ -247,6 +250,17 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
                 )}
               </Fragment>
             ))}
+          {gunluk?.gunHedefi?.kaloriAcigi && (
+            <OgunlerTamam
+              kayitlar={gunluk.kayitlar}
+              hedef={gunluk.hedef}
+              tamam={gunluk.gunHedefi.ogunlerTamam}
+              bugunMu={gun === bugun}
+              degistir={(ogunlerTamam) =>
+                void kaydet(() => gunHedefiniDegistir(gun, { ogunlerTamam }))
+              }
+            />
+          )}
         </div>
       </div>
 

@@ -18,11 +18,13 @@ interface Ozellikler {
   hedefleriAc: () => void
   /** Bugünün değişen hedefini yazdırır. */
   hedefSec: () => void
+  /** Kalori açığı elle işaretlenmez; dokununca öğünlerin altındaki düğmeye götürür. */
+  acigaGit: () => void
 }
 
 /** Bugün ekranında yan yana üç hedef: adım, su ve o güne seçilen hedef */
 export function HedefSeridi(ozellikler: Ozellikler) {
-  const { hedefler, seri, seriyiAc, bugunMu, isaretle, bardakEkle, surahiyiAc, hedefleriAc, hedefSec } = ozellikler
+  const { hedefler, seri, seriyiAc, bugunMu, isaretle, bardakEkle, surahiyiAc, hedefleriAc, hedefSec, acigaGit } = ozellikler
   const { adimHedefi, suHedefi, su, gunHedefi } = hedefler
   const tamam = tamamlananlar(hedefler)
   const tamamSayisi = Object.values(tamam).filter(Boolean).length
@@ -81,7 +83,10 @@ export function HedefSeridi(ozellikler: Ozellikler) {
           yazi={gunHedefi?.metin || null}
           yapildi={tamam.degisen}
           bugunMu={bugunMu}
-          isaretle={() => isaretle({ yapildi: !tamam.degisen })}
+          elle={!gunHedefi?.kaloriAcigi}
+          isaretle={() =>
+            gunHedefi?.kaloriAcigi ? acigaGit() : isaretle({ yapildi: !tamam.degisen })
+          }
           gir={hedefSec}
         />
       </div>
@@ -100,28 +105,36 @@ interface ElleHedefOzellikleri {
   yazi: string | null
   yapildi: boolean
   bugunMu: boolean
+  /** false: işaret hesaplanır, dokunmakla değişmez. */
+  elle?: boolean
   isaretle: () => void
   gir: () => void
 }
 
 /** Dokununca işaretlenen hedef. Girilmemişse dokununca hedef yazdırır. */
-function ElleHedef({ tur, ikon, ad, yazi, yapildi, bugunMu, isaretle, gir }: ElleHedefOzellikleri) {
+function ElleHedef({ tur, ikon, ad, yazi, yapildi, bugunMu, elle = true, isaretle, gir }: ElleHedefOzellikleri) {
   return (
     <div className={`hedef-kutusu ${tur}-hedef${yapildi ? ' tamam' : ''}`}>
       <button
         type="button"
         className="hedef-dugmesi"
-        aria-pressed={yazi ? yapildi : undefined}
+        aria-pressed={yazi && elle ? yapildi : undefined}
         disabled={!yazi && !bugunMu}
         onClick={yazi ? isaretle : gir}
       >
         <span className="hedef-ikonlari">
           {ikon}
-          {yazi && <span className="hedef-isareti">{yapildi && <Ikon ad="onay" boyut={18} />}</span>}
+          {yazi && elle && (
+            <span className="hedef-isareti">{yapildi && <Ikon ad="onay" boyut={18} />}</span>
+          )}
+          {!elle && yapildi && <Ikon ad="onay" boyut={20} />}
         </span>
         {/* Değişen hedefte yazının kendisi başlıktır. */}
         {tur === 'degisen' && yazi ? (
-          <strong className="hedef-metni">{yazi}</strong>
+          <>
+            <strong className="hedef-metni">{yazi}</strong>
+            {!elle && yapildi && <span className="gizli-yazi">, tamam</span>}
+          </>
         ) : (
           <>
             <strong>{ad}</strong>

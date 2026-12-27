@@ -49,10 +49,12 @@ test('her gün o gün geçerli olan hedefe göre sayılır', () => {
     ],
     suKayitlari: [su('2026-12-20', 3000), su('2026-12-22', 600), su('2026-12-22', 400), su('2026-12-23', 1000)],
     gunHedefleri: [
-      { gun: '2026-12-22', adimYapildi: true, metin: 'Koşu', yapildi: true },
-      { gun: '2026-12-23', adimYapildi: true, metin: 'Koşu', yapildi: false },
-      { gun: '2026-12-29', adimYapildi: false, metin: 'Yüzme', yapildi: false },
+      { gun: '2026-12-22', adimYapildi: true, metin: 'Koşu', yapildi: true, kaloriAcigi: false, ogunlerTamam: false },
+      { gun: '2026-12-23', adimYapildi: true, metin: 'Koşu', yapildi: false, kaloriAcigi: false, ogunlerTamam: false },
+      { gun: '2026-12-29', adimYapildi: false, metin: 'Yüzme', yapildi: false, kaloriAcigi: false, ogunlerTamam: false },
     ],
+    hedefler: [],
+    ogunKayitlari: [],
   })
   expect(Object.fromEntries(seviyeler)).toEqual({
     '2026-12-20': 0,
@@ -72,4 +74,24 @@ test('penceredeki yazı eksik hedef sayısını söyler', () => {
     ek: '1 hedef daha tamamla, serin başlasın.',
   })
   expect(seriYazisi(3, 5).ek).toBe('Alev bütünüyle yanıyor.')
+})
+
+test('kalori açığı, o gün geçerli olan kalori hedefiyle ve öbür hedefler gibi bir sayılır', () => {
+  const gunHedefi = (gun: string, ogunlerTamam: boolean) => ({
+    gun, adimYapildi: true, metin: 'Kalori açığı', yapildi: false, kaloriAcigi: true, ogunlerTamam,
+  })
+  const degerler = { protein: 0, karbonhidrat: 0, yag: 0 }
+  const ogun = (gun: string, kalori: number) => ({ gun, toplam: { kalori, ...degerler } })
+  const seviyeler = gunSeviyeleri({
+    adimHedefleri: [{ baslangic: '2026-12-01', adim: 6500 }],
+    suHedefleri: [],
+    suKayitlari: [],
+    gunHedefleri: [gunHedefi('2026-12-21', true), gunHedefi('2026-12-22', true), gunHedefi('2026-12-23', false), gunHedefi('2026-12-24', true)],
+    hedefler: [
+      { baslangic: '2026-12-01', kalori: 2000, ...degerler },
+      { baslangic: '2026-12-22', kalori: 3000, ...degerler },
+    ],
+    ogunKayitlari: [ogun('2026-12-21', 1900), ogun('2026-12-22', 1900)] as never,
+  })
+  expect([...seviyeler.values()]).toEqual([2, 1, 1, 1])
 })

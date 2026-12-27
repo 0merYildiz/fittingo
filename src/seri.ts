@@ -1,6 +1,6 @@
 import { gunEkle } from './gun'
 import { tamamlananlar } from './hedefler'
-import type { AdimHedefi, GunHedefi, SuHedefi, SuKaydi } from './veritabani'
+import type { AdimHedefi, GunHedefi, Hedef, OgunKaydi, SuHedefi, SuKaydi } from './veritabani'
 
 /** Bir günün seriye eklenmesi için tamamlanması gereken hedef sayısı */
 const SERI_SINIRI = 2
@@ -10,6 +10,10 @@ export interface SeriKayitlari {
   suHedefleri: SuHedefi[]
   suKayitlari: SuKaydi[]
   gunHedefleri: GunHedefi[]
+  /** Günlük kalori hedefleri */
+  hedefler: Hedef[]
+  /** Öğünleri tamam denen günlerin kayıtları */
+  ogunKayitlari: OgunKaydi[]
 }
 
 /** O gün geçerli olan hedef: o gün veya öncesinde başlayanların en yenisi */
@@ -21,14 +25,20 @@ function gecerliHedef<T extends { baslangic: string }>(hedefler: T[], gun: strin
   return sonuc
 }
 
+function gunlereAyir<T extends { gun: string }>(kayitlar: T[]): Map<string, T[]> {
+  const gunler = new Map<string, T[]>()
+  for (const kayit of kayitlar) {
+    const gunun = gunler.get(kayit.gun)
+    if (gunun) gunun.push(kayit)
+    else gunler.set(kayit.gun, [kayit])
+  }
+  return gunler
+}
+
 /** Her günün kaç hedefinin tamamlandığı. Listede olmayan günde hiçbiri tamam değildir. */
 export function gunSeviyeleri(kayitlar: SeriKayitlari): Map<string, number> {
-  const su = new Map<string, SuKaydi[]>()
-  for (const kayit of kayitlar.suKayitlari) {
-    const gunun = su.get(kayit.gun)
-    if (gunun) gunun.push(kayit)
-    else su.set(kayit.gun, [kayit])
-  }
+  const su = gunlereAyir(kayitlar.suKayitlari)
+  const ogunler = gunlereAyir(kayitlar.ogunKayitlari)
   const gunHedefleri = new Map(kayitlar.gunHedefleri.map((hedef) => [hedef.gun, hedef]))
   const sonuc = new Map<string, number>()
   for (const gun of new Set([...su.keys(), ...gunHedefleri.keys()])) {
@@ -37,6 +47,8 @@ export function gunSeviyeleri(kayitlar: SeriKayitlari): Map<string, number> {
       suHedefi: gecerliHedef(kayitlar.suHedefleri, gun),
       su: su.get(gun) ?? [],
       gunHedefi: gunHedefleri.get(gun) ?? null,
+      kayitlar: ogunler.get(gun) ?? [],
+      hedef: gecerliHedef(kayitlar.hedefler, gun),
     })
     sonuc.set(gun, Object.values(tamam).filter(Boolean).length)
   }
