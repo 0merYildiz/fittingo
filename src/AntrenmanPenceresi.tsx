@@ -20,7 +20,7 @@ import { AntrenmanNotu } from './AntrenmanNotu'
 import { AntrenmanTuruSecimi } from './AntrenmanTuruSecimi'
 import { FormAlti, useFormIslemi } from './FormAlti'
 import { BosListe } from './BosListe'
-import { gunTarihi, gunYaz, tarihVeSaat } from './gun'
+import { bugunuBul, gunTarihi, tarihVeSaat } from './gun'
 import { HareketSecimi } from './HareketSecimi'
 import { Pencere, Soru } from './Pencere'
 import {
@@ -103,7 +103,7 @@ export function AntrenmanPenceresi({
               {antrenman.ad}
             </h1>
             <p className="soluk antrenman-zamani">
-              {tarihVeSaat(antrenman.baslangic, gunYaz(new Date()))}
+              {tarihVeSaat(antrenman.gun, antrenman.baslangic, bugunuBul())}
               {antrenman.bitis !== null && `, ${sureYazisi(antrenman.bitis - antrenman.baslangic)}`}
             </p>
           </header>
@@ -322,7 +322,7 @@ function HareketKarti({ hareket, gecen, mesgul, setSec, cikar, ekle }: KartOzell
         {gecen ? (
           <>
             <span className="soluk">
-              Geçen sefer, {gunTarihi(gunYaz(new Date(gecen.baslangic)), gunYaz(new Date()))}
+              Geçen sefer, {gunTarihi(gecen.gun, bugunuBul())}
             </span>
             <span>{setlerYazisi(gecen.setler)}</span>
           </>

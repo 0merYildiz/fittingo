@@ -18,6 +18,7 @@ const tamamla = (v: { sablonlar: object[]; antrenmanlar?: { hareketler: object[]
   sablonlar: v.sablonlar.map((sablon) => ({ ...sablon, ...SABLON })),
   antrenmanlar: (v.antrenmanlar ?? []).map((antrenman) => ({
     ...antrenman,
+    gun: '1970-01-01',
     tur: null,
     not: '',
     hareketler: antrenman.hareketler.map((hareket) => ({ ...hareket, hedef: '' })),
@@ -781,10 +782,11 @@ test('on ikinci sürümdeki bütün kayıtlar aynen korunur, vücut ölçüsü e
   eski.close()
 
   const vt = await import('./veritabani')
-  expect(await vt.tumVerileriGetir()).toEqual({ ...veriler, ...VUCUTSUZ })
+  const antrenmanlar = veriler.antrenmanlar.map((kayit) => ({ ...kayit, gun: '1970-01-01' }))
+  expect(await vt.tumVerileriGetir()).toEqual({ ...veriler, ...VUCUTSUZ, antrenmanlar })
   const olcu = { gun: '2026-12-27', kilo: 70, bel: null }
   await vt.vucutOlcusuKaydet(olcu)
-  expect(await vt.tumVerileriGetir()).toEqual({ ...veriler, ...VUCUTSUZ, vucutOlculeri: [olcu] })
+  expect(await vt.tumVerileriGetir()).toEqual({ ...veriler, ...VUCUTSUZ, antrenmanlar, vucutOlculeri: [olcu] })
 })
 
 test('günde tek ölçü kalır; günü değişen ölçü taşınır, silme yalnızca seçileni etkiler', async () => {
@@ -1012,4 +1014,80 @@ test('haftalık işaretler art arda dokununca kaybolmaz, son konan geri alınır
   expect(await oku(gelecek!.id)).toEqual(gelecek)
   await vt.haftaHedefiSil(bu!.id)
   expect(await vt.haftaHedefleriniGetir()).toEqual([gelecek])
+})
+
+test('on altıncı sürümdeki antrenmanlar takvimde göründükleri günde kalır, başka hiçbir şey değişmez', async () => {
+  const TABLOLAR = {
+    baslangic: ['hedefler', 'suHedefleri', 'adimHedefleri'],
+    gun: ['vucutOlculeri', 'gunHedefleri'],
+    kaynakId: ['gelenHazirBesinler'],
+    kimlik: ['vucutBilgileri'],
+    id: ['besinler', 'tarifler', 'hareketler', 'sablonlar', 'antrenmanlar', 'haftaHedefleri'],
+  }
+  const eski = await openDB('fittingo', 16, {
+    upgrade(db) {
+      for (const [keyPath, adlar] of Object.entries(TABLOLAR)) {
+        for (const ad of adlar) db.createObjectStore(ad, { keyPath })
+      }
+      for (const ad of ['ogunKayitlari', 'aktiviteler', 'suKayitlari']) {
+        db.createObjectStore(ad, { keyPath: 'id' }).createIndex('gun', 'gun')
+      }
+    },
+  })
+  const antrenman = (id: string, an: Date, bitti: boolean) => ({
+    id,
+    ad: 'Ev',
+    tur: null,
+    not: '',
+    baslangic: an.getTime(),
+    bitis: bitti ? an.getTime() + 1000 : null,
+    hareketler: [{ hareketId: 'h', ad: 'Şınav', tur: 'vucut', hedef: '', setler: [{ agirlik: null, tekrar: 9, zaman: an.getTime() }] }],
+  })
+  const degerler = { kalori: 370, protein: 13, karbonhidrat: 59, yag: 7 }
+  // Saatleri gece yarısından sonra, günleri takvim günü: hiçbiri kaymamalı.
+  const gece = new Date(2026, 11, 26, 0, 30).getTime()
+  const veriler = {
+    besinler: [{ ...yulaf, ...KENDI, id: 'a', favori: true }],
+    gelenHazirBesinler: [],
+    tarifler: [],
+    ogunKayitlari: [{ id: 'o', gun: '2026-12-26', ogun: 'ara', besinId: 'a', eklenme: gece, kopya: { ad: 'Yulaf', birim: 'g', degerler, porsiyon: null }, miktar: { tur: 'birim', sayi: 100 }, toplam: degerler }],
+    hedefler: [{ baslangic: '2026-12-24', ...degerler }],
+    hareketler: [{ id: 'h', ad: 'Şınav', tur: 'vucut' }],
+    sablonlar: [],
+    antrenmanlar: [
+      antrenman('1', new Date(2026, 11, 24, 18, 0), true),
+      antrenman('2', new Date(2026, 11, 26, 0, 30), true),
+      antrenman('3', new Date(2026, 11, 27, 3, 59), false),
+    ],
+    aktiviteler: [{ id: 'k', gun: '2026-12-26', eklenme: gece, tur: 'dinlenme', not: '' }],
+    vucutOlculeri: [{ gun: '2026-12-26', kilo: 70.4, bel: null }],
+    vucutBilgileri: [{ kimlik: 'ben', boy: 170, hedefKilo: 65 }],
+    suKayitlari: [{ id: 's', gun: '2026-12-26', ml: 200, eklenme: gece }],
+    suHedefleri: [{ baslangic: '2026-12-26', ml: 1500 }],
+    adimHedefleri: [{ baslangic: '2026-12-26', adim: 6500 }],
+    gunHedefleri: [{ gun: '2026-12-26', adimYapildi: true, metin: 'Koşu', yapildi: true }],
+    haftaHedefleri: [{ id: 'w', hafta: '2026-12-21', ad: 'Antrenman', kez: 3, isaretler: ['2026-12-26'], eklenme: gece }],
+  }
+  for (const [tablo, kayitlar] of Object.entries(veriler)) {
+    for (const kayit of kayitlar) await eski.add(tablo, kayit)
+  }
+  eski.close()
+
+  const vt = await import('./veritabani')
+  const gunler = ['2026-12-24', '2026-12-26', '2026-12-27']
+  expect(await vt.tumVerileriGetir()).toEqual({
+    ...veriler,
+    antrenmanlar: veriler.antrenmanlar.map((kayit, i) => ({ ...kayit, gun: gunler[i] })),
+  })
+})
+
+test('gece yarısından sonra başlatılan antrenman önceki güne yazılır, saati aynı kalır', async () => {
+  const vt = await import('./veritabani')
+  const an = new Date(2027, 0, 1, 0, 30)
+  vi.useFakeTimers({ now: an, toFake: ['Date'] })
+  try {
+    expect(await vt.antrenmanBaslat('Ev', [])).toMatchObject({ gun: '2026-12-31', baslangic: an.getTime() })
+  } finally {
+    vi.useRealTimers()
+  }
 })

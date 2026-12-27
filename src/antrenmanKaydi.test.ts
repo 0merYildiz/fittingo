@@ -15,6 +15,7 @@ import {
   setYazisi,
   sureYazisi,
 } from './antrenmanKaydi'
+import { gunEkle } from './gun'
 import type { Antrenman, Hareket } from './veritabani'
 
 const bench: Hareket = { id: 'b', ad: 'Bench press', tur: 'agirlikli' }
@@ -27,6 +28,7 @@ const bos: Antrenman = {
   ad: 'İtiş günü',
   tur: 'itis',
   not: 'Isınma',
+  gun: '2026-12-27',
   baslangic,
   bitis: null,
   hareketler: [bench, sinav].map(hareketKopyala),
@@ -94,6 +96,7 @@ const eski = (gunOnce: number, agirlik: number, ad = 'İtiş günü'): Antrenman
   ...setEkle(bos, 'b', set(agirlik, 8, 0)),
   id: `eski-${gunOnce}`,
   ad,
+  gun: gunEkle('2026-12-27', -gunOnce),
   baslangic: baslangic - gunOnce * GUN,
   bitis: baslangic - gunOnce * GUN + 50 * DAKIKA,
 })
@@ -101,6 +104,7 @@ const eski = (gunOnce: number, agirlik: number, ad = 'İtiş günü'): Antrenman
 test('geçen sefer, listenin sırasına ve şablona bakmadan en yakın önceki antrenmandır', () => {
   const liste = [eski(9, 55), eski(2, 65, 'Başka şablon'), dolu, eski(5, 60)]
   expect(gecenSefer('b', dolu, liste)).toEqual({
+    gun: '2026-12-25',
     baslangic: baslangic - 2 * GUN,
     setler: [set(65, 8, 0)],
   })

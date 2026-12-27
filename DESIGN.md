@@ -146,7 +146,7 @@ Seçilen tasarım: **Şerit**. Bugün'de makroların altında yan yana üç hede
 
 - Adım (`--kat-ekmek`) ve günün hedefi (`--kat-yag`) dokununca işaretlenir ve renklenir.
 - Su kutusu `--su` rengiyle alttan dolar; dokununca sürahi açılır, + düğmesi bardak ekler. Hedefe ulaşınca kendiliğinden tamam olur.
-- 22.00'den sonra şeridin altında `--kat-yag` renginde, yarının hedefini onaylatan kart çıkar; onaylanınca tek satıra iner.
+- 22.00'den 04.00'e kadar şeridin altında `--kat-yag` renginde, yarının hedefini onaylatan kart çıkar; onaylanınca tek satıra iner.
 - Haftalık hedefler şeridin altında tek satırdır; her dokunuş bir bölme doldurur, tamamlanan satır `--kat-bakla` rengini alır. Hedef yoksa bölüm görünmez.
 - Seri, "Hedefler" başlığının yanında alevle görünür: üç kat, her hedef bir katı yakar (`--kahvalti`, `--ogle`). Yanmayan kat `--kenar` renginde çizgidir. Dokununca Seri penceresi açılır.
 - Geçmiş günün işareti değişir, hedefi değişmez. Yapılmayan hedef uyarı rengiyle gösterilmez.

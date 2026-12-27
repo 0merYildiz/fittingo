@@ -1,6 +1,7 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
 import type { HazirBesin } from '../araclar/besinler/besinler'
 import { hareketKopyala } from './antrenmanKaydi'
+import { gunYaz, gununuBul } from './gun'
 import { adAnahtari, type ProgramSablonu } from './program'
 
 export type Birim = 'g' | 'ml'
@@ -161,6 +162,8 @@ export interface Antrenman {
   ad: string
   tur: AntrenmanTuru | null
   not: string
+  /** Ait olduğu gün; gece yarısından sonra başlayan antrenmanda önceki gün */
+  gun: string
   baslangic: number
   /** null: sürüyor. Aynı anda en çok bir antrenman sürebilir. */
   bitis: number | null
@@ -312,7 +315,7 @@ interface FittingoSemasi extends DBSchema {
 
 // Tablo yapısı değişince bu sayı artırılır ve upgrade içine yeni bir adım eklenir.
 // Yayınlanmış adımlar değiştirilmez; telefondaki kayıtlar böyle korunur.
-export const SURUM = 16
+export const SURUM = 17
 
 /** Kullanıcının kendi eklediği besinin, hazır besinlerle ilgili alanları */
 export const KENDI_BESINI = { kaynakId: null, kategori: null, tahmini: false, duzeltildi: false }
@@ -329,6 +332,12 @@ export const antrenmaniTamamla = <T extends { hareketler: object[] }>(eski: T) =
   tur: null,
   not: '',
   hareketler: eski.hareketler.map((hareket) => ({ ...hareket, hedef: '' })),
+})
+
+/** Günü saklanmayan eski antrenman, o zaman göründüğü takvim gününde kalır. */
+export const antrenmanaGunEkle = <T extends { baslangic: number }>(eski: T) => ({
+  ...eski,
+  gun: gunYaz(new Date(eski.baslangic)),
 })
 
 let baglanti: Promise<IDBPDatabase<FittingoSemasi>> | undefined
@@ -410,6 +419,13 @@ function veritabaniniAc() {
         db.createObjectStore('gunHedefleri', { keyPath: 'gun' })
       }
       if (eskiSurum < 16) db.createObjectStore('haftaHedefleri', { keyPath: 'id' })
+      if (eskiSurum < 17) {
+        let imlec = await islem.objectStore('antrenmanlar').openCursor()
+        while (imlec) {
+          await imlec.update(antrenmanaGunEkle(imlec.value))
+          imlec = await imlec.continue()
+        }
+      }
     },
     // Uygulamanın yeni sürümü tabloları güncellemek isterse ona engel olma.
     blocking(_eski, _yeni, olay) {
@@ -722,12 +738,14 @@ export async function antrenmanBaslat(
   const islem = db.transaction('antrenmanlar', 'readwrite')
   const suren = (await islem.store.getAll()).some(({ bitis }) => bitis === null)
   if (suren) throw new Error('Süren antrenman var')
+  const an = new Date()
   const antrenman: Antrenman = {
     id: crypto.randomUUID(),
     ad,
     tur,
     not,
-    baslangic: Date.now(),
+    gun: gununuBul(an),
+    baslangic: an.getTime(),
     bitis: null,
     hareketler: hareketler.map((hareket) => ({
       ...hareketKopyala(hareket),

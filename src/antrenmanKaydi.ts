@@ -54,13 +54,13 @@ export function gecenSefer(
   hareketId: string,
   antrenman: Antrenman,
   antrenmanlar: Antrenman[],
-): { baslangic: number; setler: SetKaydi[] } | undefined {
-  let son: { baslangic: number; setler: SetKaydi[] } | undefined
-  for (const { id, baslangic, bitis, hareketler } of antrenmanlar) {
+): Pick<Antrenman, 'gun' | 'baslangic'> & { setler: SetKaydi[] } | undefined {
+  let son: ReturnType<typeof gecenSefer>
+  for (const { id, gun, baslangic, bitis, hareketler } of antrenmanlar) {
     if (id === antrenman.id || bitis === null || baslangic >= antrenman.baslangic) continue
     if (son && son.baslangic >= baslangic) continue
     const setler = hareketler.find((hareket) => hareket.hareketId === hareketId)?.setler
-    if (setler?.length) son = { baslangic, setler }
+    if (setler?.length) son = { gun, baslangic, setler }
   }
   return son
 }

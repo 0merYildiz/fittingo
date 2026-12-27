@@ -1,13 +1,13 @@
-import { gunEkle } from './gun'
+import { GUN_BASI, gunEkle } from './gun'
 
 const ANAHTAR = 'fittingo-kesin-gunler'
 const AKSAM_SAATI = 22
 
 type Depo = Pick<Storage, 'getItem' | 'setItem'>
 
-/** Yarının hedefi 22.00'den gece yarısına kadar kesinleştirilir. */
+/** Yarının hedefi 22.00'den, yeni günün başladığı 04.00'e kadar kesinleştirilir. */
 export function aksamMi(an: Date): boolean {
-  return an.getHours() >= AKSAM_SAATI
+  return an.getHours() >= AKSAM_SAATI || an.getHours() < GUN_BASI
 }
 
 /** Hedefi kesinleştirilmiş günler. Okunamazsa hiçbiri kesin sayılmaz. */

@@ -1,5 +1,5 @@
 import { AKTIVITE_ADLARI } from './aktivite'
-import { gunEkle, gunOku, gunTarihi, gunYaz, haftaGunuSirasi } from './gun'
+import { gunEkle, gunOku, gunTarihi, haftaGunuSirasi } from './gun'
 import { degerleriTopla } from './hesap'
 import { kaloriGoster } from './metin'
 import type { Aktivite, AktiviteTuru, Antrenman, Hedef, OgunKaydi } from './veritabani'
@@ -71,7 +71,7 @@ export function gunuOzetle(gun: string, kayitlar: TakvimKayitlari): GunOzeti {
         .filter((aktivite) => aktivite.gun === gun)
         .map((aktivite) => ({ tur: aktivite.tur, zaman: aktivite.eklenme, aktivite })),
       ...antrenmanlar
-        .filter(({ baslangic, bitis }) => bitis !== null && gunYaz(new Date(baslangic)) === gun)
+        .filter((antrenman) => antrenman.bitis !== null && antrenman.gun === gun)
         .map((antrenman) => ({
           tur: 'antrenman' as const,
           zaman: antrenman.baslangic,

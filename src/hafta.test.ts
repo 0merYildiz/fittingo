@@ -12,6 +12,7 @@ import {
   type TakvimKayitlari,
 } from './hafta'
 import { haftaGunuSirasi } from './gun'
+import { gununuBul } from './gun'
 import type { Aktivite, Antrenman, OgunKaydi } from './veritabani'
 
 const uclar = (gun: string) => {
@@ -69,6 +70,7 @@ const antrenman = (baslangic: Date, bitti: boolean): Antrenman => ({
   ad: 'İtiş günü',
   tur: null,
   not: '',
+  gun: gununuBul(baslangic),
   baslangic: baslangic.getTime(),
   bitis: bitti ? baslangic.getTime() + 3_600_000 : null,
   hareketler: [],
@@ -116,6 +118,12 @@ test('hafta toplamı sporları ve dinlenmeyi sayar, her günün kalori farkı ke
     null,
   ])
   expect(gunleriTopla(gunler)).toEqual({ aktivite: 1, dinlenme: 1 })
+})
+
+test('gece yarısından sonra başlayan antrenman önceki günde görünür', () => {
+  const kayitlar = { ...bos, antrenmanlar: [antrenman(new Date(2026, 10, 1, 0, 30), true)] }
+  expect(gunuOzetle('2026-10-31', kayitlar).kayitlar).toHaveLength(1)
+  expect(gunuOzetle('2026-11-01', kayitlar).kayitlar).toHaveLength(0)
 })
 
 test('biten antrenman başladığı günde görünür, süren görünmez; sıra zamana göredir', () => {

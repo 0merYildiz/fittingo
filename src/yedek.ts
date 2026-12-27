@@ -2,6 +2,7 @@ import { ANTRENMAN_TURLERI } from './antrenman'
 import { gunYaz, haftaGunuSirasi } from './gun'
 import { SPORLAR, sporMu } from './sporlar'
 import {
+  antrenmanaGunEkle,
   antrenmaniTamamla,
   KENDI_BESINI,
   sablonuTamamla,
@@ -160,6 +161,7 @@ const antrenmanMi = (x: unknown) =>
   yaziMi(x.ad) &&
   antrenmanTuruMu(x.tur) &&
   typeof x.not === 'string' &&
+  gunMu(x.gun) &&
   sayiMi(x.baslangic) &&
   (x.bitis === null || (sayiMi(x.bitis) && x.bitis >= x.baslangic)) &&
   tabloMu(x.hareketler, antrenmanHareketiMi, 'hareketId')
@@ -282,6 +284,11 @@ function bugunkuYapiyaCevir(veriler: unknown, surum: unknown): unknown {
           : x,
       )
     }
+  }
+  if (surum < 17 && Array.isArray(antrenmanlar)) {
+    antrenmanlar = antrenmanlar.map((x) =>
+      nesneMi(x) && sayiMi(x.baslangic) ? antrenmanaGunEkle(x as { baslangic: number }) : x,
+    )
   }
   const vucut = surum < 13 ? { vucutOlculeri: [], vucutBilgileri: [] } : {}
   const su = surum < 14 ? { suKayitlari: [], suHedefleri: [] } : {}

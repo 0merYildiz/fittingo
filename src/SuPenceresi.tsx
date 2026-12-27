@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { gunTarihi, gunYaz } from './gun'
+import { gunTarihi, gununuBul, gunYaz } from './gun'
 import { Ikon } from './Ikon'
 import { sayiYaz } from './metin'
 import { Pencere, Soru } from './Pencere'
@@ -87,7 +87,8 @@ export function SuPenceresi({ gun, bugun, kayitlar, hedefMl, degisti, kapat }: O
   }
 
   const saat = ({ eklenme }: SuKaydi) =>
-    gunYaz(new Date(eklenme)) === gun
+    // Takvim günü, gün 04.00'te başlamadan önce eklenmiş gece kayıtları içindir.
+    [gununuBul(new Date(eklenme)), gunYaz(new Date(eklenme))].includes(gun)
       ? new Date(eklenme).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })
       : 'Sonradan eklendi'
 

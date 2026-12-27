@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { gunYaz } from './gun'
+import { bugunuBul } from './gun'
 import { HedefFormu } from './HedefFormu'
 import { Ikon } from './Ikon'
 import { kaloriGoster, sayiGoster } from './metin'
@@ -25,7 +25,7 @@ export function DigerEkrani({
 
   async function yenile() {
     try {
-      setHedef(await hedefGetir(gunYaz(new Date())))
+      setHedef(await hedefGetir(bugunuBul()))
       setHata('')
     } catch {
       setHata('Hedef okunamadı. Uygulamayı kapatıp yeniden aç.')

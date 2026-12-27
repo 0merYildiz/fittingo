@@ -5,7 +5,7 @@ import { AntrenmanNotu } from './AntrenmanNotu'
 import { AntrenmanPenceresi } from './AntrenmanPenceresi'
 import { AramaKutusu } from './BesinListesi'
 import { BosListe } from './BosListe'
-import { gunTarihi, gunYaz, tarihVeSaat } from './gun'
+import { bugunuBul, gunTarihi, tarihVeSaat } from './gun'
 import { HareketFormu } from './HareketFormu'
 import { HareketListesi } from './HareketListesi'
 import { Ikon } from './Ikon'
@@ -216,7 +216,7 @@ export function DevamEt({ suren, ac }: { suren: Antrenman; ac: () => void }) {
       <span>
         <strong>Devam et: {suren.ad}</strong>
         <span>
-          {tarihVeSaat(suren.baslangic, gunYaz(new Date()))}, {setSayisi(suren)} set
+          {tarihVeSaat(suren.gun, suren.baslangic, bugunuBul())}, {setSayisi(suren)} set
         </span>
       </span>
       <Ikon ad="sag" />
@@ -335,7 +335,7 @@ interface GecmisOzellikleri {
 
 function Gecmis({ antrenmanlar, sec }: GecmisOzellikleri) {
   if (antrenmanlar.length === 0) return <BosListe ikon="bugun" yazi="Henüz bitmiş antrenman yok." />
-  const bugun = gunYaz(new Date())
+  const bugun = bugunuBul()
   return (
     <ul>
       {antrenmanlar.map((antrenman) => (
@@ -343,7 +343,7 @@ function Gecmis({ antrenmanlar, sec }: GecmisOzellikleri) {
           <button type="button" className="besin" onClick={() => sec(antrenman)}>
             <span className="besin-adi">{antrenman.ad}</span>
             <span className="soluk">
-              {gunTarihi(gunYaz(new Date(antrenman.baslangic)), bugun)},{' '}
+              {gunTarihi(antrenman.gun, bugun)},{' '}
               {sureYazisi(antrenman.bitis! - antrenman.baslangic)}, {setSayisi(antrenman)} set
             </span>
           </button>

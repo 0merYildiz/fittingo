@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { gunYaz } from './gun'
+import { bugunuBul } from './gun'
 import { hedefiDenetle, hedefTaslagiOlustur, type HedefAlani, type HedefHatalari } from './hedef'
 import { Pencere, Soru } from './Pencere'
 import { hedefKaydet, type Hedef } from './veritabani'
@@ -49,7 +49,7 @@ export function HedefFormu({ hedef, kapat, degisti }: Ozellikler) {
     setGenelHata('')
     setMesgul(true)
     try {
-      await hedefKaydet({ ...sonuc.degerler, baslangic: gunYaz(new Date()) })
+      await hedefKaydet({ ...sonuc.degerler, baslangic: bugunuBul() })
       degisti()
     } catch {
       setGenelHata('Kaydedilemedi. Yeniden dene.')

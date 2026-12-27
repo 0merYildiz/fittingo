@@ -25,7 +25,7 @@ Tek kişinin iPhone'da kullanacağı, internetsiz çalışan spor ve beslenme ta
 | Değişen hedefler | Her hafta yeniden seçilir, plan kendiliğinden tekrarlanmaz; her günün hedefi bir önceki akşam 22.00'den sonra gözden geçirilip kesinleştirilir. Kesinleşen hedef sorularak değiştirilebilir. Kesinlik bilgisi telefonda ayrı durur, yedeğe girmez |
 | Su | Bardak bardak eklenir; dolu bardak büyük sürahiye dökülür, toplam litre sürahide birikir. Bardak 200 ml'dir; miktar elle de yazılabilir |
 | Haftalık hedef | "Haftada 3 antrenman" gibi güne bağlı olmayan hedef. Her hafta yeniden seçilir, seriyi etkilemez |
-| Antrenman ve kalori hedefi | Kullanıcı kendisi girer ve işaretler, kayıttan kendiliğinden işaretlenmez |
+| Antrenman ve kalori hedefi | Kullanıcı kendisi girer ve işaretler, kayıttan kendiliğinden işaretlenmez. G3 ile tek istisna gelir: "Kalori açığı", kullanıcı öğünlerinin bittiğini söyleyince değerlendirilir |
 | Seri | 3 hedefin 2'si yapılınca sürer, 3'ü yapılınca ateş işareti çıkar; 1 veya 0 seriyi bozar |
 | Görünüm | "Dolan gün" tasarımı, koyu ve açık tema; kuralları `DESIGN.md`'de |
 | Grafik | Yalnızca vücut ölçülerinde; süresi 1 haftadan tüm zamanlara kadar seçilir |
@@ -43,7 +43,7 @@ Bunlar sorulmadı; yanlış olan varsa ilgili adımdan önce değiştirilir.
 - Ağırlık birimi kg'dir. Ondalık sayı hem virgülle hem noktayla yazılabilir.
 - Kalori etiketten veya kaynaktan alınır, makrolardan hesaplanmaz. 4P+4K+9Y yalnızca hata yakalamak için karşılaştırılır.
 - Hesaplar yuvarlanmadan yapılır, yalnızca ekranda yuvarlanır.
-- Gün, telefonun saatine göre gece yarısı değişir.
+- Gün, telefonun saatine göre 04.00'te başlar; 00.00-03.59 arasındaki kayıt önceki güne yazılır (`src/gun.ts`). Kaydın gerçek saati aynen saklanır. Yedek dosyasının adı takvim tarihini taşır.
 - Günde tek kilo kaydı tutulur; ikincisi öncekinin yerine geçer.
 - Dambılda tek dambılın ağırlığı yazılır.
 - "Geçen sefer", o hareketin bulunduğu son bitmiş antrenmandır.
@@ -72,7 +72,7 @@ Her satır IndexedDB'de bir tablodur. Her kaydın bir `id`'si vardır. Günler `
 | `hedefler` | başlangıç günü, kalori, protein, karbonhidrat, yağ |
 | `hareketler` | ad, tür (ağırlıklı / vücut ağırlığı) |
 | `sablonlar` | ad, sıralı hareketler |
-| `antrenmanlar` | başlangıç, bitiş, hareketler (adın kopyası) ve setler (tekrar, ağırlık) |
+| `antrenmanlar` | ait olduğu gün, başlangıç, bitiş, hareketler (adın kopyası) ve setler (tekrar, ağırlık) |
 | `aktiviteler` | gün, tür, not ve türün alanları: koşu (süre, km), halı saha (skor, gol, asist, isteğe bağlı süre), yürüyüş (süre, isteğe bağlı km), dinlenme, özel (ad, süre); öbür sporlar (süre, `olculer`, çeşit). Hangi sporda ne girildiği `src/sporlar.ts`'te yazar. Süre saniyedir; tempo ve hız saklanmaz, hesaplanır |
 
 Henüz olmayan, ilgili parçada kesinleşecek alanlar:
@@ -183,11 +183,38 @@ Kurallar:
 |---|---|---|
 | 6.1a (tamam) | Su: bardakla veya yazarak ekleme, sürahi, litre hedefi | Toplam doğru, geçmiş günün hedefi değişmez |
 | 6.1b (tamam) | Günde 3 hedef: adım, su, haftalık plandan gelen değişen hedef; işaretleme | Geçmiş günün hedefi sonradan değişmez |
-| 6.1c (yayında, iPhone denemesi bekliyor) | 22.00'den sonra yarının hedefini kesinleştirme kartı | Kesinleştirilmeyen günde haftalık planda seçilen hedef geçerli |
-| 6.2 (V, yayında, iPhone denemesi bekliyor) | Haftalık hedef: haftada en çok 3, ad ve kaç kez; elle işaretlenir | Hafta sınırları testli; biten haftaya yeni hedef eklenmez |
-| 6.3a | Seri ve alev: Bugün'de gün sayısı, Seri penceresi (yayında, iPhone denemesi bekliyor) | 2-3 hedef sürdürür, 1-0 bozar; bugün bitmeden bozulmaz; mevcut kayıtlardan hesaplanır, ayrıca saklanmaz. Ayrı dinlenme veya hafif gün yok: hedefe "Dinlenme" yazılır |
+| 6.1c (tamam) | 22.00'den sonra yarının hedefini kesinleştirme kartı | Kesinleştirilmeyen günde haftalık planda seçilen hedef geçerli |
+| 6.2 (V, tamam) | Haftalık hedef: haftada en çok 3, ad ve kaç kez; elle işaretlenir | Hafta sınırları testli; biten haftaya yeni hedef eklenmez |
+| 6.3a (tamam) | Seri ve alev: Bugün'de gün sayısı, Seri penceresi | 2-3 hedef sürdürür, 1-0 bozar; bugün bitmeden bozulmaz; mevcut kayıtlardan hesaplanır, ayrıca saklanmaz. Ayrı dinlenme veya hafif gün yok: hedefe "Dinlenme" yazılır |
 | 6.3b | Spor takviminde üç hedefli günlere alev | Haftalık ve aylık görünümde doğru günlerde çıkar |
 | 6.4 | Haftalık özet | Sayılar kayıtlarla tutar |
+
+### G. Geliştirmeler
+
+Sırası: önce G0-G6, sonra 6.3b, 6.4 ve 7. Her parça ayrı anlatılır, onaylanır ve iPhone'da denenir; büyük olan kendi içinde küçük parçalara bölünür.
+
+**Dokunulmayacaklar:** Seri kuralları, besin araması ve adım girişi olduğu gibi kalır. Geçmiş güne yeni hedef girme de eklenmez.
+
+| Parça | İş | Bitti sayılması için |
+|---|---|---|
+| G0 (tamam) | 22.00 kartı, haftalık hedefler, seri ve yedekten geri yüklemenin iPhone'da denenmesi | Kullanıcı sonucu yazar; sonuç gelmeden G1'e geçilmez |
+| G1 (V, yayında, iPhone denemesi bekliyor) | Gün 04.00'te başlar. 00.00-03.59 arasındaki kayıt önceki güne yazılır; öğün, su, adım, spor, hedefler, seri ve takvim tek gün hesabını kullanır. 22.00 kartı 04.00'e kadar görünür, "yarın" bu hesaba göredir | 23.59, 00.30, 03.59, 04.00, ay ve yıl sonu testli; elle seçilen geçmiş gün değişmez; eski kayıtların tarihi değişmez |
+| G2 | Hızlı öğün girişi. Besin eklerken üstte son yenenler, son kullanılan miktarla. Bir öğünü başka günden kopyalama; eklemeden önce besin çıkarma ve miktar değiştirme; geri al | Kopya, eski kayıttaki besin değerlerini kullanır; geri al yalnızca kopyayla eklenenleri siler |
+| G3 | Değişen hedef seçeneklerine "Kalori açığı". "Bugünkü öğünlerim tamam" düğmesine basınca değerlendirilir: toplam, kalori hedefinin %85-105'i arasındaysa tamam. Günde yine üç hedef olur | Sınırlar testli; kayıtsız gün tamam sayılmaz; hedef açığı zaten içerir, yakılan kalori eklenmez; az yemek ödüllendirilmez, dil suçlamaz; seri hesabı değişmez |
+| G4 | Antrenman: ayarlanabilir set arası sayaç, kişisel rekor işareti, harekete ve antrenmana kısa not, geçen seferki not. Yarım antrenmana devam etme zaten var, yalnızca yeniden denenir | Sayaç bitiş saatinden hesaplanır, kilit açılınca doğrudur; rekor en yüksek ağırlık veya aynı ağırlıkta en çok tekrardır, ilk kayıt rekor değildir |
+| G5 | "Kalanıma ne sığar?": Bugün'de kalan kalori ve proteine göre favori, son yenen ve tariflerden en çok 5 öneri; tek dokunuşla ekleme | Alışılan porsiyonla hesaplanır, eklenince ne kalacağı yazar; kalan kalori yoksa öneri yerine sakin bir cümle çıkar |
+| G6 | Günün sözü: ilk açılışta tam ekran fotoğraf ve söz, sonra Bugün'de küçük kart; ayardan kapatılır. Söz ekleme, düzenleme, silme, favori; türler antrenman, dinlenme, ara sonrası dönüş, genel | Fotoğraf galeriden eklenir, küçültülür, yalnızca telefonda durur, yedeğe girer; söz günün durumuna göre seçilir. Başlangıçtaki 60 kısa, özgün, isimsiz söz önce kullanıcı onayına sunulur; gerçek kişiye doğrulanmamış söz yazılmaz |
+
+Bir parçanın kayıt yapısını değiştirip değiştirmeyeceği **(V)** kendi planında kesinleşir. Değiştiriyorsa yayından önce yedek hatırlatılır ve beklenir.
+
+Kodda bulunan durum:
+- **Yarım antrenman:** her set anında kaydedilir, "Devam et" düğmesi vardır.
+- **Notlar:** şablondan gelen "Isınma ve notlar" vardır; antrenmanda elle not yazılamaz. Geçen seferki setler görünür.
+- **Besin seçme:** favoriler üstte çıkar; son yenenler ve son miktar yoktur.
+- **Antrenmanın günü** eskiden saklanmazdı, başlangıç saatinden bulunurdu. G1 ile kayda yazılır; eski antrenmanlara o ana dek göründükleri takvim günü yazılır.
+- Kapalı ekranda sayaç uyarı veremez, bildirim kapsam dışıdır.
+
+**Sonraya not, şimdi yapılmaz:** Huawei Watch GT 4 adımlarını Apple Sağlık ve Kestirmeler üzerinden alma denemesi.
 
 ### 7. Son kontrol
 
@@ -199,6 +226,9 @@ Tahmin edilmeyecek; ilgili parçadan önce sorulacak.
 
 | Parça | Soru |
 |---|---|
+| G3 | "Öğünlerim tamam" dendikten sonra öğün eklenir veya silinirse sonuç kendiliğinden yenilensin mi? |
+| G4 | Vücut ağırlığı hareketinde rekor en çok tekrar mı olsun? |
+| G6 | Tek fotoğraf mı, birden çok mu? Çok fotoğraf yedek dosyasını büyütür |
 
 Yukarıdaki kararlar ilk düşüncedir; kullanıcı ilgili parçada değiştirebilir.
 

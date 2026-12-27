@@ -78,6 +78,7 @@ function ornek(): TumVeriler {
         ad: 'İtiş günü',
         tur: 'itis',
         not: 'Isınma: 5 dk',
+        gun: '1970-01-01',
         baslangic: 1000,
         bitis: 5000,
         hareketler: [
@@ -97,7 +98,7 @@ function ornek(): TumVeriler {
           },
         ],
       },
-      { id: 'a2', ad: 'Süren', tur: null, not: '', baslangic: 9000, bitis: null, hareketler: [] },
+      { id: 'a2', ad: 'Süren', tur: null, not: '', gun: '1970-01-01', baslangic: 9000, bitis: null, hareketler: [] },
     ],
     aktiviteler: [
       { id: 'k1', gun: '2026-12-24', eklenme: 1, tur: 'kosu', sure: 1872, mesafe: 5.2, not: 'Sahilde' },
@@ -522,6 +523,20 @@ test('haftalık hedeften önce alınmış yedek günlük hedeflerle birlikte yü
   const sonuc = y.yedegiOku(JSON.stringify(eski))
   if ('hata' in sonuc) throw new Error(sonuc.hata)
   expect(sonuc.yedek.veriler).toEqual({ ...ornek(), ...HAFTASIZ })
+})
+
+test('antrenmanın gününden önce alınmış yedekte antrenmanlar göründükleri günde kalır', async () => {
+  const { y } = await yukle()
+  const baslangic = new Date(2026, 11, 27, 0, 30).getTime()
+  const veriler = ornek()
+  Object.assign(veriler.antrenmanlar[0]!, { gun: '2026-12-27', baslangic, bitis: baslangic + 1000 })
+  const eski = { ...JSON.parse(y.yedekOlustur(veriler, simdi).icerik), surum: 16 }
+  for (const antrenman of eski.veriler.antrenmanlar) delete antrenman.gun
+  const sonuc = y.yedegiOku(JSON.stringify(eski))
+  if ('hata' in sonuc) throw new Error(sonuc.hata)
+  expect(sonuc.yedek.veriler).toEqual(veriler)
+  // Yeni yedekte gün eksik olamaz.
+  expect(y.yedegiOku(JSON.stringify({ ...eski, surum: 17 }))).toHaveProperty('hata')
 })
 
 test('silinen hazır besin, yedekten dönünce de geri gelmez', async () => {
