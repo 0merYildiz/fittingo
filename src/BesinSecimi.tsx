@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
 import { BesinFormu } from './BesinFormu'
 import { AramaKutusu, BesinListesi } from './BesinListesi'
-import { besinKopyala } from './hesap'
-import { MiktarFormu } from './MiktarFormu'
+import { miktarinDegerleri } from './hesap'
+import { kaloriGoster } from './metin'
+import { MiktarFormu, miktarYazisi } from './MiktarFormu'
 import { Pencere } from './Pencere'
-import { tarifKopyala } from './tarif'
+import { kaynagiKopyala, sonMiktarlar, sonYenenler, uygunMiktar, type SonYenen } from './sonYenenler'
 import {
   besinleriGetir,
+  butunOgunKayitlariniGetir,
   tarifleriGetir,
   type Besin,
   type Kopya,
@@ -17,8 +19,8 @@ import {
 interface Ozellikler {
   /** Başlıkta görünen yer: "Kahvaltı" veya "Malzeme" */
   yer: string
-  /** Tarifler de seçilebilsin mi? Bir tarif başka tarifin malzemesi olamaz. */
-  tariflerDahil: boolean
+  /** Öğüne eklerken tarifler ve son yenenler de çıkar. Bir tarif başka tarifin malzemesi olamaz. */
+  ogune: boolean
   kaydetYazisi?: string
   kapat: () => void
   kaydet: (kaynakId: string, kopya: Kopya, miktar: Miktar) => Promise<void>
@@ -27,10 +29,11 @@ interface Ozellikler {
 }
 
 /** Önce besin veya tarif seçilir, sonra miktar girilir. */
-export function BesinSecimi({ yer, tariflerDahil, kaydetYazisi, kapat, kaydet, bitti }: Ozellikler) {
+export function BesinSecimi({ yer, ogune, kaydetYazisi, kapat, kaydet, bitti }: Ozellikler) {
   const [liste, setListe] = useState<(Besin | Tarif)[]>()
   const [arama, setArama] = useState('')
-  const [secilen, setSecilen] = useState<{ id: string; kopya: Kopya }>()
+  const [miktarlar, setMiktarlar] = useState(new Map<string, Miktar>())
+  const [secilen, setSecilen] = useState<{ id: string; kopya: Kopya; ilkMiktar?: Miktar }>()
   // undefined: form kapalı, null: yeni besin, Besin: eksik değerleri tamamlama
   const [formdaki, setFormdaki] = useState<Besin | null>()
   const [hata, setHata] = useState('')
@@ -38,7 +41,8 @@ export function BesinSecimi({ yer, tariflerDahil, kaydetYazisi, kapat, kaydet, b
   async function yenile() {
     try {
       const besinler = await besinleriGetir()
-      const tarifler = tariflerDahil ? await tarifleriGetir() : []
+      const tarifler = ogune ? await tarifleriGetir() : []
+      if (ogune) setMiktarlar(sonMiktarlar(await butunOgunKayitlariniGetir()))
       setListe([...besinler, ...tarifler].sort((a, b) => a.ad.localeCompare(b.ad, 'tr')))
       setHata('')
     } catch {
@@ -51,13 +55,10 @@ export function BesinSecimi({ yer, tariflerDahil, kaydetYazisi, kapat, kaydet, b
   }, [])
 
   function sec(kaynak: Besin | Tarif) {
-    if ('malzemeler' in kaynak) {
-      setSecilen({ id: kaynak.id, kopya: tarifKopyala(kaynak) })
-      return
-    }
-    const kopya = besinKopyala(kaynak)
-    if (kopya) setSecilen({ id: kaynak.id, kopya })
-    else setFormdaki(kaynak)
+    const kopya = kaynagiKopyala(kaynak)
+    if (kopya) {
+      setSecilen({ id: kaynak.id, kopya, ilkMiktar: uygunMiktar(kopya, miktarlar.get(kaynak.id)) })
+    } else if (!('malzemeler' in kaynak)) setFormdaki(kaynak)
   }
 
   if (secilen) {
@@ -65,6 +66,7 @@ export function BesinSecimi({ yer, tariflerDahil, kaydetYazisi, kapat, kaydet, b
       <MiktarFormu
         baslik={`${yer}: miktar`}
         kopya={secilen.kopya}
+        ilkMiktar={secilen.ilkMiktar}
         vazgecYazisi="Geri"
         kaydetYazisi={kaydetYazisi}
         vazgec={() => setSecilen(undefined)}
@@ -88,6 +90,7 @@ export function BesinSecimi({ yer, tariflerDahil, kaydetYazisi, kapat, kaydet, b
                 {hata}
               </p>
             )}
+            {liste && !arama.trim() && <SonYenenler sonlar={sonYenenler(liste, miktarlar)} sec={sec} />}
             <BesinListesi liste={liste} arama={arama} sec={sec} favorilerUstte />
           </div>
           <div className="alt-islem alt-kenar ikili">
@@ -111,5 +114,37 @@ export function BesinSecimi({ yer, tariflerDahil, kaydetYazisi, kapat, kaydet, b
         />
       )}
     </>
+  )
+}
+
+interface SonYenenlerOzellikleri {
+  sonlar: SonYenen<Besin | Tarif>[]
+  sec: (kaynak: Besin | Tarif) => void
+}
+
+/** Listenin üstündeki kısa yol; miktar ekranı burada yazan miktarla açılır. */
+function SonYenenler({ sonlar, sec }: SonYenenlerOzellikleri) {
+  if (sonlar.length === 0) return null
+  return (
+    <section className="son-yenenler" aria-labelledby="son-yenenler-basligi">
+      <h2 className="liste-basligi" id="son-yenenler-basligi">
+        Son yediklerin
+      </h2>
+      <ul>
+        {sonlar.map(({ kaynak, kopya, miktar }) => (
+          <li key={kaynak.id}>
+            <button type="button" onClick={() => sec(kaynak)}>
+              <span className="besin-adi">{kaynak.ad}</span>
+              {miktar && (
+                <span className="soluk">
+                  <span>{miktarYazisi(kopya, miktar)},</span>{' '}
+                  <span>{kaloriGoster(miktarinDegerleri(kopya, miktar).kalori)} kcal</span>
+                </span>
+              )}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }

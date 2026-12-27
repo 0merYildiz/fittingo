@@ -541,6 +541,12 @@ export async function tarifSil(id: string): Promise<void> {
   await db.delete('tarifler', id)
 }
 
+/** Bütün günlerin öğün kayıtları, sırasız */
+export async function butunOgunKayitlariniGetir(): Promise<OgunKaydi[]> {
+  const db = await veritabaniniAc()
+  return db.getAll('ogunKayitlari')
+}
+
 /** `son` verilirse iki gün arasındaki, uçlar dahil, bütün kayıtlar */
 export async function ogunKayitlariniGetir(gun: string, son = gun): Promise<OgunKaydi[]> {
   const db = await veritabaniniAc()

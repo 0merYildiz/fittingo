@@ -211,7 +211,7 @@ export function TarifFormu({ tarif, kapat, degisti }: Ozellikler) {
       {malzemeFormu === 'yeni' && (
         <BesinSecimi
           yer="Malzeme"
-          tariflerDahil={false}
+          ogune={false}
           kaydetYazisi="Tarife ekle"
           kapat={() => setMalzemeFormu(undefined)}
           kaydet={async (besinId, kopya, miktar) => {

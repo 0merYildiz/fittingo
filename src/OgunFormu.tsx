@@ -22,7 +22,7 @@ export function OgunEkle({ gun, ogun, ogunAdi, kapat, degisti }: EklemeOzellikle
   return (
     <BesinSecimi
       yer={ogunAdi}
-      tariflerDahil
+      ogune
       kapat={kapat}
       kaydet={(kaynakId, kopya, miktar) =>
         ogunKaydiEkle(ogunKaydiOlustur(gun, ogun, kaynakId, kopya, miktar))
