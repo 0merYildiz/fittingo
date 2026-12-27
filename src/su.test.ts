@@ -21,12 +21,12 @@ test('doluluk hedefe, hedef yoksa sürahiye göredir ve taşmaz', () => {
 })
 
 test('elle yazılan miktar tam sayı ml olmalı', () => {
-  expect(miktariOku(' 330 ')).toEqual({ ml: 330 })
+  expect(miktariOku(' 330 ')).toEqual({ sayi: 330 })
   for (const yazi of ['', '0', '0,5', '-200', '3001', 'iki']) expect(miktariOku(yazi)).toHaveProperty('hata')
 })
 
 test('hedef litre olarak okunur; ml yazılırsa uyarır', () => {
-  expect(suHedefiniOku('1,5')).toEqual({ ml: 1500 })
-  expect(suHedefiniOku('2.25')).toEqual({ ml: 2250 })
+  expect(suHedefiniOku('1,5')).toEqual({ sayi: 1500 })
+  expect(suHedefiniOku('2.25')).toEqual({ sayi: 2250 })
   for (const yazi of ['', '0', '2000', 'iki']) expect(suHedefiniOku(yazi)).toHaveProperty('hata')
 })

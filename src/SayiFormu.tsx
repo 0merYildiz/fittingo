@@ -8,12 +8,12 @@ interface Ozellikler {
   etiket: string
   ilkDeger: string
   tamSayi?: boolean
-  oku: (yazi: string) => { ml: number } | { hata: string }
-  kaydet: (ml: number) => Promise<void>
+  oku: (yazi: string) => { sayi: number } | { hata: string }
+  kaydet: (sayi: number) => Promise<void>
   kapat: () => void
 }
 
-/** Tek sayı sorulan küçük form: su miktarı ve su hedefi */
+/** Tek sayı sorulan küçük form: su miktarı, su ve adım hedefi */
 export function SayiFormu(ozellikler: Ozellikler) {
   const { baslik, aciklama, etiket, ilkDeger, tamSayi, oku, kaydet, kapat } = ozellikler
   const [yazi, setYazi] = useState(ilkDeger)
@@ -34,7 +34,7 @@ export function SayiFormu(ozellikler: Ozellikler) {
       return
     }
     void islem.calistir(async () => {
-      await kaydet(sonuc.ml)
+      await kaydet(sonuc.sayi)
       kapat()
     }, 'Kaydedilemedi. Yeniden dene.')
   }

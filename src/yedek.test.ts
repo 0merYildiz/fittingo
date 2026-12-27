@@ -148,6 +148,11 @@ function ornek(): TumVeriler {
       { id: 'su2', gun: '2026-12-24', ml: 330, eklenme: 2 },
     ],
     suHedefleri: [{ baslangic: '2026-12-20', ml: 1500 }],
+    adimHedefleri: [{ baslangic: '2026-12-20', adim: 6500 }],
+    gunHedefleri: [
+      { gun: '2026-12-24', adimYapildi: true, metin: '5 km koşu', yapildi: true },
+      { gun: '2026-12-25', adimYapildi: true, metin: '', yapildi: false },
+    ],
   } satisfies TumVeriler)
 }
 
@@ -195,6 +200,8 @@ test('yedek, boş uygulamaya yüklenince bütün kayıtlar birebir döner', asyn
     vucutBilgileri: [],
     suKayitlari: [],
     suHedefleri: [],
+    adimHedefleri: [],
+    gunHedefleri: [],
   }
   expect(await yeni.vt.tumVerileriGetir()).toEqual(bos)
   const sonuc = yeni.y.yedegiOku(icerik)
@@ -322,6 +329,11 @@ test('tek hatalı kayıt bile yedeğin tamamını reddettirir', async () => {
     (d) => (d.veriler.suKayitlari[0].gun = '24.12.2026'),
     (d) => (d.veriler.suKayitlari[1].id = 'su1'),
     (d) => delete d.veriler.suHedefleri,
+    (d) => delete d.veriler.adimHedefleri,
+    (d) => (d.veriler.adimHedefleri[0].adim = 0),
+    (d) => delete d.veriler.gunHedefleri,
+    (d) => (d.veriler.gunHedefleri[0].yapildi = 'evet'),
+    (d) => (d.veriler.gunHedefleri[1].yapildi = true),
     (d) => (d.veriler.suHedefleri[0].ml = '1500'),
   ]
   for (const boz of bozmalar) expect(await hataVer(boz), boz.toString()).toContain('hatalı kayıt')
@@ -336,7 +348,7 @@ function hazirsizOrnek(): TumVeriler {
 
 /** Türden önceki dosyada bulunmayan alanları ve tabloları çıkarır. */
 function turleriSil(veriler: any) {
-  for (const tablo of ['suKayitlari', 'suHedefleri']) delete veriler[tablo]
+  for (const tablo of Object.keys(SUSUZ)) delete veriler[tablo]
   delete veriler.vucutOlculeri
   delete veriler.vucutBilgileri
   for (const sablon of veriler.sablonlar) for (const alan of ['tur', 'not', 'hedefler']) delete sablon[alan]
@@ -346,7 +358,8 @@ function turleriSil(veriler: any) {
   }
 }
 
-const SUSUZ = { suKayitlari: [], suHedefleri: [] }
+const HEDEFSIZ = { adimHedefleri: [], gunHedefleri: [] }
+const SUSUZ = { suKayitlari: [], suHedefleri: [], ...HEDEFSIZ }
 
 /** Türden önce alınmış yedek yüklenince beklenen: yeni alanlar boş, gerisi aynı */
 function turlerBos(veriler: ReturnType<typeof ornek>) {
@@ -462,7 +475,7 @@ test('antrenman türlerinden önce alınmış yedek bütün kayıtlarıyla yükl
 test('vücut ölçülerinden önce alınmış yedek bütün kayıtlarıyla yüklenir', async () => {
   const { y } = await yukle()
   const eski = { ...JSON.parse(y.yedekOlustur(ornek(), simdi).icerik), surum: 12 }
-  for (const tablo of ['vucutOlculeri', 'vucutBilgileri', 'suKayitlari', 'suHedefleri']) {
+  for (const tablo of ['vucutOlculeri', 'vucutBilgileri', ...Object.keys(SUSUZ)]) {
     delete eski.veriler[tablo]
   }
   const sonuc = y.yedegiOku(JSON.stringify(eski))
@@ -478,11 +491,19 @@ test('vücut ölçülerinden önce alınmış yedek bütün kayıtlarıyla yükl
 test('su kayıtlarından önce alınmış yedek vücut ölçüleriyle birlikte yüklenir', async () => {
   const { y } = await yukle()
   const eski = { ...JSON.parse(y.yedekOlustur(ornek(), simdi).icerik), surum: 13 }
-  delete eski.veriler.suKayitlari
-  delete eski.veriler.suHedefleri
+  for (const tablo of Object.keys(SUSUZ)) delete eski.veriler[tablo]
   const sonuc = y.yedegiOku(JSON.stringify(eski))
   if ('hata' in sonuc) throw new Error(sonuc.hata)
   expect(sonuc.yedek.veriler).toEqual({ ...ornek(), ...SUSUZ })
+})
+
+test('üç hedeften önce alınmış yedek su kayıtlarıyla birlikte yüklenir', async () => {
+  const { y } = await yukle()
+  const eski = { ...JSON.parse(y.yedekOlustur(ornek(), simdi).icerik), surum: 14 }
+  for (const tablo of Object.keys(HEDEFSIZ)) delete eski.veriler[tablo]
+  const sonuc = y.yedegiOku(JSON.stringify(eski))
+  if ('hata' in sonuc) throw new Error(sonuc.hata)
+  expect(sonuc.yedek.veriler).toEqual({ ...ornek(), ...HEDEFSIZ })
 })
 
 test('silinen hazır besin, yedekten dönünce de geri gelmez', async () => {

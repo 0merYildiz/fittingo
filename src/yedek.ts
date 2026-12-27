@@ -220,6 +220,16 @@ const suKaydiMi = (x: unknown) =>
 
 const suHedefiMi = (x: unknown) => nesneMi(x) && gunMu(x.baslangic) && artiMi(x.ml)
 
+const adimHedefiMi = (x: unknown) => nesneMi(x) && gunMu(x.baslangic) && artiMi(x.adim)
+
+const gunHedefiMi = (x: unknown) =>
+  nesneMi(x) &&
+  gunMu(x.gun) &&
+  typeof x.adimYapildi === 'boolean' &&
+  typeof x.metin === 'string' &&
+  typeof x.yapildi === 'boolean' &&
+  (x.metin !== '' || !x.yapildi)
+
 /** Tablodaki her kayıt geçerli ve anahtarları birbirinden farklı olmalı. */
 function tabloMu(tablo: unknown, kayitMi: (x: unknown) => boolean, anahtar: string): boolean {
   return (
@@ -264,10 +274,12 @@ function bugunkuYapiyaCevir(veriler: unknown, surum: unknown): unknown {
   }
   const vucut = surum < 13 ? { vucutOlculeri: [], vucutBilgileri: [] } : {}
   const su = surum < 14 ? { suKayitlari: [], suHedefleri: [] } : {}
+  const gunluk = surum < 15 ? { adimHedefleri: [], gunHedefleri: [] } : {}
   return {
     ...veriler,
     ...vucut,
     ...su,
+    ...gunluk,
     besinler,
     gelenHazirBesinler,
     tarifler,
@@ -313,7 +325,9 @@ export function yedegiOku(icerik: string): { yedek: Yedek } | { hata: string } {
     tabloMu(veriler.vucutOlculeri, vucutOlcusuMu, 'gun') &&
     tabloMu(veriler.vucutBilgileri, vucutBilgisiMi, 'kimlik') &&
     tabloMu(veriler.suKayitlari, suKaydiMi, 'id') &&
-    tabloMu(veriler.suHedefleri, suHedefiMi, 'baslangic')
+    tabloMu(veriler.suHedefleri, suHedefiMi, 'baslangic') &&
+    tabloMu(veriler.adimHedefleri, adimHedefiMi, 'baslangic') &&
+    tabloMu(veriler.gunHedefleri, gunHedefiMi, 'gun')
   if (!gecerli) return { hata: 'Yedekte eksik veya hatalı kayıt var, bu yüzden yüklenmedi.' }
   return { yedek: { ...x, veriler } as unknown as Yedek }
 }

@@ -140,9 +140,13 @@ Seçilen tasarım: açılışta **Terazi**, "Değişimi gör" ile **Basamak**.
 - **Basamak:** büyük sayı seçilen süredeki değişimdir ("−1,8 kg"); artış ve düşüş aynı renktedir. Basamağa dokunarak veya alttaki oklarla değeri okunur.
 - Dikeyde en az 2 kg veya cm gösterilir, küçük oynama büyütülmez. Hedef kesikli çizgidir; ölçeği çok genişletecekse çizilmez, altında yazar.
 
-## Su
+## Üç hedef ve su
 
-Seçilen tasarım: **Şerit**. Bugün'de makroların altındaki kutu `--su` rengiyle soldan dolar, dokununca sürahi açılır.
+Seçilen tasarım: **Şerit**. Bugün'de makroların altında yan yana üç hedef durur.
+
+- Adım (`--kat-ekmek`) ve günün hedefi (`--kat-yag`) dokununca işaretlenir ve renklenir.
+- Su kutusu `--su` rengiyle alttan dolar; dokununca sürahi açılır, + düğmesi bardak ekler. Hedefe ulaşınca kendiliğinden tamam olur.
+- Geçmiş günün işareti değişir, hedefi değişmez. Yapılmayan hedef uyarı rengiyle gösterilmez.
 
 - Sürahi 3 litredir, hedef `--vurgu` renginde kesikli çizgidir. Hedefi aşmak uyarı değildir.
 - Eklenince bardak 1,5 saniyede dökülür; seviye ve sayı birlikte yükselir. "Hareketi Azalt" açıksa su doğrudan yeni yerindedir.

@@ -2223,49 +2223,193 @@ input::-webkit-date-and-time-value {
   text-align: left;
 }
 
-/* Su */
-.su-kutusu {
-  position: relative;
+/* Üç hedef */
+.hedefler > header {
   display: flex;
   align-items: center;
+  gap: 0.6rem;
+  padding: 0 0.25rem;
+}
+
+.hedefler h2 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+
+.hedefler [role='status'] {
+  flex: 1;
+  color: var(--soluk);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.hedefler > header button {
+  min-height: 2.75rem;
+  padding: 0 0 0 1rem;
+  background: none;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.hedef-seridi {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.hedef-kutusu {
+  position: relative;
+  display: grid;
   overflow: hidden;
-  padding-right: 0.6rem;
   border-radius: 1.25rem;
   background: var(--kart);
+}
+
+.adim-hedef.tamam {
+  background: var(--kat-ekmek);
+}
+
+.degisen-hedef.tamam {
+  background: var(--kat-yag);
 }
 
 .su-dolgusu {
   position: absolute;
   inset: 0;
   background: var(--su);
-  transform-origin: left;
+  transform-origin: bottom;
   transition: transform 0.6s ease-out;
 }
 
-.su-kutusu button {
+.hedef-dugmesi {
   position: relative;
-}
-
-.su-ozeti {
   display: flex;
-  flex: 1;
-  align-items: center;
-  gap: 0.9rem;
-  min-height: 4.25rem;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 6.25rem;
+  padding: 0.65rem 0.7rem;
+  border-radius: 1.25rem;
   background: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
   text-align: left;
 }
 
-.su-ozeti > span {
+.hedef-dugmesi strong {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.hedef-ikonlari {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 1.6rem;
+  margin-bottom: auto;
+}
+
+.hedef-isareti {
   display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-left: auto;
+  border: 2px solid var(--kenar);
+  border-radius: 50%;
+}
+
+.tamam .hedef-isareti {
+  border-color: var(--dugme);
+  background: var(--dugme);
+  color: var(--dugme-yazi);
+}
+
+.hedef-metni {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow-wrap: anywhere;
+}
+
+.bardak-dugmesi {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  background: none;
+}
+
+.hedef-plani section + section {
+  margin-top: 1.5rem;
+}
+
+.hedef-plani h2,
+.hedef-onerileri h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+
+.hedef-plani h2 span {
+  margin-left: 0.35rem;
+  color: var(--soluk);
   font-size: 0.9375rem;
   font-weight: 600;
 }
 
-.su-ozeti strong {
-  font-size: 1.0625rem;
+.hedef-satiri {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 3.25rem;
+  border-radius: 1rem;
+  background: var(--kart);
+  text-align: left;
 }
 
+.hedef-satiri + .hedef-satiri {
+  margin-top: 0.4rem;
+}
+
+.hedef-satiri > span:first-child {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.hedef-satiri strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.hedef-onerileri > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hedef-onerileri button {
+  max-width: 100%;
+  border-radius: 1.5rem;
+  background: var(--kart);
+  overflow-wrap: anywhere;
+}
+
+/* Su */
 .su-ustu {
   display: flex;
   align-items: flex-start;

@@ -30,20 +30,20 @@ export function dolulukOrani(ml: number, hedefMl = SURAHI_ML): number {
   return Math.min(1, ml / hedefMl)
 }
 
-export function miktariOku(yazi: string): { ml: number } | { hata: string } {
+export function miktariOku(yazi: string): { sayi: number } | { hata: string } {
   if (!yazi.trim()) return { hata: 'Miktarı yaz.' }
   const ml = sayiOku(yazi)
   if (ml === null || !Number.isInteger(ml)) return { hata: 'Tam sayı yaz. Örneğin 330' }
   if (ml === 0 || ml > EN_COK_ML) return { hata: `1 ile ${EN_COK_ML} ml arasında olmalı.` }
-  return { ml }
+  return { sayi: ml }
 }
 
-export function suHedefiniOku(yazi: string): { ml: number } | { hata: string } {
+export function suHedefiniOku(yazi: string): { sayi: number } | { hata: string } {
   if (!yazi.trim()) return { hata: 'Hedefini yaz.' }
   const litre = sayiOku(yazi)
   if (litre === null) return { hata: 'Yalnızca sayı yaz. Örneğin 1,5' }
   if (litre < HEDEF_SINIRI.enAz || litre > HEDEF_SINIRI.enCok) {
     return { hata: 'Litre olarak yaz; 0,5 ile 10 arasında olmalı.' }
   }
-  return { ml: Math.round(litre * 1000) }
+  return { sayi: Math.round(litre * 1000) }
 }

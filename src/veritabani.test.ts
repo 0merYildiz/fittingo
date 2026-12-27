@@ -26,7 +26,8 @@ const tamamla = (v: { sablonlar: object[]; antrenmanlar?: { hareketler: object[]
 
 const KENDI = { kaynakId: null, kategori: null, tahmini: false, duzeltildi: false }
 /** Vücut ölçülerinden önceki sürümden gelen telefonda bu tablolar boştur. */
-const SUSUZ = { suKayitlari: [], suHedefleri: [] }
+const HEDEFSIZ = { adimHedefleri: [], gunHedefleri: [] }
+const SUSUZ = { suKayitlari: [], suHedefleri: [], ...HEDEFSIZ }
 const VUCUTSUZ = { vucutOlculeri: [], vucutBilgileri: [], ...SUSUZ }
 
 // Her test boş bir telefonda, uygulama yeni açılmış gibi başlar.
@@ -848,7 +849,7 @@ test('on üçüncü sürümdeki vücut ölçüleri ve öbür kayıtlar aynen kor
   await vt.suEkle('2026-12-27', 200)
   const { suKayitlari, ...digerleri } = await vt.tumVerileriGetir()
   expect(suKayitlari).toMatchObject([{ gun: '2026-12-27', ml: 200 }])
-  expect(digerleri).toEqual({ ...veriler, suHedefleri: [] })
+  expect(digerleri).toEqual({ ...veriler, suHedefleri: [], ...HEDEFSIZ })
 })
 
 test('su yalnızca kendi gününde görünür, art arda eklenen kaybolmaz, silme birini siler', async () => {
@@ -870,4 +871,80 @@ test('su hedefi değişince geçmiş günler eski hedefiyle kalır', async () =>
   expect(await vt.suHedefiGetir('2026-12-19')).toBeNull()
   expect((await vt.suHedefiGetir('2026-12-26'))!.ml).toBe(1500)
   expect((await vt.suHedefiGetir('2027-01-05'))!.ml).toBe(1700)
+})
+
+test('on dördüncü sürümdeki su kayıtları ve öbür kayıtlar aynen korunur, hedef eklenebilir', async () => {
+  // Üç hedeften önce yayınlanan sürümün veritabanı birebir böyleydi.
+  const eski = await openDB('fittingo', 14, {
+    upgrade(db) {
+      for (const ad of ['hedefler', 'suHedefleri']) db.createObjectStore(ad, { keyPath: 'baslangic' })
+      db.createObjectStore('gelenHazirBesinler', { keyPath: 'kaynakId' })
+      db.createObjectStore('vucutOlculeri', { keyPath: 'gun' })
+      db.createObjectStore('vucutBilgileri', { keyPath: 'kimlik' })
+      for (const ad of ['besinler', 'tarifler', 'hareketler', 'sablonlar', 'antrenmanlar']) {
+        db.createObjectStore(ad, { keyPath: 'id' })
+      }
+      for (const ad of ['ogunKayitlari', 'aktiviteler', 'suKayitlari']) {
+        db.createObjectStore(ad, { keyPath: 'id' }).createIndex('gun', 'gun')
+      }
+    },
+  })
+  const veriler = {
+    besinler: [{ ...yulaf, ...KENDI, id: 'a', favori: true }],
+    gelenHazirBesinler: [{ kaynakId: 'sablon:full body 1 (ev)' }],
+    tarifler: [],
+    ogunKayitlari: [],
+    hedefler: [{ baslangic: '2026-12-24', kalori: 2200, protein: 150, karbonhidrat: 220, yag: 70 }],
+    hareketler: [{ id: 'h', ad: 'Şınav', tur: 'vucut' }],
+    sablonlar: [{ id: 's', ad: 'Ev', tur: null, not: '', hedefler: { h: '3 × 10' }, hareketler: ['h'] }],
+    antrenmanlar: [],
+    aktiviteler: [{ id: 'a', gun: '2026-12-27', eklenme: 1, tur: 'dinlenme', not: '' }],
+    vucutOlculeri: [{ gun: '2026-12-27', kilo: 70.4, bel: null }],
+    vucutBilgileri: [{ kimlik: 'ben', boy: 170, hedefKilo: 65 }],
+    suKayitlari: [{ id: 'su', gun: '2026-12-27', ml: 330, eklenme: 5 }],
+    suHedefleri: [{ baslangic: '2026-12-27', ml: 1500 }],
+  }
+  for (const [tablo, kayitlar] of Object.entries(veriler)) {
+    for (const kayit of kayitlar) await eski.add(tablo, kayit)
+  }
+  eski.close()
+
+  const vt = await import('./veritabani')
+  expect(await vt.tumVerileriGetir()).toEqual({ ...veriler, ...HEDEFSIZ })
+  await vt.gunHedefiniDegistir('2026-12-27', { metin: '5 km koşu' })
+  const gunHedefleri = [{ gun: '2026-12-27', adimYapildi: false, metin: '5 km koşu', yapildi: false }]
+  expect(await vt.tumVerileriGetir()).toEqual({ ...veriler, adimHedefleri: [], gunHedefleri })
+})
+
+test('işaretler birbirini bozmaz; hedef değişince yalnızca onun işareti kalkar', async () => {
+  const vt = await import('./veritabani')
+  const gun = '2026-12-27'
+  await vt.gunHedefiniDegistir(gun, { metin: '5 km koşu' })
+  await Promise.all([
+    vt.gunHedefiniDegistir(gun, { adimYapildi: true }),
+    vt.gunHedefiniDegistir(gun, { yapildi: true }),
+  ])
+  expect(await vt.gunHedefiGetir(gun)).toEqual({ gun, adimYapildi: true, metin: '5 km koşu', yapildi: true })
+  await vt.gunHedefiniDegistir(gun, { metin: '5 km koşu' })
+  expect((await vt.gunHedefiGetir(gun))!.yapildi).toBe(true)
+  await vt.gunHedefiniDegistir(gun, { metin: 'Yüzme' })
+  expect(await vt.gunHedefiGetir(gun)).toEqual({ gun, adimYapildi: true, metin: 'Yüzme', yapildi: false })
+  await vt.gunHedefiniDegistir(gun, { metin: '', adimYapildi: false })
+  expect(await vt.gunHedefiGetir(gun)).toBeNull()
+})
+
+test('bir günün hedefi öbür günlere, yeni adım hedefi geçmişe dokunmaz', async () => {
+  const vt = await import('./veritabani')
+  await vt.gunHedefiniDegistir('2026-12-26', { metin: 'Yüzme', yapildi: true })
+  await vt.gunHedefiniDegistir('2026-12-26', { yapildi: true })
+  await vt.gunHedefiniDegistir('2026-12-27', { metin: 'Koşu' })
+  expect((await vt.gunHedefiGetir('2026-12-26'))!).toMatchObject({ metin: 'Yüzme', yapildi: true })
+  // Plan her hafta yeniden seçilir; hiçbir gün kendiliğinden dolmaz.
+  expect(await vt.gunHedefiGetir('2027-01-03')).toBeNull()
+
+  await vt.adimHedefiKaydet({ baslangic: '2026-12-20', adim: 6500 })
+  await vt.adimHedefiKaydet({ baslangic: '2026-12-27', adim: 7000 })
+  expect(await vt.adimHedefiGetir('2026-12-19')).toBeNull()
+  expect((await vt.adimHedefiGetir('2026-12-26'))!.adim).toBe(6500)
+  expect((await vt.adimHedefiGetir('2027-01-03'))!.adim).toBe(7000)
 })
