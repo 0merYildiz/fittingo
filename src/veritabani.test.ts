@@ -25,6 +25,8 @@ const tamamla = (v: { sablonlar: object[]; antrenmanlar?: { hareketler: object[]
 })
 
 const KENDI = { kaynakId: null, kategori: null, tahmini: false, duzeltildi: false }
+/** Vücut ölçülerinden önceki sürümden gelen telefonda bu tablolar boştur. */
+const VUCUTSUZ = { vucutOlculeri: [], vucutBilgileri: [] }
 
 // Her test boş bir telefonda, uygulama yeni açılmış gibi başlar.
 beforeEach(() => {
@@ -208,6 +210,7 @@ test('dördüncü sürümdeki besin, öğün ve hedefler korunur', async () => {
     ],
     gelenHazirBesinler: [],
     aktiviteler: [],
+    ...VUCUTSUZ,
     tarifler: [],
     ogunKayitlari: [kayit],
     hareketler: [],
@@ -267,6 +270,7 @@ test('beşinci sürümdeki besin, öğün ve hedefler korunur', async () => {
     besinler: [{ ...besin, ...KENDI }],
     gelenHazirBesinler: [],
     aktiviteler: [],
+    ...VUCUTSUZ,
     tarifler: [],
     ogunKayitlari: [kayit],
     hareketler: [],
@@ -353,6 +357,7 @@ test('altıncı sürümdeki besin, tarif, öğün ve hedefler korunur', async ()
     besinler: [{ ...besin, ...KENDI }],
     gelenHazirBesinler: [],
     aktiviteler: [],
+    ...VUCUTSUZ,
     tarifler: [tarif],
     ogunKayitlari: [kayit],
     hareketler: [],
@@ -443,6 +448,7 @@ test('yedinci sürümdeki bütün kayıtlar korunur', async () => {
     besinler: [{ ...veriler.besinler[0], ...KENDI }],
     gelenHazirBesinler: [],
     aktiviteler: [],
+    ...VUCUTSUZ,
   })
 })
 
@@ -557,7 +563,7 @@ test('sekizinci sürümdeki bütün kayıtlar korunur, hazır besinler yanların
     await import('./veritabani')
   ).tumVerileriGetir()
   const { besinler: eskiBesinler, ...eskiDigerleri } = veriler
-  expect(digerleri).toEqual({ ...eskiDigerleri, ...tamamla(veriler) })
+  expect(digerleri).toEqual({ ...eskiDigerleri, ...tamamla(veriler), ...VUCUTSUZ })
   expect(aktiviteler).toEqual([])
   expect(besinler.filter((besin) => besin.kaynakId === null)).toEqual(
     eskiBesinler.map((besin) => ({ ...besin, ...KENDI })),
@@ -611,11 +617,12 @@ test('dokuzuncu sürümdeki bütün kayıtlar aynen korunur, aktivite eklenebili
     ...veriler,
     ...tamamla(veriler),
     aktiviteler: [],
+    ...VUCUTSUZ,
   })
   await vt.aktiviteEkle('2026-12-27', { tur: 'dinlenme', not: '' })
   const { aktiviteler, ...digerleri } = await vt.tumVerileriGetir()
   expect(aktiviteler).toHaveLength(1)
-  expect(digerleri).toEqual({ ...veriler, ...tamamla(veriler) })
+  expect(digerleri).toEqual({ ...veriler, ...tamamla(veriler), ...VUCUTSUZ })
 })
 
 test('aynı güne birden çok aktivite girilir; düzenleme ve silme yalnızca seçileni etkiler', async () => {
@@ -726,7 +733,7 @@ test('on birinci sürümdeki şablonlar ve setler korunur; tür, not ve hedef bo
   eski.close()
 
   const vt = await import('./veritabani')
-  const bos = { besinler: [], gelenHazirBesinler: [], tarifler: [], ogunKayitlari: [], hedefler: [] }
+  const bos = { besinler: [], gelenHazirBesinler: [], tarifler: [], ogunKayitlari: [], hedefler: [], ...VUCUTSUZ }
   const beklenen = { ...bos, ...veriler, ...tamamla(veriler) }
   expect(await vt.tumVerileriGetir()).toEqual(beklenen)
 
@@ -734,4 +741,69 @@ test('on birinci sürümdeki şablonlar ve setler korunur; tür, not ve hedef bo
   await vt.antrenmanDegistir('m', (onceki) => ({ ...onceki, tur: 'itis' }))
   const { antrenmanlar } = await vt.tumVerileriGetir()
   expect(antrenmanlar).toEqual([{ ...beklenen.antrenmanlar[0], tur: 'itis' }, beklenen.antrenmanlar[1]])
+})
+
+test('on ikinci sürümdeki bütün kayıtlar aynen korunur, vücut ölçüsü eklenebilir', async () => {
+  // Vücut ölçülerinden önce yayınlanan sürümün veritabanı birebir böyleydi.
+  const eski = await openDB('fittingo', 12, {
+    upgrade(db) {
+      db.createObjectStore('hedefler', { keyPath: 'baslangic' })
+      db.createObjectStore('gelenHazirBesinler', { keyPath: 'kaynakId' })
+      for (const ad of ['besinler', 'tarifler', 'hareketler', 'sablonlar', 'antrenmanlar']) {
+        db.createObjectStore(ad, { keyPath: 'id' })
+      }
+      for (const ad of ['ogunKayitlari', 'aktiviteler']) {
+        db.createObjectStore(ad, { keyPath: 'id' }).createIndex('gun', 'gun')
+      }
+    },
+  })
+  const set = { agirlik: 40, tekrar: 8, zaman: 2000 }
+  const hareket = { hareketId: 'h', ad: 'Bench press', tur: 'agirlikli', hedef: '3 × 10', setler: [set] }
+  const veriler = {
+    besinler: [{ ...yulaf, ...KENDI, id: 'a', favori: true }],
+    gelenHazirBesinler: [{ kaynakId: 'sablon:full body 1' }],
+    tarifler: [],
+    ogunKayitlari: [],
+    hedefler: [{ baslangic: '2026-12-24', kalori: 2200, protein: 150, karbonhidrat: 220, yag: 70 }],
+    hareketler: [{ id: 'h', ad: 'Bench press', tur: 'agirlikli' }],
+    sablonlar: [{ id: 's', ad: 'Ev', tur: 'itis', not: 'Isınma', hedefler: { h: '3 × 10' }, hareketler: ['h'] }],
+    antrenmanlar: [
+      { id: 'm', ad: 'Ev', tur: 'itis', not: '', baslangic: 1000, bitis: 5000, hareketler: [hareket] },
+    ],
+    aktiviteler: [{ id: 'a', gun: '2026-12-27', eklenme: 1, tur: 'dinlenme', not: '' }],
+  }
+  for (const [tablo, kayitlar] of Object.entries(veriler)) {
+    for (const kayit of kayitlar) await eski.add(tablo, kayit)
+  }
+  eski.close()
+
+  const vt = await import('./veritabani')
+  expect(await vt.tumVerileriGetir()).toEqual({ ...veriler, ...VUCUTSUZ })
+  const olcu = { gun: '2026-12-27', kilo: 70, bel: null }
+  await vt.vucutOlcusuKaydet(olcu)
+  expect(await vt.tumVerileriGetir()).toEqual({ ...veriler, ...VUCUTSUZ, vucutOlculeri: [olcu] })
+})
+
+test('günde tek ölçü kalır; günü değişen ölçü taşınır, silme yalnızca seçileni etkiler', async () => {
+  const vt = await import('./veritabani')
+  await vt.vucutOlcusuKaydet({ gun: '2026-12-31', kilo: 70, bel: 80 })
+  await vt.vucutOlcusuKaydet({ gun: '2027-01-02', kilo: 69.5, bel: null })
+  await vt.vucutOlcusuKaydet({ gun: '2026-12-31', kilo: 70.4, bel: null })
+  expect(await vt.vucutOlculeriniGetir()).toEqual([
+    { gun: '2027-01-02', kilo: 69.5, bel: null },
+    { gun: '2026-12-31', kilo: 70.4, bel: null },
+  ])
+  await vt.vucutOlcusuKaydet({ gun: '2027-01-01', kilo: 69.5, bel: 79 }, '2027-01-02')
+  expect((await vt.vucutOlculeriniGetir()).map(({ gun }) => gun)).toEqual(['2027-01-01', '2026-12-31'])
+  await vt.vucutOlcusuSil('2027-01-01')
+  expect(await vt.vucutOlculeriniGetir()).toEqual([{ gun: '2026-12-31', kilo: 70.4, bel: null }])
+})
+
+test('boy ve hedef kilo tek kayıttır, yenisi öncekinin yerine geçer', async () => {
+  const vt = await import('./veritabani')
+  expect(await vt.vucutBilgisiniGetir()).toBeUndefined()
+  await vt.vucutBilgisiKaydet({ boy: 170, hedefKilo: 65 })
+  await vt.vucutBilgisiKaydet({ boy: 170, hedefKilo: null })
+  expect(await vt.vucutBilgisiniGetir()).toEqual({ kimlik: 'ben', boy: 170, hedefKilo: null })
+  expect((await vt.tumVerileriGetir()).vucutBilgileri).toHaveLength(1)
 })

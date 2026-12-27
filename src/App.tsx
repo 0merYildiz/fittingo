@@ -5,11 +5,13 @@ import { DigerEkrani } from './DigerEkrani'
 import { Ikon } from './Ikon'
 import { SporEkrani } from './SporEkrani'
 import { useTema } from './tema'
+import { VucutEkrani } from './VucutEkrani'
 
 const SEKMELER = [
   { kimlik: 'bugun', ad: 'Bugün' },
   { kimlik: 'besinler', ad: 'Besinler' },
   { kimlik: 'antrenman', ad: 'Spor' },
+  { kimlik: 'vucut', ad: 'Vücut' },
   { kimlik: 'diger', ad: 'Diğer' },
 ] as const
 
@@ -23,6 +25,7 @@ export function App() {
     bugun: '--alan',
     besinler: besinlerinRengi,
     antrenman: sporunRengi,
+    vucut: '--alan',
     diger: '--zemin',
   }[acikSekme]
   const { tema, temaSec } = useTema(ustRenk)
@@ -41,6 +44,8 @@ export function App() {
             />
           ) : sekme.kimlik === 'antrenman' ? (
             <SporEkrani acik={acikSekme === 'antrenman'} ustRenkDegisti={setSporunRengi} />
+          ) : sekme.kimlik === 'vucut' ? (
+            <VucutEkrani acik={acikSekme === 'vucut'} />
           ) : (
             <DigerEkrani acik={acikSekme === 'diger'} tema={tema} temaSec={temaSec} />
           )}

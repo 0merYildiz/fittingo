@@ -67,6 +67,7 @@
   --akt-yoga: #cdd0f7;
   --akt-kurek: var(--kat-sut);
   --akt-antrenman: var(--kat-yag);
+  --olcu-bel: #f3d7a0;
   font-family: Nunito, -apple-system, system-ui, sans-serif;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -112,6 +113,7 @@
   --akt-ozel: #514d5e;
   --akt-voleybol: #5b3d99;
   --akt-yoga: #343f86;
+  --olcu-bel: #625600;
 }
 
 * {
@@ -204,8 +206,8 @@ main,
 /* Sekmeler */
 .sekmeler {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 0.25rem 0.5rem calc(env(safe-area-inset-bottom) + 0.25rem);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 0.25rem 0.25rem calc(env(safe-area-inset-bottom) + 0.25rem);
   background: var(--zemin);
 }
 
@@ -1859,4 +1861,167 @@ textarea {
 
 .gun-dipnotu p {
   margin: 0.15rem 0 0;
+}
+
+/* Vücut */
+.kaydirilan.vucut {
+  padding: 0 0 1.25rem;
+}
+
+.terazi {
+  padding: calc(env(safe-area-inset-top) + 1.25rem) 0 0;
+  border-radius: 0 0 2.25rem 2.25rem;
+  background: var(--alan);
+  /* Kadranın taşan altı görünmesin. */
+  overflow: hidden;
+}
+
+.terazi header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.25rem;
+}
+
+.terazi header button {
+  padding: 0;
+  background: none;
+  font-weight: 700;
+}
+
+.kadran {
+  position: relative;
+  /* Çizimdeki 390 birim genişliğin tamamı */
+  width: 24.375rem;
+  height: 17.5rem;
+  margin: 0 0 0 calc(50% - 12.1875rem);
+}
+
+.kadran svg {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke-linecap: round;
+  /* Geniş telefonda kadranın yanları kesilmesin. */
+  overflow: visible;
+}
+
+.kadran-tabani {
+  fill: var(--zemin);
+}
+
+.kadran-cizgisi {
+  stroke: var(--yazi);
+  stroke-width: 2.5;
+}
+
+.kadran text {
+  fill: var(--yazi);
+  font-size: 17px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.kadran-hedefi {
+  stroke: var(--vurgu);
+  stroke-width: 9;
+}
+
+.kadran-ibresi {
+  fill: var(--vurgu);
+  stroke: var(--vurgu);
+  stroke-width: 4;
+}
+
+.kadran-yazisi {
+  position: absolute;
+  inset: 9.75rem 3.5rem auto;
+  text-align: center;
+}
+
+.kadran-yazisi p {
+  margin: 0;
+}
+
+.kadran-yazisi .kilo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.kadran-yazisi .kilo strong {
+  font-size: 4rem;
+}
+
+.kadran-yazisi button {
+  padding: 0;
+  background: none;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.kadran-yazisi .hedefsiz {
+  color: var(--vurgu);
+  font-weight: 700;
+}
+
+.vucut-alti {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.9rem 1.25rem 0;
+}
+
+.vucut-alti h2 {
+  margin: 0.5rem 0 0;
+}
+
+.bel-kutusu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 1rem;
+  border-radius: 1.25rem;
+  background: var(--olcu-bel);
+  font-weight: 700;
+}
+
+.bel-kutusu small {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.bel-kutusu strong {
+  font-size: 1.5rem;
+}
+
+.olcu {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  border-radius: 1rem;
+  background: var(--kart);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.olcu > :first-child {
+  flex: 1;
+}
+
+.olcu + .olcu {
+  margin-top: 0.4rem;
+}
+
+/* iPhone tarih kutusunun yazısını ortalar ve kutuyu daraltır. */
+input[type='date'] {
+  width: 100%;
+}
+
+input::-webkit-date-and-time-value {
+  text-align: left;
 }

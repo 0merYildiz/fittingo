@@ -207,6 +207,14 @@ function aktiviteMi(x: unknown): boolean {
   }
 }
 
+const bosVeyaArtiMi = (x: unknown) => x === null || artiMi(x)
+
+const vucutOlcusuMu = (x: unknown) =>
+  nesneMi(x) && gunMu(x.gun) && artiMi(x.kilo) && bosVeyaArtiMi(x.bel)
+
+const vucutBilgisiMi = (x: unknown) =>
+  nesneMi(x) && x.kimlik === 'ben' && bosVeyaArtiMi(x.boy) && bosVeyaArtiMi(x.hedefKilo)
+
 /** Tablodaki her kayıt geçerli ve anahtarları birbirinden farklı olmalı. */
 function tabloMu(tablo: unknown, kayitMi: (x: unknown) => boolean, anahtar: string): boolean {
   return (
@@ -249,8 +257,10 @@ function bugunkuYapiyaCevir(veriler: unknown, surum: unknown): unknown {
       )
     }
   }
+  const vucut = surum < 13 ? { vucutOlculeri: [], vucutBilgileri: [] } : {}
   return {
     ...veriler,
+    ...vucut,
     besinler,
     gelenHazirBesinler,
     tarifler,
@@ -292,7 +302,9 @@ export function yedegiOku(icerik: string): { yedek: Yedek } | { hata: string } {
     sablonlarMi(veriler.sablonlar, veriler.hareketler) &&
     antrenmanlarMi(veriler.antrenmanlar) &&
     tabloMu(veriler.aktiviteler, aktiviteMi, 'id') &&
-    tabloMu(veriler.hedefler, hedefMi, 'baslangic')
+    tabloMu(veriler.hedefler, hedefMi, 'baslangic') &&
+    tabloMu(veriler.vucutOlculeri, vucutOlcusuMu, 'gun') &&
+    tabloMu(veriler.vucutBilgileri, vucutBilgisiMi, 'kimlik')
   if (!gecerli) return { hata: 'Yedekte eksik veya hatalı kayıt var, bu yüzden yüklenmedi.' }
   return { yedek: { ...x, veriler } as unknown as Yedek }
 }
@@ -307,5 +319,6 @@ export function veriOzeti(veriler: TumVeriler): string {
     `${veriler.sablonlar.length} şablon`,
     `${veriler.antrenmanlar.length} antrenman`,
     `${veriler.aktiviteler.length} aktivite`,
+    `${veriler.vucutOlculeri.length} vücut ölçüsü`,
   ].join(', ')
 }

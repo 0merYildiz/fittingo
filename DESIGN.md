@@ -129,6 +129,15 @@ Seçilen tasarım: **Saha.** Üstte iki bölüm bulunur: Spor (günün aktivitel
 - Formun üstü aktivitenin rengindedir. Skor, sahanın üstündeki artı ve eksiyle girilir; sayıya dokununca yazılabilir. Tempo ve hız yazarken görünür.
 - Tür seçimi üç sütun renkli kutudur; bütün türler kaydırmadan görünür.
 
+## Vücut
+
+Seçilen tasarım: açılışta **Terazi**, "Değişimi gör" ile **Basamak**.
+
+- Terazide ibre sabittir, kadran son kiloya döner. Son kilo ortada 64 px yazar.
+- Hedef, kadranda `--vurgu` renginde kalın çizgidir. Hedef uzaksa ölçek genişler, çizgi hep görünür.
+- Hedefin altına inmek veya üstünde olmak renkle iyi ya da kötü diye gösterilmez.
+- Bel kutusu `--olcu-bel` rengindedir; son ölçü o gün değilse tarihi de yazar.
+
 ## Sekmeler
 
-Altta en çok beş sekme: Bugün, Besinler, Spor, Vücut, Diğer. Vücut kendi adımında eklenir; o zamana kadar bugünkü dört sekme kalır. Etkin sekme vurgu rengi ve kalın yazıyla gösterilir.
+Altta beş sekme: Bugün, Besinler, Spor, Vücut, Diğer. Etkin sekme vurgu rengi ve kalın yazıyla gösterilir.

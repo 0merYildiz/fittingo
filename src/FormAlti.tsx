@@ -5,7 +5,7 @@ import { Soru } from './Pencere'
 export function useFormIslemi() {
   const [mesgul, setMesgul] = useState(false)
   const [hata, setHata] = useState('')
-  const [soru, setSoru] = useState<'sil' | 'vazgec'>()
+  const [soru, setSoru] = useState<'sil' | 'vazgec' | 'uzerine'>()
 
   async function calistir(islem: () => Promise<void>, hataYazisi: string) {
     if (mesgul) return
@@ -30,10 +30,12 @@ interface Ozellikler {
   kapat: () => void
   silSorusu: string
   sil: () => Promise<void>
+  /** Kaydetmek başka bir kaydın yerine geçecekse sorulur. */
+  uzerine?: { yazi: string; kaydet: () => Promise<void> }
 }
 
 /** Formun altındaki Vazgeç ve Kaydet düğmeleri; gerekince yerlerinde soru çıkar. */
-export function FormAlti({ islem, vazgec, kapat, silSorusu, sil }: Ozellikler) {
+export function FormAlti({ islem, vazgec, kapat, silSorusu, sil, uzerine }: Ozellikler) {
   const { mesgul, hata, soru, setSoru, calistir } = islem
   return (
     <div className="alt-islem alt-kenar">
@@ -49,6 +51,14 @@ export function FormAlti({ islem, vazgec, kapat, silSorusu, sil }: Ozellikler) {
           mesgul={mesgul}
           geriDon={() => setSoru(undefined)}
           onayla={() => void calistir(sil, 'Silinemedi. Yeniden dene.')}
+        />
+      ) : soru === 'uzerine' && uzerine ? (
+        <Soru
+          yazi={uzerine.yazi}
+          onayYazisi="Değiştir"
+          mesgul={mesgul}
+          geriDon={() => setSoru(undefined)}
+          onayla={() => void calistir(uzerine.kaydet, 'Kaydedilemedi. Yeniden dene.')}
         />
       ) : soru === 'vazgec' ? (
         <Soru

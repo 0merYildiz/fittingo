@@ -138,6 +138,11 @@ function ornek(): TumVeriler {
       },
     ],
     hedefler: [{ baslangic: '2026-12-24', kalori: 2200, protein: 150, karbonhidrat: 220, yag: 70 }],
+    vucutOlculeri: [
+      { gun: '2026-12-20', kilo: 70.5, bel: null },
+      { gun: '2026-12-24', kilo: 70, bel: 80.5 },
+    ],
+    vucutBilgileri: [{ kimlik: 'ben', boy: 170, hedefKilo: null }],
   } satisfies TumVeriler)
 }
 
@@ -181,6 +186,8 @@ test('yedek, boş uygulamaya yüklenince bütün kayıtlar birebir döner', asyn
     antrenmanlar: [],
     aktiviteler: [],
     hedefler: [],
+    vucutOlculeri: [],
+    vucutBilgileri: [],
   }
   expect(await yeni.vt.tumVerileriGetir()).toEqual(bos)
   const sonuc = yeni.y.yedegiOku(icerik)
@@ -293,6 +300,16 @@ test('tek hatalı kayıt bile yedeğin tamamını reddettirir', async () => {
     (d) => (d.veriler.aktiviteler[5].tur = 'toString'),
     (d) => delete d.veriler.aktiviteler[6].olculer.biz,
     (d) => delete d.veriler.aktiviteler[6].olculer,
+    (d) => delete d.veriler.vucutOlculeri,
+    (d) => (d.veriler.vucutOlculeri[0].kilo = 0),
+    (d) => (d.veriler.vucutOlculeri[0].kilo = '70'),
+    (d) => delete d.veriler.vucutOlculeri[0].bel,
+    (d) => (d.veriler.vucutOlculeri[0].gun = '2026-02-30'),
+    (d) => (d.veriler.vucutOlculeri[0].gun = '2026-12-24'),
+    (d) => delete d.veriler.vucutBilgileri,
+    (d) => (d.veriler.vucutBilgileri[0].kimlik = 'baska'),
+    (d) => (d.veriler.vucutBilgileri[0].boy = -1),
+    (d) => delete d.veriler.vucutBilgileri[0].hedefKilo,
   ]
   for (const boz of bozmalar) expect(await hataVer(boz), boz.toString()).toContain('hatalı kayıt')
 })
@@ -304,8 +321,10 @@ function hazirsizOrnek(): TumVeriler {
   return turlerBos({ ...veriler, gelenHazirBesinler: [], aktiviteler: [] })
 }
 
-/** Türden önceki dosyada bulunmayan alanları çıkarır. */
+/** Türden önceki dosyada bulunmayan alanları ve tabloları çıkarır. */
 function turleriSil(veriler: any) {
+  delete veriler.vucutOlculeri
+  delete veriler.vucutBilgileri
   for (const sablon of veriler.sablonlar) for (const alan of ['tur', 'not', 'hedefler']) delete sablon[alan]
   for (const antrenman of veriler.antrenmanlar) {
     for (const alan of ['tur', 'not']) delete antrenman[alan]
@@ -320,7 +339,7 @@ function turlerBos(veriler: ReturnType<typeof ornek>) {
     Object.assign(antrenman, { tur: null, not: '' })
     for (const hareket of antrenman.hareketler) hareket.hedef = ''
   }
-  return veriler
+  return Object.assign(veriler, { vucutOlculeri: [], vucutBilgileri: [] })
 }
 
 /** Önceki bir sürümün yazdığı dosyayı yükler; sonradan eklenen her şey dosyadan çıkarılır. */
@@ -422,6 +441,16 @@ test('antrenman türlerinden önce alınmış yedek bütün kayıtlarıyla yükl
   const sonuc = y.yedegiOku(JSON.stringify(eski))
   if ('hata' in sonuc) throw new Error(sonuc.hata)
   expect(sonuc.yedek.veriler).toEqual(turlerBos(ornek()))
+})
+
+test('vücut ölçülerinden önce alınmış yedek bütün kayıtlarıyla yüklenir', async () => {
+  const { y } = await yukle()
+  const eski = { ...JSON.parse(y.yedekOlustur(ornek(), simdi).icerik), surum: 12 }
+  delete eski.veriler.vucutOlculeri
+  delete eski.veriler.vucutBilgileri
+  const sonuc = y.yedegiOku(JSON.stringify(eski))
+  if ('hata' in sonuc) throw new Error(sonuc.hata)
+  expect(sonuc.yedek.veriler).toEqual({ ...ornek(), vucutOlculeri: [], vucutBilgileri: [] })
 })
 
 test('silinen hazır besin, yedekten dönünce de geri gelmez', async () => {

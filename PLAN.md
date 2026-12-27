@@ -19,11 +19,11 @@ Tek kişinin iPhone'da kullanacağı, internetsiz çalışan spor ve beslenme ta
 | Aktiviteler | Ağırlık (push, pull, bacak), halı saha, koşu, yürüyüş, dinlenme ve özel tür; aynı güne birden çok |
 | Aktivite ayrıntısı | Koşu: süre, km, tempo. Halı saha: skor, gol, asist. Ağırlık: bugünkü antrenman kaydı (set, ağırlık, tekrar, süre) |
 | Antrenman programı | Haftanın günlerine bağlı değil, sabit bir düzeni yok |
-| Vücut hedefi | Kilo |
+| Vücut hedefi | Kilo, tarihsiz |
 | Günlük hedefler | 3 hedef; her gün aynı olmak zorunda değil, kimi sabit kalır (adım gibi). Antrenmansız günde spor hedefi olmaz. Su hedefi bu 3'ün dışında, her gün ayrıca durur |
 | Seri | 3 hedefin 2'si yapılınca sürer, 3'ü yapılınca ateş işareti çıkar; 1 veya 0 seriyi bozar |
 | Görünüm | "Dolan gün" tasarımı, koyu ve açık tema; kuralları `DESIGN.md`'de |
-| Grafik | Yalnızca vücut ölçülerinde, haftalık ve aylık |
+| Grafik | Yalnızca vücut ölçülerinde; süresi 1 haftadan tüm zamanlara kadar seçilir |
 | Geri yükleme | Yedek, mevcut verinin yerine geçer |
 | Deneme | `deneme` dalından yayınlanır, "çalıştı" denince `main` dalına geçer |
 
@@ -168,9 +168,9 @@ Kurallar:
 
 | Parça | İş | Bitti sayılması için |
 |---|---|---|
-| 5.1 (V) | Boy, kilo, bel ve hedef kaydı | Günde tek ölçü; düzeltilir, silinir |
+| 5.1 (V, denemede) | Boy, kilo, bel ve hedef kaydı; Terazi ekranı | Günde tek ölçü; düzeltilir, silinir; aynı güne ikincisinde sorar |
 | 5.2 | 7 günlük ortalama | Eksik günler testli; olmayan gün sıfır sayılmaz |
-| 5.3 | Haftalık ve aylık grafik | İki temada okunur; tek ölçüyle ve boşken de düzgün görünür |
+| 5.3 | "Değişimi gör": Basamak ekranı; 1 hafta, 1, 3 ve 6 ay, 1 yıl, tümü; kilo ve bel | 6 ay ve 1 yılda basamak haftanın ortalamasıdır; iki temada okunur; tek ölçüyle ve boşken de düzgün görünür |
 
 ### 6. Disiplin
 
@@ -191,7 +191,6 @@ Tahmin edilmeyecek; ilgili parçadan önce sorulacak.
 
 | Parça | Soru |
 |---|---|
-| 5.1 | Kilo hedefinin tarihi olacak mı? |
 | 6.1 | Sabit hedefler hangileri, öbürleri ne zaman seçilecek? Su bardak bardak mı işaretlenecek? Kalori ve antrenman kayıttan kendiliğinden işaretlensin mi? |
 | 6.3 | Su hedefi seriyi etkiler mi? 2/3 kuralı varken ayrı bir hafif güne gerek var mı? |
 
