@@ -4,16 +4,18 @@ import { AktiviteFormu } from './AktiviteFormu'
 import { AktiviteKarti, AntrenmanKarti } from './AktiviteKarti'
 import { AntrenmanEkrani, DevamEt } from './AntrenmanEkrani'
 import { AntrenmanPenceresi } from './AntrenmanPenceresi'
+import { AyTakvimi } from './AyTakvimi'
 import { BosListe } from './BosListe'
 import { gunEkle, gunTarihi } from './gun'
 import {
+  ayinGunleri,
+  ayYazisi,
   farkYazisi,
+  gunleriTopla,
   gunuOzetle,
   haftaninGunleri,
   haftaYazisi,
-  haftayiTopla,
-  type HaftaKayitlari,
-  type HaftaToplami,
+  type TakvimKayitlari,
 } from './hafta'
 import { HaftaSeridi } from './HaftaSeridi'
 import { Ikon } from './Ikon'
@@ -77,41 +79,44 @@ type AcikForm =
   | { tur: 'aktivite'; aktiviteTuru: AktiviteTuru; gun: string; aktivite: Aktivite | null }
   | { tur: 'antrenman'; antrenman: Antrenman }
 
-interface Okunan extends HaftaKayitlari {
-  /** Haftanın pazartesisi */
-  pazartesi: string
+interface Okunan extends TakvimKayitlari {
+  /** Okunan ilk ve son gün */
+  aralik: string
   hareketler: Hareket[]
 }
 
-/** Hafta şeridi, seçili günün aktiviteleri ve o gün biten ağırlık antrenmanları */
+/** Hafta şeridi veya ay takvimi, seçili günün aktiviteleri ve o gün biten ağırlık antrenmanları */
 function SporGunu({ acik, ustRenkDegisti }: Ozellikler) {
   const { bugun, gun, gunSec } = useGun()
   const [okunan, setOkunan] = useState<Okunan>()
   const [form, setForm] = useState<AcikForm>()
   const [hata, setHata] = useState('')
-  const gunler = haftaninGunleri(gun)
-  const pazartesi = gunler[0]!
-  const pazar = gunler[6]!
-  const istenen = useRef(pazartesi)
+  const [ayAcik, setAyAcik] = useState(false)
+  const donemGunleri = ayAcik ? ayinGunleri : haftaninGunleri
+  const gunler = donemGunleri(gun)
+  const ilk = gunler[0]!
+  const son = gunler.at(-1)!
+  const aralik = `${ilk} ${son}`
+  const istenen = useRef(aralik)
 
   const oku = useCallback(async () => {
-    istenen.current = pazartesi
+    istenen.current = aralik
     try {
       const [aktiviteler, ogunKayitlari, antrenmanlar, hedefler, hareketler] = await Promise.all([
-        aktiviteleriGetir(pazartesi, pazar),
-        ogunKayitlariniGetir(pazartesi, pazar),
+        aktiviteleriGetir(ilk, son),
+        ogunKayitlariniGetir(ilk, son),
         antrenmanlariGetir(),
         hedefleriGetir(),
         hareketleriGetir(),
       ])
-      // Hızlı hafta değişiminde geç gelen eski hafta, yenisinin yerine geçmesin.
-      if (istenen.current !== pazartesi) return
-      setOkunan({ pazartesi, aktiviteler, ogunKayitlari, antrenmanlar, hedefler, hareketler })
+      // Hızlı geçişlerde geç gelen eski hafta veya ay, yenisinin yerine geçmesin.
+      if (istenen.current !== aralik) return
+      setOkunan({ aralik, aktiviteler, ogunKayitlari, antrenmanlar, hedefler, hareketler })
       setHata('')
     } catch {
       setHata('Kayıtlar okunamadı. Uygulamayı kapatıp yeniden aç.')
     }
-  }, [pazartesi, pazar])
+  }, [aralik, ilk, son])
 
   useEffect(() => {
     if (acik) void oku()
@@ -126,33 +131,47 @@ function SporGunu({ acik, ustRenkDegisti }: Ozellikler) {
     void oku()
   }
 
-  // Başka haftanın kayıtları bir an bile görünmesin.
-  const hafta =
-    okunan?.pazartesi === pazartesi ? gunler.map((g) => gunuOzetle(g, okunan)) : undefined
-  const gunun = hafta?.find((ozet) => ozet.gun === gun)
+  // Başka haftanın veya ayın kayıtları bir an bile görünmesin.
+  const ozetler =
+    okunan?.aralik === aralik ? gunler.map((g) => gunuOzetle(g, okunan)) : undefined
+  const toplam = ozetler && gunleriTopla(ozetler)
+  const gunun = ozetler?.find((ozet) => ozet.gun === gun)
   const suren = okunan?.antrenmanlar.find(({ bitis }) => bitis === null)
-  const sonrakiPazar = gunEkle(pazar, 7)
+  const sonrakiSon = donemGunleri(gunEkle(son, 1)).at(-1)!
+  const donem = ayAcik ? 'ay' : 'hafta'
+  const Takvim = ayAcik ? AyTakvimi : HaftaSeridi
 
   return (
     <>
       <div className="gun-satiri">
-        <button type="button" aria-label="Önceki hafta" onClick={() => gunSec(gunEkle(pazartesi, -1))}>
+        <button type="button" aria-label={`Önceki ${donem}`} onClick={() => gunSec(gunEkle(ilk, -1))}>
           <Ikon ad="sol" />
         </button>
-        <p aria-live="polite">{haftaYazisi(gunler, bugun)}</p>
         <button
           type="button"
-          aria-label="Sonraki hafta"
-          disabled={pazar >= bugun}
-          onClick={() => gunSec(sonrakiPazar < bugun ? sonrakiPazar : bugun)}
+          className="donem-dugmesi"
+          aria-expanded={ayAcik}
+          onClick={() => setAyAcik(!ayAcik)}
+        >
+          <span aria-live="polite">
+            {ayAcik ? ayYazisi(gun, bugun) : haftaYazisi(gunler, bugun)}
+          </span>
+          <Ikon ad={ayAcik ? 'yukari' : 'asagi'} boyut={18} />
+          <span className="gizli-yazi">{ayAcik ? 'Haftayı göster' : 'Ayı göster'}</span>
+        </button>
+        <button
+          type="button"
+          aria-label={`Sonraki ${donem}`}
+          disabled={son >= bugun}
+          onClick={() => gunSec(sonrakiSon < bugun ? sonrakiSon : bugun)}
         >
           <Ikon ad="sag" />
         </button>
       </div>
 
       <div className="kaydirilan spor-gunu">
-        <HaftaSeridi
-          gunler={hafta ?? gunler.map((g) => ({ gun: g, kayitlar: [], kaloriFarki: null }))}
+        <Takvim
+          gunler={ozetler ?? gunler.map((g) => ({ gun: g, kayitlar: [], kaloriFarki: null }))}
           secili={gun}
           bugun={bugun}
           sec={gunSec}
@@ -199,7 +218,7 @@ function SporGunu({ acik, ustRenkDegisti }: Ozellikler) {
             </button>
           )}
         </div>
-        {hafta && gunun && (
+        {toplam && gunun && (
           <div className="gun-dipnotu soluk">
             {gunun.kaloriFarki !== null && (
               <p>
@@ -207,7 +226,10 @@ function SporGunu({ acik, ustRenkDegisti }: Ozellikler) {
                 <strong>{farkYazisi(gunun.kaloriFarki)} kcal</strong>
               </p>
             )}
-            <HaftaToplamiYazisi {...haftayiTopla(hafta)} />
+            <p>
+              {ayAcik ? 'Ay' : 'Hafta'} toplamı: {toplam.aktivite} aktivite
+              {toplam.dinlenme > 0 && `, ${toplam.dinlenme} dinlenme`}
+            </p>
           </div>
         )}
       </div>
@@ -251,14 +273,6 @@ function SporGunu({ acik, ustRenkDegisti }: Ozellikler) {
         />
       )}
     </>
-  )
-}
-
-function HaftaToplamiYazisi({ aktivite, dinlenme }: HaftaToplami) {
-  return (
-    <p>
-      Hafta toplamı: {aktivite} aktivite{dinlenme > 0 && `, ${dinlenme} dinlenme`}
-    </p>
   )
 }
 

@@ -1332,8 +1332,14 @@ h1:focus {
   background: none;
 }
 
-.gun-satiri p {
-  margin: 0;
+.gun-satiri .donem-dugmesi {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  width: auto;
+  padding: 0 0.9rem;
+  font-weight: 700;
 }
 
 .aktiviteler {
@@ -1700,6 +1706,78 @@ h1:focus {
   margin-top: auto;
   font-size: 0.71875rem;
   letter-spacing: -0.03em;
+}
+
+/* Aylık takvim */
+.ay-takvimi {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.2rem;
+  margin: 0 -0.25rem 1.1rem;
+}
+
+.ay-basligi {
+  color: var(--soluk);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ay-gunu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  height: 3.35rem;
+  padding: 0.25rem 0 0;
+  border-radius: 0.9rem;
+  background: var(--kart);
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+/* Yedi başlıktan sonraki ilk gün, kendi haftanın gününe oturur. */
+.ay-basligi + .ay-gunu {
+  grid-column-start: var(--ilk-sutun);
+}
+
+.ay-gunu[aria-current] {
+  box-shadow: inset 0 0 0 2px var(--vurgu);
+}
+
+.ay-gunu[aria-pressed='true'] {
+  box-shadow: none;
+  background: var(--dugme);
+}
+
+.ay-gunu[aria-pressed='true'] > strong {
+  color: var(--dugme-yazi);
+}
+
+.ay-gunu:disabled {
+  background: none;
+  opacity: 1;
+  color: var(--soluk);
+}
+
+.ay-gunu .gun-ikonu {
+  position: relative;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.gun-sayisi {
+  position: absolute;
+  top: -0.3rem;
+  right: -0.45rem;
+  min-width: 1.05rem;
+  border-radius: 0.55rem;
+  background: var(--yazi);
+  color: var(--zemin);
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.05rem;
+  text-align: center;
 }
 
 .gun-basligi {

@@ -1,26 +1,21 @@
-import { AKTIVITE_ADLARI } from './aktivite'
-import { gunOku, gunTarihi } from './gun'
-import { farkYazisi, sigdir, type GunKaydi } from './hafta'
+import { gunOku } from './gun'
+import { farkYazisi, gunEtiketi, sigdir, type GunOzeti } from './hafta'
 import { Ikon } from './Ikon'
 
-function kayitAdi(kayit: GunKaydi): string {
-  if (kayit.tur === 'antrenman') return kayit.antrenman.ad
-  return kayit.aktivite.tur === 'ozel' ? kayit.aktivite.ad : AKTIVITE_ADLARI[kayit.tur]
-}
-
-interface Ozellikler {
+export interface TakvimOzellikleri {
   /** Kayıtlar okunana kadar günlerin içi boştur. */
-  gunler: { gun: string; kayitlar: GunKaydi[]; kaloriFarki: number | null }[]
+  gunler: GunOzeti[]
   secili: string
   bugun: string
   sec: (gun: string) => void
 }
 
 /** Haftanın yedi günü: yapılan sporların ikonları ve altta kalori farkı */
-export function HaftaSeridi({ gunler, secili, bugun, sec }: Ozellikler) {
+export function HaftaSeridi({ gunler, secili, bugun, sec }: TakvimOzellikleri) {
   return (
     <div className="hafta-seridi">
-      {gunler.map(({ gun, kayitlar, kaloriFarki }) => {
+      {gunler.map((ozet) => {
+        const { gun, kayitlar, kaloriFarki } = ozet
         const { gorunen, kalan } = sigdir(kayitlar)
         const tarih = gunOku(gun)
         const fark = kaloriFarki === null ? '' : farkYazisi(kaloriFarki)
@@ -31,13 +26,7 @@ export function HaftaSeridi({ gunler, secili, bugun, sec }: Ozellikler) {
             className="serit-gunu"
             aria-pressed={gun === secili}
             aria-current={gun === bugun ? 'date' : undefined}
-            aria-label={[
-              gunTarihi(gun, bugun),
-              ...kayitlar.map(kayitAdi),
-              fark && `hedefe göre ${fark} kcal`,
-            ]
-              .filter(Boolean)
-              .join(', ')}
+            aria-label={gunEtiketi(ozet, bugun)}
             disabled={gun > bugun}
             onClick={() => sec(gun)}
           >

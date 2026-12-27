@@ -1,13 +1,17 @@
 import { expect, test } from 'vitest'
 import {
+  ayinGunleri,
+  ayYazisi,
   farkYazisi,
+  gunEtiketi,
   gunuOzetle,
   haftaninGunleri,
   haftaYazisi,
-  haftayiTopla,
+  gunleriTopla,
   sigdir,
-  type HaftaKayitlari,
+  type TakvimKayitlari,
 } from './hafta'
+import { haftaGunuSirasi } from './gun'
 import type { Aktivite, Antrenman, OgunKaydi } from './veritabani'
 
 const uclar = (gun: string) => {
@@ -67,7 +71,7 @@ const antrenman = (baslangic: Date, bitti: boolean): Antrenman => ({
   bitis: bitti ? baslangic.getTime() + 3_600_000 : null,
   hareketler: [],
 })
-const bos: HaftaKayitlari = { aktiviteler: [], antrenmanlar: [], ogunKayitlari: [], hedefler: [] }
+const bos: TakvimKayitlari = { aktiviteler: [], antrenmanlar: [], ogunKayitlari: [], hedefler: [] }
 
 test('kalori farkı, o gün geçerli olan hedefe göre hesaplanır', () => {
   const kayitlar = {
@@ -109,7 +113,7 @@ test('hafta toplamı sporları ve dinlenmeyi sayar, her günün kalori farkı ke
     -1700,
     null,
   ])
-  expect(haftayiTopla(gunler)).toEqual({ aktivite: 1, dinlenme: 1 })
+  expect(gunleriTopla(gunler)).toEqual({ aktivite: 1, dinlenme: 1 })
 })
 
 test('biten antrenman başladığı günde görünür, süren görünmez; sıra zamana göredir', () => {
@@ -134,4 +138,50 @@ test('fark işaretiyle yazılır, sığmayan ikonlar sayılır', () => {
   expect([200, -200, -1250, 0].map(farkYazisi)).toEqual(['+200', '−200', '−1.250', '0'])
   expect(sigdir([1, 2])).toEqual({ gorunen: [1, 2], kalan: 0 })
   expect(sigdir([1, 2, 3])).toEqual({ gorunen: [1], kalan: 2 })
+})
+
+test('ayın günleri eksiksizdir: 28, 29, 30 ve 31 çeken aylar', () => {
+  const ay = (gun: string) => {
+    const gunler = ayinGunleri(gun)
+    expect(new Set(gunler).size).toBe(gunler.length)
+    return [gunler.length, gunler[0], gunler.at(-1)]
+  }
+  expect(ay('2027-02-14')).toEqual([28, '2027-02-01', '2027-02-28'])
+  expect(ay('2028-02-29')).toEqual([29, '2028-02-01', '2028-02-29'])
+  expect(ay('2026-11-30')).toEqual([30, '2026-11-01', '2026-11-30'])
+  expect(ay('2026-12-31')).toEqual([31, '2026-12-01', '2026-12-31'])
+  expect(ay('2027-01-01')).toEqual([31, '2027-01-01', '2027-01-31'])
+  // Saatlerin değiştiği aylar
+  expect(ay('2026-03-29')).toEqual([31, '2026-03-01', '2026-03-31'])
+  expect(ay('2026-10-25')).toEqual([31, '2026-10-01', '2026-10-31'])
+})
+
+test('ayın ilk günü doğru sütundadır', () => {
+  expect(haftaGunuSirasi('2026-06-01')).toBe(0)
+  expect(haftaGunuSirasi('2026-11-01')).toBe(6)
+  expect(haftaGunuSirasi('2026-12-01')).toBe(1)
+})
+
+test('ayın adı başka yılda yılıyla yazılır', () => {
+  expect(ayYazisi('2026-12-05', '2026-12-27')).toBe('Aralık')
+  expect(ayYazisi('2026-12-05', '2027-01-03')).toBe('Aralık 2026')
+})
+
+test('aynı gün haftada ve ayda aynı özeti verir; başka ayın kaydı karışmaz', () => {
+  const kayitlar = {
+    ...bos,
+    aktiviteler: [dinlenme('2026-12-31', 1), dinlenme('2027-01-01', 2)],
+    antrenmanlar: [antrenman(new Date(2026, 11, 31, 18), true)],
+    ogunKayitlari: [ogun('2026-12-31', 1800)],
+    hedefler: [hedef('2026-12-01', 2000)],
+  }
+  const ozetle = (gunler: string[]) => gunler.map((gun) => gunuOzetle(gun, kayitlar))
+  const hafta = ozetle(haftaninGunleri('2026-12-31'))
+  const ay = ozetle(ayinGunleri('2026-12-31'))
+  expect(ay.at(-1)).toEqual(hafta[3])
+  expect(gunEtiketi(ay.at(-1)!, '2026-12-31')).toBe(
+    '31 Aralık Perşembe, Dinlenme, İtiş günü, hedefe göre −200 kcal',
+  )
+  expect(gunleriTopla(ay)).toEqual({ aktivite: 1, dinlenme: 1 })
+  expect(gunleriTopla(hafta)).toEqual({ aktivite: 1, dinlenme: 2 })
 })

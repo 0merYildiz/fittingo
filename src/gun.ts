@@ -10,6 +10,11 @@ export function gunOku(gun: string): Date {
   return new Date(yil!, ay! - 1, gunSayisi)
 }
 
+/** Pazartesi 0, pazar 6 */
+export function haftaGunuSirasi(gun: string): number {
+  return (gunOku(gun).getDay() + 6) % 7
+}
+
 export function gunEkle(gun: string, fark: number): string {
   const tarih = gunOku(gun)
   tarih.setDate(tarih.getDate() + fark)
