@@ -5,7 +5,7 @@ export function gunYaz(tarih: Date): string {
   return `${tarih.getFullYear()}-${ikiHane(tarih.getMonth() + 1)}-${ikiHane(tarih.getDate())}`
 }
 
-function gunOku(gun: string): Date {
+export function gunOku(gun: string): Date {
   const [yil, ay, gunSayisi] = gun.split('-').map(Number)
   return new Date(yil!, ay! - 1, gunSayisi)
 }

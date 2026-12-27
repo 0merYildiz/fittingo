@@ -407,9 +407,10 @@ export async function tarifSil(id: string): Promise<void> {
   await db.delete('tarifler', id)
 }
 
-export async function ogunKayitlariniGetir(gun: string): Promise<OgunKaydi[]> {
+/** `son` verilirse iki gün arasındaki, uçlar dahil, bütün kayıtlar */
+export async function ogunKayitlariniGetir(gun: string, son = gun): Promise<OgunKaydi[]> {
   const db = await veritabaniniAc()
-  const kayitlar = await db.getAllFromIndex('ogunKayitlari', 'gun', gun)
+  const kayitlar = await db.getAllFromIndex('ogunKayitlari', 'gun', IDBKeyRange.bound(gun, son))
   return kayitlar.sort((a, b) => a.eklenme - b.eklenme)
 }
 
@@ -435,6 +436,11 @@ export async function hedefGetir(gun: string): Promise<Hedef | null> {
     .transaction('hedefler')
     .store.openCursor(IDBKeyRange.upperBound(gun), 'prev')
   return imlec?.value ?? null
+}
+
+export async function hedefleriGetir(): Promise<Hedef[]> {
+  const db = await veritabaniniAc()
+  return db.getAll('hedefler')
 }
 
 /** Aynı gün ikinci kez kaydedilen hedef öncekinin yerine geçer. */
@@ -540,9 +546,10 @@ export async function antrenmanSil(id: string): Promise<void> {
   await db.delete('antrenmanlar', id)
 }
 
-export async function aktiviteleriGetir(gun: string): Promise<Aktivite[]> {
+/** `son` verilirse iki gün arasındaki, uçlar dahil, bütün aktiviteler */
+export async function aktiviteleriGetir(gun: string, son = gun): Promise<Aktivite[]> {
   const db = await veritabaniniAc()
-  const aktiviteler = await db.getAllFromIndex('aktiviteler', 'gun', gun)
+  const aktiviteler = await db.getAllFromIndex('aktiviteler', 'gun', IDBKeyRange.bound(gun, son))
   return aktiviteler.sort((a, b) => a.eklenme - b.eklenme)
 }
 

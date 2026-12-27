@@ -656,3 +656,19 @@ test('onuncu sürümdeki aktiviteler ve öbür kayıtlar aynen korunur, yeni spo
   expect(sonra.slice(0, 5)).toEqual(aktiviteler)
   expect(sonra[5]).toMatchObject({ tur: 'yuzme', olculer: { metre: 1500 } })
 })
+
+test('haftanın kayıtları, uçtaki günler dahil ve başka hafta karışmadan okunur', async () => {
+  const vt = await import('./veritabani')
+  const { ogunKaydiOlustur } = await import('./hesap')
+  const kopya = { ...yulaf, degerler: yulaf.degerler! }
+  const gunler = ['2026-12-27', '2026-12-28', '2027-01-03', '2027-01-04']
+  for (const gun of gunler) {
+    await vt.aktiviteEkle(gun, { tur: 'dinlenme', not: '' })
+    await vt.ogunKaydiEkle(ogunKaydiOlustur(gun, 'ogle', 'a', kopya, { tur: 'birim', sayi: 50 }))
+  }
+  const beklenen = ['2026-12-28', '2027-01-03']
+  const aktiviteler = await vt.aktiviteleriGetir('2026-12-28', '2027-01-03')
+  expect(aktiviteler.map(({ gun }) => gun).sort()).toEqual(beklenen)
+  const ogunler = await vt.ogunKayitlariniGetir('2026-12-28', '2027-01-03')
+  expect(ogunler.map(({ gun }) => gun).sort()).toEqual(beklenen)
+})

@@ -1,11 +1,21 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { AKTIVITE_ADLARI, AKTIVITE_TURLERI } from './aktivite'
 import { AktiviteFormu } from './AktiviteFormu'
 import { AktiviteKarti, AntrenmanKarti } from './AktiviteKarti'
 import { AntrenmanEkrani, DevamEt } from './AntrenmanEkrani'
 import { AntrenmanPenceresi } from './AntrenmanPenceresi'
 import { BosListe } from './BosListe'
-import { gunEkle, gunTarihi, gunYaz } from './gun'
+import { gunEkle, gunTarihi } from './gun'
+import {
+  farkYazisi,
+  gunuOzetle,
+  haftaninGunleri,
+  haftaYazisi,
+  haftayiTopla,
+  type HaftaKayitlari,
+  type HaftaToplami,
+} from './hafta'
+import { HaftaSeridi } from './HaftaSeridi'
 import { Ikon } from './Ikon'
 import { Pencere } from './Pencere'
 import { useGun } from './useGun'
@@ -13,6 +23,8 @@ import {
   aktiviteleriGetir,
   antrenmanlariGetir,
   hareketleriGetir,
+  hedefleriGetir,
+  ogunKayitlariniGetir,
   type Aktivite,
   type AktiviteTuru,
   type Antrenman,
@@ -65,33 +77,41 @@ type AcikForm =
   | { tur: 'aktivite'; aktiviteTuru: AktiviteTuru; gun: string; aktivite: Aktivite | null }
   | { tur: 'antrenman'; antrenman: Antrenman }
 
-interface Okunan {
-  gun: string
-  aktiviteler: Aktivite[]
-  antrenmanlar: Antrenman[]
+interface Okunan extends HaftaKayitlari {
+  /** Haftanın pazartesisi */
+  pazartesi: string
   hareketler: Hareket[]
 }
 
-/** Seçili günün aktiviteleri ve o gün biten ağırlık antrenmanları */
+/** Hafta şeridi, seçili günün aktiviteleri ve o gün biten ağırlık antrenmanları */
 function SporGunu({ acik, ustRenkDegisti }: Ozellikler) {
   const { bugun, gun, gunSec } = useGun()
   const [okunan, setOkunan] = useState<Okunan>()
   const [form, setForm] = useState<AcikForm>()
   const [hata, setHata] = useState('')
+  const gunler = haftaninGunleri(gun)
+  const pazartesi = gunler[0]!
+  const pazar = gunler[6]!
+  const istenen = useRef(pazartesi)
 
   const oku = useCallback(async () => {
+    istenen.current = pazartesi
     try {
-      const [aktiviteler, antrenmanlar, hareketler] = await Promise.all([
-        aktiviteleriGetir(gun),
+      const [aktiviteler, ogunKayitlari, antrenmanlar, hedefler, hareketler] = await Promise.all([
+        aktiviteleriGetir(pazartesi, pazar),
+        ogunKayitlariniGetir(pazartesi, pazar),
         antrenmanlariGetir(),
+        hedefleriGetir(),
         hareketleriGetir(),
       ])
-      setOkunan({ gun, aktiviteler, antrenmanlar, hareketler })
+      // Hızlı hafta değişiminde geç gelen eski hafta, yenisinin yerine geçmesin.
+      if (istenen.current !== pazartesi) return
+      setOkunan({ pazartesi, aktiviteler, ogunKayitlari, antrenmanlar, hedefler, hareketler })
       setHata('')
     } catch {
       setHata('Kayıtlar okunamadı. Uygulamayı kapatıp yeniden aç.')
     }
-  }, [gun])
+  }, [pazartesi, pazar])
 
   useEffect(() => {
     if (acik) void oku()
@@ -106,61 +126,73 @@ function SporGunu({ acik, ustRenkDegisti }: Ozellikler) {
     void oku()
   }
 
-  // Hızlı gün değişiminde başka günün kayıtları bir an bile görünmesin.
-  const gunun = okunan?.gun === gun ? okunan : undefined
+  // Başka haftanın kayıtları bir an bile görünmesin.
+  const hafta =
+    okunan?.pazartesi === pazartesi ? gunler.map((g) => gunuOzetle(g, okunan)) : undefined
+  const gunun = hafta?.find((ozet) => ozet.gun === gun)
   const suren = okunan?.antrenmanlar.find(({ bitis }) => bitis === null)
-  const kartlar = gunun && [
-    ...gunun.aktiviteler.map((aktivite) => ({
-      zaman: aktivite.eklenme,
-      kart: (
-        <AktiviteKarti
-          key={aktivite.id}
-          aktivite={aktivite}
-          sec={() => setForm({ tur: 'aktivite', aktiviteTuru: aktivite.tur, gun, aktivite })}
-        />
-      ),
-    })),
-    ...gunun.antrenmanlar
-      .filter(({ baslangic, bitis }) => bitis !== null && gunYaz(new Date(baslangic)) === gun)
-      .map((antrenman) => ({
-        zaman: antrenman.baslangic,
-        kart: (
-          <AntrenmanKarti
-            key={antrenman.id}
-            antrenman={antrenman}
-            sec={() => setForm({ tur: 'antrenman', antrenman })}
-          />
-        ),
-      })),
-  ]
+  const sonrakiPazar = gunEkle(pazar, 7)
 
   return (
     <>
       <div className="gun-satiri">
-        <button type="button" aria-label="Önceki gün" onClick={() => gunSec(gunEkle(gun, -1))}>
+        <button type="button" aria-label="Önceki hafta" onClick={() => gunSec(gunEkle(pazartesi, -1))}>
           <Ikon ad="sol" />
         </button>
-        <p aria-live="polite">{gunTarihi(gun, bugun)}</p>
+        <p aria-live="polite">{haftaYazisi(gunler, bugun)}</p>
         <button
           type="button"
-          aria-label="Sonraki gün"
-          disabled={gun >= bugun}
-          onClick={() => gunSec(gunEkle(gun, 1))}
+          aria-label="Sonraki hafta"
+          disabled={pazar >= bugun}
+          onClick={() => gunSec(sonrakiPazar < bugun ? sonrakiPazar : bugun)}
         >
           <Ikon ad="sag" />
         </button>
       </div>
 
       <div className="kaydirilan spor-gunu">
+        <HaftaSeridi
+          gunler={hafta ?? gunler.map((g) => ({ gun: g, kayitlar: [], kaloriFarki: null }))}
+          secili={gun}
+          bugun={bugun}
+          sec={gunSec}
+        />
         {hata && (
           <p className="hata" role="alert">
             {hata}
           </p>
         )}
         {suren && <DevamEt suren={suren} ac={() => setForm({ tur: 'antrenman', antrenman: suren })} />}
+        <h2 className="gun-basligi">
+          {gunTarihi(gun, bugun)}
+          {gunun && gunun.kaloriFarki !== null && (
+            <span className="soluk">{farkYazisi(gunun.kaloriFarki)} kcal</span>
+          )}
+        </h2>
         <div className="aktiviteler">
-          {kartlar?.sort((a, b) => a.zaman - b.zaman).map(({ kart }) => kart)}
-          {kartlar?.length === 0 && (
+          {gunun?.kayitlar.map((kayit) =>
+            kayit.tur === 'antrenman' ? (
+              <AntrenmanKarti
+                key={kayit.antrenman.id}
+                antrenman={kayit.antrenman}
+                sec={() => setForm({ tur: 'antrenman', antrenman: kayit.antrenman })}
+              />
+            ) : (
+              <AktiviteKarti
+                key={kayit.aktivite.id}
+                aktivite={kayit.aktivite}
+                sec={() =>
+                  setForm({
+                    tur: 'aktivite',
+                    aktiviteTuru: kayit.tur,
+                    gun,
+                    aktivite: kayit.aktivite,
+                  })
+                }
+              />
+            ),
+          )}
+          {gunun?.kayitlar.length === 0 && (
             <BosListe
               ikon="kosu"
               yazi={gun === bugun ? 'Bugün henüz aktivite yok. Aşağıdan ekle.' : 'Bu gün aktivite yok.'}
@@ -172,6 +204,7 @@ function SporGunu({ acik, ustRenkDegisti }: Ozellikler) {
             </button>
           )}
         </div>
+        {hafta && <HaftaDipnotu {...haftayiTopla(hafta, bugun)} />}
       </div>
 
       <div className="alt-islem">
@@ -188,7 +221,7 @@ function SporGunu({ acik, ustRenkDegisti }: Ozellikler) {
       {form?.tur === 'secim' && (
         <TurSecimi
           gunYazisi={gunTarihi(gun, bugun)}
-          dinlenmeVar={!!gunun?.aktiviteler.some(({ tur }) => tur === 'dinlenme')}
+          dinlenmeVar={!!gunun?.kayitlar.some(({ tur }) => tur === 'dinlenme')}
           kapat={kapat}
           sec={(aktiviteTuru) => setForm({ tur: 'aktivite', aktiviteTuru, gun, aktivite: null })}
         />
@@ -213,6 +246,21 @@ function SporGunu({ acik, ustRenkDegisti }: Ozellikler) {
         />
       )}
     </>
+  )
+}
+
+function HaftaDipnotu({ aktivite, dinlenme, kaloriFarki, kaloriGunu }: HaftaToplami) {
+  return (
+    <div className="hafta-dipnotu soluk">
+      <p>
+        Hafta toplamı: {aktivite} aktivite{dinlenme > 0 && `, ${dinlenme} dinlenme`}
+      </p>
+      {kaloriGunu > 0 && (
+        <p>
+          Hedefe göre {farkYazisi(kaloriFarki)} kcal (biten {kaloriGunu} gün)
+        </p>
+      )}
+    </div>
   )
 }
 
