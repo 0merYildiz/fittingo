@@ -2,11 +2,13 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { sablonunHareketleri } from './antrenman'
 import {
   antrenmaniBitir,
+  gecenSefer,
   hareketiCikar,
   hareketleriEkle,
   setDuzelt,
   setEkle,
   setiDenetle,
+  setlerYazisi,
   setSayisi,
   setSil,
   setTaslagiOlustur,
@@ -16,7 +18,7 @@ import {
 } from './antrenmanKaydi'
 import { FormAlti, useFormIslemi } from './FormAlti'
 import { BosListe } from './BosListe'
-import { gunYaz, tarihVeSaat } from './gun'
+import { gunTarihi, gunYaz, tarihVeSaat } from './gun'
 import { HareketSecimi } from './HareketSecimi'
 import { Pencere, Soru } from './Pencere'
 import {
@@ -33,6 +35,8 @@ type SetSayilari = Pick<SetKaydi, 'agirlik' | 'tekrar'>
 
 interface Ozellikler {
   antrenman: Antrenman
+  /** Geçen seferi bulmak için bütün antrenmanlar */
+  antrenmanlar: Antrenman[]
   hareketler: Hareket[]
   hareketEklendi: () => Promise<void>
   /** Her değişiklik anında kaydedildiği için kapatmak hiçbir şeyi kaybettirmez. */
@@ -44,6 +48,7 @@ type AcikSoru = { tur: 'bitir' } | { tur: 'sil' } | { tur: 'cikar'; hareket: Ant
 /** Süren antrenmanda set girilir; bitmiş antrenmanın setleri de burada düzeltilir. */
 export function AntrenmanPenceresi({
   antrenman: ilk,
+  antrenmanlar,
   hareketler,
   hareketEklendi,
   kapat,
@@ -109,6 +114,7 @@ export function AntrenmanPenceresi({
               <HareketKarti
                 key={hareket.hareketId}
                 hareket={hareket}
+                gecen={gecenSefer(hareket.hareketId, antrenman, antrenmanlar)}
                 mesgul={mesgul}
                 setSec={(sira) => setSeciliSet({ hareket, sira })}
                 cikar={
@@ -272,6 +278,8 @@ export function AntrenmanPenceresi({
 
 interface KartOzellikleri {
   hareket: AntrenmanHareketi
+  /** undefined: hareket ilk kez yapılıyor */
+  gecen: ReturnType<typeof gecenSefer>
   mesgul: boolean
   setSec: (sira: number) => void
   cikar?: () => void
@@ -279,10 +287,10 @@ interface KartOzellikleri {
 }
 
 /** Hareketin girilen setleri ve yeni setin kutuları. */
-function HareketKarti({ hareket, mesgul, setSec, cikar, ekle }: KartOzellikleri) {
+function HareketKarti({ hareket, gecen, mesgul, setSec, cikar, ekle }: KartOzellikleri) {
   const { hareketId, ad, tur, setler } = hareket
-  // Yeni set, bu antrenmandaki son setin sayılarıyla dolu gelir.
-  const [taslak, setTaslak] = useState(() => setTaslagiOlustur(setler.at(-1)))
+  // Yeni set, bu antrenmandaki son setin sayılarıyla dolu gelir; ilk set geçen seferin ilk setiyle.
+  const [taslak, setTaslak] = useState(() => setTaslagiOlustur(setler.at(-1) ?? gecen?.setler[0]))
   const [hata, setHata] = useState<{ alan: keyof SetTaslagi; hata: string }>()
 
   function gonder(olay: FormEvent) {
@@ -302,6 +310,18 @@ function HareketKarti({ hareket, mesgul, setSec, cikar, ekle }: KartOzellikleri)
           </button>
         )}
       </div>
+      <p className="gecen-sefer">
+        {gecen ? (
+          <>
+            <span className="soluk">
+              Geçen sefer, {gunTarihi(gunYaz(new Date(gecen.baslangic)), gunYaz(new Date()))}
+            </span>
+            <span>{setlerYazisi(gecen.setler)}</span>
+          </>
+        ) : (
+          <span className="soluk">Geçen sefer: Kayıt yok</span>
+        )}
+      </p>
       <ol className="setler">
         {setler.map((set, sira) => (
           <li key={sira}>

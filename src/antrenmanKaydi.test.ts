@@ -1,12 +1,14 @@
 import { expect, test } from 'vitest'
 import {
   antrenmaniBitir,
+  gecenSefer,
   hareketiCikar,
   hareketKopyala,
   hareketleriEkle,
   setDuzelt,
   setEkle,
   setiDenetle,
+  setlerYazisi,
   setSayisi,
   setSil,
   setTaslagiOlustur,
@@ -82,6 +84,48 @@ test('aynı hareket ikinci kez eklenmez, setleri korunur', () => {
   expect(sonuc.hareketler.map(({ ad }) => ad)).toEqual(['Bench press', 'Şınav', 'Barfiks'])
   expect(setSayisi(sonuc)).toBe(2)
   expect(hareketiCikar(sonuc, 'x')).toEqual(dolu)
+})
+
+const GUN = 24 * 60 * DAKIKA
+/** Bench press'i verilen ağırlıkla yapılmış, bitmiş antrenman */
+const eski = (gunOnce: number, agirlik: number, ad = 'İtiş günü'): Antrenman => ({
+  ...setEkle(bos, 'b', set(agirlik, 8, 0)),
+  id: `eski-${gunOnce}`,
+  ad,
+  baslangic: baslangic - gunOnce * GUN,
+  bitis: baslangic - gunOnce * GUN + 50 * DAKIKA,
+})
+
+test('geçen sefer, listenin sırasına ve şablona bakmadan en yakın önceki antrenmandır', () => {
+  const liste = [eski(9, 55), eski(2, 65, 'Başka şablon'), dolu, eski(5, 60)]
+  expect(gecenSefer('b', dolu, liste)).toEqual({
+    baslangic: baslangic - 2 * GUN,
+    setler: [set(65, 8, 0)],
+  })
+  expect(gecenSefer('b', dolu, [...liste].reverse())?.setler[0]?.agirlik).toBe(65)
+})
+
+test('ilk seferde geçen sefer yoktur', () => {
+  expect(gecenSefer('b', dolu, [dolu])).toBeUndefined()
+  // Hareket eski antrenmanda var ama seti yok
+  expect(gecenSefer('s', dolu, [eski(2, 65), dolu])).toBeUndefined()
+})
+
+test('bitmemiş antrenman geçen sefer sayılmaz', () => {
+  expect(gecenSefer('b', dolu, [{ ...eski(2, 65), bitis: null }, eski(5, 60)])?.setler[0]?.agirlik).toBe(60)
+})
+
+test('eski antrenman açılınca ondan sonrakiler gösterilmez', () => {
+  const liste = [dolu, eski(2, 65), eski(5, 60), eski(9, 55)]
+  expect(gecenSefer('b', eski(5, 60), liste)?.setler[0]?.agirlik).toBe(55)
+  expect(gecenSefer('b', eski(9, 55), liste)).toBeUndefined()
+})
+
+test('geçen seferin setleri tek satırda yazılır', () => {
+  expect(setlerYazisi([set(60, 8, 0), set(62.5, 6, 1)])).toBe(
+    '60\u00a0kg\u00a0×\u00a08 · 62,5\u00a0kg\u00a0×\u00a06',
+  )
+  expect(setlerYazisi([set(null, 12, 0), set(null, 9, 1)])).toBe('12, 9 tekrar')
 })
 
 test('bitirince set girilmeyen hareketler kayda girmez', () => {

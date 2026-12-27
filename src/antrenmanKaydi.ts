@@ -39,6 +39,32 @@ export function setYazisi({ agirlik, tekrar }: SetKaydi): string {
   return agirlik === null ? `${tekrar} tekrar` : `${sayiYaz(agirlik)} kg × ${tekrar}`
 }
 
+/** Birden çok set: "60 kg × 8 · 62,5 kg × 6" veya "12, 10, 9 tekrar". Satır, setin ortasından bölünmez. */
+export function setlerYazisi(setler: SetKaydi[]): string {
+  return setler.every(({ agirlik }) => agirlik === null)
+    ? `${setler.map(({ tekrar }) => tekrar).join(', ')} tekrar`
+    : setler.map((set) => setYazisi(set).replaceAll(' ', '\u00a0')).join(' · ')
+}
+
+/**
+ * Hareketin, verilen antrenmandan önceki son bitmiş antrenmandaki setleri.
+ * Eski bir antrenman açılırsa ondan sonrakilere bakılmaz.
+ */
+export function gecenSefer(
+  hareketId: string,
+  antrenman: Antrenman,
+  antrenmanlar: Antrenman[],
+): { baslangic: number; setler: SetKaydi[] } | undefined {
+  let son: { baslangic: number; setler: SetKaydi[] } | undefined
+  for (const { id, baslangic, bitis, hareketler } of antrenmanlar) {
+    if (id === antrenman.id || bitis === null || baslangic >= antrenman.baslangic) continue
+    if (son && son.baslangic >= baslangic) continue
+    const setler = hareketler.find((hareket) => hareket.hareketId === hareketId)?.setler
+    if (setler?.length) son = { baslangic, setler }
+  }
+  return son
+}
+
 export const setSayisi = ({ hareketler }: Antrenman): number =>
   hareketler.reduce((toplam, { setler }) => toplam + setler.length, 0)
 

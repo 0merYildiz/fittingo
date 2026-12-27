@@ -204,6 +204,7 @@ export function AntrenmanEkrani({ acik }: { acik: boolean }) {
       {okunan && form?.tur === 'antrenman' && (
         <AntrenmanPenceresi
           antrenman={form.antrenman}
+          antrenmanlar={okunan.antrenmanlar}
           hareketler={okunan.hareketler}
           hareketEklendi={yenile}
           kapat={degisti}

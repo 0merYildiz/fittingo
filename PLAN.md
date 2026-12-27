@@ -17,6 +17,11 @@ Tek kişinin iPhone'da kullanacağı, internetsiz çalışan spor ve beslenme ta
 | Antrenman | Şablonla başlar, o gün hareket eklenip çıkarılabilir |
 | Hareketler | Ağırlıklı ve vücut ağırlığıyla; set ve tekrarla kaydedilir |
 | Aktiviteler | Ağırlık (push, pull, bacak), halı saha, koşu, yürüyüş, dinlenme ve özel tür; aynı güne birden çok |
+| Aktivite ayrıntısı | Koşu: süre, km, tempo. Halı saha: skor, gol, asist. Ağırlık: bugünkü antrenman kaydı (set, ağırlık, tekrar, süre) |
+| Antrenman programı | Haftanın günlerine bağlı değil, sabit bir düzeni yok |
+| Vücut hedefi | Kilo |
+| Günlük hedefler | 3 hedef; her gün aynı olmak zorunda değil, kimi sabit kalır (adım gibi). Antrenmansız günde spor hedefi olmaz. Su hedefi bu 3'ün dışında, her gün ayrıca durur |
+| Seri | 3 hedefin 2'si yapılınca sürer, 3'ü yapılınca ateş işareti çıkar; 1 veya 0 seriyi bozar |
 | Görünüm | "Dolan gün" tasarımı, koyu ve açık tema; kuralları `DESIGN.md`'de |
 | Grafik | Yalnızca vücut ölçülerinde, haftalık ve aylık |
 | Geri yükleme | Yedek, mevcut verinin yerine geçer |
@@ -119,7 +124,7 @@ Ortak ölçüt: testler ve derleme geçer, özellik iPhone'da uçak modunda çal
 | 3.3 (tamam) | **30 besinlik örnek:** temel gıdalar ve birkaç Türk yemeği | **Kullanıcı onaylar; onaysız 3.4'e geçilmez** |
 | 3.4 (V, tamam) | 30 besini uygulamaya aktarma, yeni alanlar, liste sayfasında kategori ve "tahmini" işareti | Tekrar aktarma kopya oluşturmaz; kullanıcının eklediği, düzelttiği ve sildiği besinlere dokunmaz |
 | 3.5 (tamam) | Temel gıdaları kategori kategori tamamlama: 540 temel gıda | Büyük sapmalar listelenir, kullanıcı karar verir |
-| 3.6 (denemede) | Türk yemeklerini tamamlama: 144 yemek. Liste 684 besin oldu; 1000'e uydurmayla tamamlanmadı | Her yemeğin malzeme gramları, pişmiş ağırlığı ve bunların kaynağı kayıtlı |
+| 3.6 (tamam) | Türk yemeklerini tamamlama: 144 yemek. Liste 684 besin oldu; 1000'e uydurmayla tamamlanmadı | Her yemeğin malzeme gramları, pişmiş ağırlığı ve bunların kaynağı kayıtlı |
 
 Kaynaklar:
 
@@ -152,7 +157,7 @@ Kurallar:
 
 | Parça | İş | Bitti sayılması için |
 |---|---|---|
-| 4.1 | Geçen seferki ağırlık (eski planın 10. adımı) | Doğru antrenmanın setleri görünür; ilk seferde "Kayıt yok" yazar |
+| 4.1 (denemede) | Geçen seferki ağırlık (eski planın 10. adımı) | Doğru antrenmanın setleri görünür; ilk seferde "Kayıt yok" yazar |
 | 4.2 (V) | Aktivite ekleme, düzenleme, silme; hazır türler ve özel tür | Aynı güne birden çok aktivite girilir |
 | 4.3 | Haftalık takvim, ikonlar, güne dokununca ayrıntı | Ay ve yıl sınırındaki haftalar doğru |
 | 4.4 | Aylık takvim | Günler ve ikonlar haftalıkla aynı |
@@ -185,11 +190,12 @@ Tahmin edilmeyecek; ilgili parçadan önce sorulacak.
 
 | Parça | Soru |
 |---|---|
-| 4.2 | Aktivitede süre dışında ne girilecek: mesafe, zorluk, not? |
-| 4.5 | Program haftanın belirli günlerine mi bağlı, yoksa sırayla mı ilerliyor? |
-| 5.1 | "Hedef" hangisi: kilo, bel veya ikisi? Hedef tarihi olacak mı? |
-| 6.1 | 3 hedef her gün aynı mı, yoksa her gün yeniden mi yazılacak? Kalori ve antrenman kayıttan kendiliğinden işaretlensin mi? |
-| 6.3 | Seri için 3 hedefin hepsi mi gerekli? Hafif günde kaçı yeterli? |
+| 4.2 | Tempo, süre ve km'den hesaplansın mı? Yürüyüş ve özel türde ne girilecek? |
+| 5.1 | Kilo hedefinin tarihi olacak mı? |
+| 6.1 | Sabit hedefler hangileri, öbürleri ne zaman seçilecek? Su bardak bardak mı işaretlenecek? Kalori ve antrenman kayıttan kendiliğinden işaretlensin mi? |
+| 6.3 | Su hedefi seriyi etkiler mi? 2/3 kuralı varken ayrı bir hafif güne gerek var mı? |
+
+Yukarıdaki kararlar ilk düşüncedir; kullanıcı ilgili parçada değiştirebilir.
 
 ## Bilinen riskler
 
