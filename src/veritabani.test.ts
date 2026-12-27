@@ -194,6 +194,7 @@ test('dördüncü sürümdeki besin, öğün ve hedefler korunur', async () => {
       { ...eksik, ...KENDI, favori: false },
     ],
     gelenHazirBesinler: [],
+    aktiviteler: [],
     tarifler: [],
     ogunKayitlari: [kayit],
     hareketler: [],
@@ -252,6 +253,7 @@ test('beşinci sürümdeki besin, öğün ve hedefler korunur', async () => {
   expect(await vt.tumVerileriGetir()).toEqual({
     besinler: [{ ...besin, ...KENDI }],
     gelenHazirBesinler: [],
+    aktiviteler: [],
     tarifler: [],
     ogunKayitlari: [kayit],
     hareketler: [],
@@ -337,6 +339,7 @@ test('altıncı sürümdeki besin, tarif, öğün ve hedefler korunur', async ()
   expect(await vt.tumVerileriGetir()).toEqual({
     besinler: [{ ...besin, ...KENDI }],
     gelenHazirBesinler: [],
+    aktiviteler: [],
     tarifler: [tarif],
     ogunKayitlari: [kayit],
     hareketler: [],
@@ -425,6 +428,7 @@ test('yedinci sürümdeki bütün kayıtlar korunur', async () => {
     ...veriler,
     besinler: [{ ...veriler.besinler[0], ...KENDI }],
     gelenHazirBesinler: [],
+    aktiviteler: [],
     antrenmanlar: [],
   })
 })
@@ -536,14 +540,82 @@ test('sekizinci sürümdeki bütün kayıtlar korunur, hazır besinler yanların
 
   const { HAZIR_BESINLER, hazirBesinleriEkle } = await import('./hazirBesinler')
   await hazirBesinleriEkle()
-  const { besinler, gelenHazirBesinler, ...digerleri } = await (
+  const { besinler, gelenHazirBesinler, aktiviteler, ...digerleri } = await (
     await import('./veritabani')
   ).tumVerileriGetir()
   const { besinler: eskiBesinler, ...eskiDigerleri } = veriler
   expect(digerleri).toEqual(eskiDigerleri)
+  expect(aktiviteler).toEqual([])
   expect(besinler.filter((besin) => besin.kaynakId === null)).toEqual(
     eskiBesinler.map((besin) => ({ ...besin, ...KENDI })),
   )
   expect(besinler).toHaveLength(2 + HAZIR_BESINLER.length)
   expect(gelenHazirBesinler).toHaveLength(HAZIR_BESINLER.length)
+})
+
+test('dokuzuncu sürümdeki bütün kayıtlar aynen korunur, aktivite eklenebilir', async () => {
+  // Aktivitelerden önce yayınlanan sürümün veritabanı birebir böyleydi.
+  const eski = await openDB('fittingo', 9, {
+    upgrade(db) {
+      db.createObjectStore('besinler', { keyPath: 'id' })
+      db.createObjectStore('ogunKayitlari', { keyPath: 'id' }).createIndex('gun', 'gun')
+      db.createObjectStore('hedefler', { keyPath: 'baslangic' })
+      for (const ad of ['tarifler', 'hareketler', 'sablonlar', 'antrenmanlar']) {
+        db.createObjectStore(ad, { keyPath: 'id' })
+      }
+      db.createObjectStore('gelenHazirBesinler', { keyPath: 'kaynakId' })
+    },
+  })
+  const miktar = { tur: 'birim', sayi: 100 }
+  const setler = [{ agirlik: 40, tekrar: 8, zaman: 2000 }]
+  const veriler = {
+    besinler: [
+      { ...yulaf, ...KENDI, id: 'a', favori: true },
+      { ...yulaf, id: 'b', ad: 'Süt', favori: false, kaynakId: 'usda:1', kategori: 'Süt', tahmini: false, duzeltildi: true },
+    ],
+    gelenHazirBesinler: [{ kaynakId: 'usda:1' }, { kaynakId: 'usda:silinen' }],
+    tarifler: [
+      { id: 't', ad: 'Lapa', malzemeler: [{ besinId: 'a', kopya: yulaf, miktar }], porsiyonSayisi: 2, pismisAgirlik: 300, favori: true },
+    ],
+    ogunKayitlari: [
+      { id: 'k', eklenme: 1, gun: '2026-12-27', ogun: 'ara', besinId: 'a', kopya: yulaf, miktar, toplam: yulaf.degerler },
+    ],
+    hareketler: [{ id: 'h', ad: 'Bench press', tur: 'agirlikli' }],
+    sablonlar: [{ id: 's', ad: 'İtiş günü', hareketler: ['h'] }],
+    antrenmanlar: [
+      { id: 'm', ad: 'İtiş günü', baslangic: 1000, bitis: 5000, hareketler: [{ hareketId: 'h', ad: 'Bench press', tur: 'agirlikli', setler }] },
+      { id: 'n', ad: 'Süren', baslangic: 9000, bitis: null, hareketler: [] },
+    ],
+    hedefler: [{ baslangic: '2026-12-24', kalori: 2200, protein: 150, karbonhidrat: 220, yag: 70 }],
+  }
+  for (const [tablo, kayitlar] of Object.entries(veriler)) {
+    for (const kayit of kayitlar) await eski.add(tablo, kayit)
+  }
+  eski.close()
+
+  const vt = await import('./veritabani')
+  expect(await vt.tumVerileriGetir()).toEqual({ ...veriler, aktiviteler: [] })
+  await vt.aktiviteEkle('2026-12-27', { tur: 'dinlenme', not: '' })
+  const { aktiviteler, ...digerleri } = await vt.tumVerileriGetir()
+  expect(aktiviteler).toHaveLength(1)
+  expect(digerleri).toEqual(veriler)
+})
+
+test('aynı güne birden çok aktivite girilir; düzenleme ve silme yalnızca seçileni etkiler', async () => {
+  const ilk = await import('./veritabani')
+  await ilk.aktiviteEkle('2026-12-27', { tur: 'kosu', sure: 1872, mesafe: 5.2, not: '' })
+  await ilk.aktiviteEkle('2026-12-27', { tur: 'dinlenme', not: 'Akşam' })
+  await ilk.aktiviteEkle('2026-12-26', { tur: 'ozel', ad: 'Yüzme', sure: 1800, not: '' })
+
+  vi.resetModules()
+  const vt = await import('./veritabani')
+  const gun = await vt.aktiviteleriGetir('2026-12-27')
+  expect(gun.map(({ tur }) => tur).sort()).toEqual(['dinlenme', 'kosu'])
+  const kosu = gun.find(({ tur }) => tur === 'kosu')!
+  await vt.aktiviteGuncelle({ ...kosu, not: 'Sahilde' })
+  expect((await vt.aktiviteleriGetir('2026-12-27')).map(({ not }) => not).sort()).toEqual(['Akşam', 'Sahilde'])
+
+  await vt.aktiviteSil(kosu.id)
+  expect((await vt.aktiviteleriGetir('2026-12-27')).map(({ tur }) => tur)).toEqual(['dinlenme'])
+  expect(await vt.aktiviteleriGetir('2026-12-26')).toHaveLength(1)
 })

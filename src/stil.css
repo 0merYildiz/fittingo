@@ -51,6 +51,12 @@
   --kat-yag: #d5c6ec;
   --kat-tatli: #efc6e4;
   --kat-icecek: #b5cdf0;
+  --akt-kosu: var(--kat-icecek);
+  --akt-saha: var(--kat-sebze);
+  --akt-yuruyus: var(--kat-ekmek);
+  --akt-dinlenme: #d9dde3;
+  --akt-ozel: var(--kat-balik);
+  --akt-antrenman: var(--kat-yag);
   font-family: Nunito, -apple-system, system-ui, sans-serif;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -92,6 +98,7 @@
   --kat-yag: #4a3c66;
   --kat-tatli: #74325f;
   --kat-icecek: #27477a;
+  --akt-dinlenme: #3f434a;
 }
 
 * {
@@ -139,7 +146,8 @@ ul {
   margin: 0 auto;
 }
 
-main {
+main,
+.bolum {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -1284,4 +1292,240 @@ h1:focus {
   margin-right: 0.3rem;
   border-radius: 0.3rem;
   vertical-align: -0.1rem;
+}
+
+/* Spor */
+.ust:has(+ .bolum) {
+  padding-bottom: 0;
+}
+
+.alt-bolum {
+  padding-top: 0.5rem;
+}
+
+.gun-satiri {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.6rem 0.4rem;
+  font-weight: 700;
+}
+
+.gun-satiri button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  padding: 0;
+  background: none;
+}
+
+.gun-satiri p {
+  margin: 0;
+}
+
+.aktiviteler {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.kaydirilan.spor-gunu {
+  padding: 0.25rem 1rem 1rem;
+}
+
+.akt {
+  position: relative;
+  overflow: hidden;
+}
+
+.akt-kosu {
+  background: var(--akt-kosu);
+}
+
+.akt-saha {
+  background: var(--akt-saha);
+}
+
+.akt-yuruyus {
+  background: var(--akt-yuruyus);
+}
+
+.akt-dinlenme {
+  background: var(--akt-dinlenme);
+}
+
+.akt-ozel {
+  background: var(--akt-ozel);
+}
+
+.akt-antrenman {
+  background: var(--akt-antrenman);
+}
+
+/* Aktivitenin zeminindeki çizim; yazılar üstünde kalır. */
+.akt-cizim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0.32;
+}
+
+.akt > :not(.akt-cizim, .saha-alani) {
+  position: relative;
+}
+
+.aktivite-karti {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 5rem;
+  padding: 0.9rem 1rem;
+  border-radius: 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.aktivite-adi {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.aktivite-sayisi {
+  font-size: 2.875rem;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.aktivite-sayisi small {
+  font-size: 1.375rem;
+}
+
+.aktivite-notu {
+  width: 100%;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skor {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  text-align: center;
+}
+
+.skor strong {
+  display: block;
+  font-size: 3.75rem;
+  line-height: 1;
+}
+
+/* Aktivite formunun renkli üstü */
+.aktivite-ustu {
+  flex: none;
+  padding: calc(env(safe-area-inset-top) + 1.25rem) 1.25rem 1.4rem;
+  border-radius: 0 0 2.25rem 2.25rem;
+}
+
+.aktivite-ustu .gun-yazisi {
+  margin: 0.1rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.aktivite-ustu .aktivite-sayisi {
+  margin: 0.9rem 0 0;
+}
+
+.saha-alani {
+  position: relative;
+  margin: 0.9rem -1.25rem -1.4rem;
+  padding: 1rem 0 1.4rem;
+}
+
+.saha-alani .akt-cizim {
+  border-top: 2.5px solid;
+}
+
+.saha-alani .skor {
+  position: relative;
+}
+
+.saha-alani .skor strong {
+  margin: 0.2rem 0 0.6rem;
+  font-size: 4.5rem;
+}
+
+.arti-eksi {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.arti-eksi button,
+.sayac button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--sonuk);
+}
+
+.arti-eksi button {
+  background: var(--zemin);
+}
+
+.arti-eksi button:last-child {
+  background: var(--dugme);
+  color: var(--dugme-yazi);
+}
+
+/* Kapalı eksi düğmesinin arkasından saha çizgisi görünmesin. */
+.arti-eksi button:disabled {
+  opacity: 1;
+  color: var(--kenar);
+}
+
+.sayac {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.6rem;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border-radius: 1.25rem;
+  background: var(--kart);
+}
+
+.sayac > :first-child {
+  flex: 1;
+  font-weight: 800;
+}
+
+.sayac strong {
+  width: 3.25rem;
+  font-size: 1.625rem;
+  text-align: center;
+}
+
+.sayac + .alan,
+.kaydirilan.aktivite-alanlari {
+  padding-top: 1rem;
+}
+
+
+.skor-adi {
+  justify-content: center;
 }

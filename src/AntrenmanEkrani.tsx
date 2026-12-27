@@ -36,6 +36,7 @@ interface Okunan {
   antrenmanlar: Antrenman[]
 }
 
+/** Spor sekmesinin Antrenman bölümü: şablonlar, hareketler ve geçmiş */
 export function AntrenmanEkrani({ acik }: { acik: boolean }) {
   const [bolum, setBolum] = useState<Bolum>('sablon')
   const [okunan, setOkunan] = useState<Okunan>()
@@ -83,9 +84,8 @@ export function AntrenmanEkrani({ acik }: { acik: boolean }) {
 
   return (
     <>
-      <header className="ust">
-        <h1>Antrenman</h1>
-        <div className="secenekler uclu bolum-secimi" role="radiogroup" aria-label="Bölüm">
+      <div className="ust alt-bolum">
+        <div className="secenekler uclu" role="radiogroup" aria-label="Bölüm">
           {(Object.keys(BOLUMLER) as Bolum[]).map((secenek) => (
             <label key={secenek}>
               <input
@@ -101,7 +101,7 @@ export function AntrenmanEkrani({ acik }: { acik: boolean }) {
         {bolum === 'hareket' && (
           <AramaKutusu arama={arama} degistir={setArama} yazi="Hareket ara" />
         )}
-      </header>
+      </div>
 
       <div className="kaydirilan">
         {hata && (
@@ -110,20 +110,7 @@ export function AntrenmanEkrani({ acik }: { acik: boolean }) {
           </p>
         )}
         {suren && (
-          <button
-            type="button"
-            className="devam-et"
-            onClick={() => setForm({ tur: 'antrenman', antrenman: suren })}
-          >
-            <Ikon ad="antrenman" boyut={28} />
-            <span>
-              <strong>Devam et: {suren.ad}</strong>
-              <span>
-                {tarihVeSaat(suren.baslangic, gunYaz(new Date()))}, {setSayisi(suren)} set
-              </span>
-            </span>
-            <Ikon ad="sag" />
-          </button>
+          <DevamEt suren={suren} ac={() => setForm({ tur: 'antrenman', antrenman: suren })} />
         )}
         {okunan && bolum === 'sablon' && (
           <SablonListesi
@@ -211,6 +198,22 @@ export function AntrenmanEkrani({ acik }: { acik: boolean }) {
         />
       )}
     </>
+  )
+}
+
+/** Süren antrenmana dönme düğmesi */
+export function DevamEt({ suren, ac }: { suren: Antrenman; ac: () => void }) {
+  return (
+    <button type="button" className="devam-et" onClick={ac}>
+      <Ikon ad="antrenman" boyut={28} />
+      <span>
+        <strong>Devam et: {suren.ad}</strong>
+        <span>
+          {tarihVeSaat(suren.baslangic, gunYaz(new Date()))}, {setSayisi(suren)} set
+        </span>
+      </span>
+      <Ikon ad="sag" />
+    </button>
   )
 }
 

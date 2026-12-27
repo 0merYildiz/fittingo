@@ -68,13 +68,13 @@ Her satır IndexedDB'de bir tablodur. Her kaydın bir `id`'si vardır. Günler `
 | `hareketler` | ad, tür (ağırlıklı / vücut ağırlığı) |
 | `sablonlar` | ad, sıralı hareketler |
 | `antrenmanlar` | başlangıç, bitiş, hareketler (adın kopyası) ve setler (tekrar, ağırlık) |
+| `aktiviteler` | gün, tür, not ve türün alanları: koşu (süre, km), halı saha (skor, gol, asist, isteğe bağlı süre), yürüyüş (süre, isteğe bağlı km), dinlenme, özel (ad, süre). Süre saniyedir; tempo saklanmaz, hesaplanır |
 
 Henüz olmayan, ilgili parçada kesinleşecek alanlar:
 
 | Tablo | Düşünülen içerik | Parça |
 |---|---|---|
 | `besinler` (ek alanlar) | kategori, kaynak, kaynak ID'si, tahmini mi, kullanıcı düzeltti mi | 3.4 |
-| `aktiviteler` | gün, tür, süre, not | 4.2 |
 | `olculer` | gün, kilo, bel | 5.1 |
 | disiplin hedefleri ve işaretleri | günlük ve haftalık hedefler, yapıldı işareti, planlı dinlenme ve hafif gün | 6.1 |
 
@@ -157,8 +157,8 @@ Kurallar:
 
 | Parça | İş | Bitti sayılması için |
 |---|---|---|
-| 4.1 (denemede) | Geçen seferki ağırlık (eski planın 10. adımı) | Doğru antrenmanın setleri görünür; ilk seferde "Kayıt yok" yazar |
-| 4.2 (V) | Aktivite ekleme, düzenleme, silme; hazır türler ve özel tür | Aynı güne birden çok aktivite girilir |
+| 4.1 (tamam) | Geçen seferki ağırlık (eski planın 10. adımı) | Doğru antrenmanın setleri görünür; ilk seferde "Kayıt yok" yazar |
+| 4.2 (V, denemede) | Spor ekranı (Saha tasarımı); aktivite ekleme, düzenleme, silme; hazır türler ve özel tür | Aynı güne birden çok aktivite girilir |
 | 4.3 | Haftalık takvim, ikonlar, güne dokununca ayrıntı | Ay ve yıl sınırındaki haftalar doğru |
 | 4.4 | Aylık takvim | Günler ve ikonlar haftalıkla aynı |
 | 4.5 (V) | Antrenman programını bağlama: şablona push, pull veya bacak türü verme | Biten antrenman takvimde kendiliğinden görünür; iki kez girilmez, eskiler de görünür |
@@ -190,7 +190,6 @@ Tahmin edilmeyecek; ilgili parçadan önce sorulacak.
 
 | Parça | Soru |
 |---|---|
-| 4.2 | Tempo, süre ve km'den hesaplansın mı? Yürüyüş ve özel türde ne girilecek? |
 | 5.1 | Kilo hedefinin tarihi olacak mı? |
 | 6.1 | Sabit hedefler hangileri, öbürleri ne zaman seçilecek? Su bardak bardak mı işaretlenecek? Kalori ve antrenman kayıttan kendiliğinden işaretlensin mi? |
 | 6.3 | Su hedefi seriyi etkiler mi? 2/3 kuralı varken ayrı bir hafif güne gerek var mı? |

@@ -88,6 +88,24 @@ function ornek(): TumVeriler {
       },
       { id: 'a2', ad: 'Süren', baslangic: 9000, bitis: null, hareketler: [] },
     ],
+    aktiviteler: [
+      { id: 'k1', gun: '2026-12-24', eklenme: 1, tur: 'kosu', sure: 1872, mesafe: 5.2, not: 'Sahilde' },
+      {
+        id: 'k2',
+        gun: '2026-12-24',
+        eklenme: 2,
+        tur: 'saha',
+        biz: 7,
+        onlar: 5,
+        gol: 2,
+        asist: 1,
+        sure: null,
+        not: '',
+      },
+      { id: 'k3', gun: '2026-12-25', eklenme: 3, tur: 'yuruyus', sure: 2700, mesafe: null, not: '' },
+      { id: 'k4', gun: '2026-12-26', eklenme: 4, tur: 'dinlenme', not: '' },
+      { id: 'k5', gun: '2026-12-27', eklenme: 5, tur: 'ozel', ad: 'Yüzme', sure: 1800, not: '' },
+    ],
     hedefler: [{ baslangic: '2026-12-24', kalori: 2200, protein: 150, karbonhidrat: 220, yag: 70 }],
   } satisfies TumVeriler)
 }
@@ -130,6 +148,7 @@ test('yedek, boş uygulamaya yüklenince bütün kayıtlar birebir döner', asyn
     hareketler: [],
     sablonlar: [],
     antrenmanlar: [],
+    aktiviteler: [],
     hedefler: [],
   }
   expect(await yeni.vt.tumVerileriGetir()).toEqual(bos)
@@ -221,6 +240,16 @@ test('tek hatalı kayıt bile yedeğin tamamını reddettirir', async () => {
     (d) => (d.veriler.antrenmanlar[0].hareketler[0].setler[0].tekrar = 7.5),
     (d) => (d.veriler.antrenmanlar[0].hareketler[1].setler[0].agirlik = 10),
     (d) => (d.veriler.antrenmanlar[0].hareketler[1].hareketId = 'silinmis-hareket'),
+    (d) => delete d.veriler.aktiviteler,
+    (d) => (d.veriler.aktiviteler[0].tur = 'tenis'),
+    (d) => (d.veriler.aktiviteler[0].gun = '2026-02-30'),
+    (d) => (d.veriler.aktiviteler[0].mesafe = null),
+    (d) => (d.veriler.aktiviteler[0].sure = 0),
+    (d) => delete d.veriler.aktiviteler[0].not,
+    (d) => (d.veriler.aktiviteler[1].gol = 1.5),
+    (d) => (d.veriler.aktiviteler[1].biz = -1),
+    (d) => (d.veriler.aktiviteler[4].ad = ''),
+    (d) => (d.veriler.aktiviteler[1].id = 'k1'),
   ]
   for (const boz of bozmalar) expect(await hataVer(boz), boz.toString()).toContain('hatalı kayıt')
 })
@@ -229,7 +258,7 @@ test('tek hatalı kayıt bile yedeğin tamamını reddettirir', async () => {
 function hazirsizOrnek(): TumVeriler {
   const veriler = ornek()
   veriler.besinler.pop()
-  return { ...veriler, gelenHazirBesinler: [] }
+  return { ...veriler, gelenHazirBesinler: [], aktiviteler: [] }
 }
 
 /** Önceki bir sürümün yazdığı dosyayı yükler; sonradan eklenen her şey dosyadan çıkarılır. */
@@ -238,6 +267,7 @@ async function eskiYedegiYukle(surum: number, eskit: (veriler: any) => void) {
   const eski = JSON.parse(y.yedekOlustur(hazirsizOrnek(), simdi).icerik)
   eski.surum = surum
   delete eski.veriler.gelenHazirBesinler
+  delete eski.veriler.aktiviteler
   for (const besin of eski.veriler.besinler) {
     for (const alan of Object.keys(KENDI)) delete besin[alan]
   }
@@ -298,6 +328,17 @@ test('hazır besinlerden önce alınmış yedek yüklenince besinler kullanıcı
   const { besinler } = await vt.tumVerileriGetir()
   expect(besinler).toHaveLength(2 + HAZIR_BESINLER.length)
   expect(besinler.filter((besin) => besin.kaynakId === null)).toEqual(hazirsizOrnek().besinler)
+})
+
+test('aktivitelerden önce alınmış yedek bütün kayıtlarıyla yüklenir', async () => {
+  const { vt, y } = await yukle()
+  const eski = JSON.parse(y.yedekOlustur(ornek(), simdi).icerik)
+  eski.surum = 9
+  delete eski.veriler.aktiviteler
+  const sonuc = y.yedegiOku(JSON.stringify(eski))
+  if ('hata' in sonuc) throw new Error(sonuc.hata)
+  await vt.verileriDegistir(sonuc.yedek.veriler)
+  expect(await vt.tumVerileriGetir()).toEqual({ ...ornek(), aktiviteler: [] })
 })
 
 test('silinen hazır besin, yedekten dönünce de geri gelmez', async () => {

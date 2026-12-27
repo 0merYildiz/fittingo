@@ -114,6 +114,16 @@ Yazı ile zemini arasındaki kontrast en az 4,5:1, kutu kenarı ve anlamlı ikon
 - **Küçük bardak** besinin 100 gramıdır (veya 100 ml'si). Alttan yukarı karbonhidrat, protein, yağ; boş kalan kısım su, lif ve benzeridir.
 - Malzemelerinden hesaplanan yemekte "tahmini" etiketi bulunur. Kullanıcı değerini değiştirince etiket kalkar.
 
+## Spor
+
+Seçilen tasarım: **Saha.** Üstte iki bölüm bulunur: Spor (günün aktiviteleri) ve Antrenman (şablonlar, hareketler, geçmiş).
+
+- Her aktivite, kendi renginde ve kendi çizimiyle bir karttır: halı sahada saha, koşuda pist, ağırlıkta halter çizgileri. Çizim yazının arkasında, %32 görünürlüktedir. Köşe 24 px.
+- Renkler `--akt-...` değişkenleridir; üstlerindeki yazı `--yazi` rengindedir. Tür her zaman ikonu ve adıyla birlikte gösterilir.
+- Kartta en önemli değer büyüktür: skor 60 px, mesafe veya süre 46 px.
+- Biten ağırlık antrenmanı kart olarak kendiliğinden görünür, ikinci kez girilmez.
+- Formun üstü aktivitenin rengindedir. Skor, sahanın üstündeki artı ve eksiyle girilir; koşunun temposu yazarken görünür.
+
 ## Sekmeler
 
-Altta en çok beş sekme: Bugün, Besinler, Spor, Vücut, Diğer. Spor ve Vücut kendi adımlarında eklenir; o zamana kadar bugünkü dört sekme kalır. Etkin sekme vurgu rengi ve kalın yazıyla gösterilir.
+Altta en çok beş sekme: Bugün, Besinler, Spor, Vücut, Diğer. Vücut kendi adımında eklenir; o zamana kadar bugünkü dört sekme kalır. Etkin sekme vurgu rengi ve kalın yazıyla gösterilir.

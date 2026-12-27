@@ -1,15 +1,15 @@
 import { useState } from 'react'
-import { AntrenmanEkrani } from './AntrenmanEkrani'
 import { BesinlerEkrani } from './BesinlerEkrani'
 import { BugunEkrani } from './BugunEkrani'
 import { DigerEkrani } from './DigerEkrani'
 import { Ikon } from './Ikon'
+import { SporEkrani } from './SporEkrani'
 import { useTema } from './tema'
 
 const SEKMELER = [
   { kimlik: 'bugun', ad: 'Bugün' },
   { kimlik: 'besinler', ad: 'Besinler' },
-  { kimlik: 'antrenman', ad: 'Antrenman' },
+  { kimlik: 'antrenman', ad: 'Spor' },
   { kimlik: 'diger', ad: 'Diğer' },
 ] as const
 
@@ -18,9 +18,14 @@ type Sekme = (typeof SEKMELER)[number]['kimlik']
 export function App() {
   const [acikSekme, setAcikSekme] = useState<Sekme>('bugun')
   const [besinlerinRengi, setBesinlerinRengi] = useState('--zemin')
-  const { tema, temaSec } = useTema(
-    acikSekme === 'bugun' ? '--alan' : acikSekme === 'besinler' ? besinlerinRengi : '--zemin',
-  )
+  const [sporunRengi, setSporunRengi] = useState('--zemin')
+  const ustRenk = {
+    bugun: '--alan',
+    besinler: besinlerinRengi,
+    antrenman: sporunRengi,
+    diger: '--zemin',
+  }[acikSekme]
+  const { tema, temaSec } = useTema(ustRenk)
 
   return (
     <div className="uygulama">
@@ -35,7 +40,7 @@ export function App() {
               ustRenkDegisti={setBesinlerinRengi}
             />
           ) : sekme.kimlik === 'antrenman' ? (
-            <AntrenmanEkrani acik={acikSekme === 'antrenman'} />
+            <SporEkrani acik={acikSekme === 'antrenman'} ustRenkDegisti={setSporunRengi} />
           ) : (
             <DigerEkrani acik={acikSekme === 'diger'} tema={tema} temaSec={temaSec} />
           )}

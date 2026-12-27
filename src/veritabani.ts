@@ -155,6 +155,32 @@ export interface Antrenman {
   hareketler: AntrenmanHareketi[]
 }
 
+/** Süreler saniye, mesafeler km. Ağırlık antrenmanı burada değil, antrenmanlar tablosundadır. */
+export type AktiviteVerisi = { not: string } & (
+  | { tur: 'kosu'; sure: number; mesafe: number }
+  | {
+      tur: 'saha'
+      biz: number
+      onlar: number
+      gol: number
+      asist: number
+      /** null: girilmedi */
+      sure: number | null
+    }
+  | { tur: 'yuruyus'; sure: number; mesafe: number | null }
+  | { tur: 'dinlenme' }
+  | { tur: 'ozel'; ad: string; sure: number }
+)
+
+export type AktiviteTuru = AktiviteVerisi['tur']
+
+export type Aktivite = AktiviteVerisi & {
+  id: string
+  gun: string
+  /** Eklenme anı; aktiviteler gün içinde buna göre sıralanır. */
+  eklenme: number
+}
+
 interface FittingoSemasi extends DBSchema {
   besinler: { key: string; value: Besin }
   gelenHazirBesinler: { key: string; value: GelenHazirBesin }
@@ -164,11 +190,12 @@ interface FittingoSemasi extends DBSchema {
   hareketler: { key: string; value: Hareket }
   sablonlar: { key: string; value: Sablon }
   antrenmanlar: { key: string; value: Antrenman }
+  aktiviteler: { key: string; value: Aktivite; indexes: { gun: string } }
 }
 
 // Tablo yapısı değişince bu sayı artırılır ve upgrade içine yeni bir adım eklenir.
 // Yayınlanmış adımlar değiştirilmez; telefondaki kayıtlar böyle korunur.
-export const SURUM = 9
+export const SURUM = 10
 
 /** Kullanıcının kendi eklediği besinin, hazır besinlerle ilgili alanları */
 export const KENDI_BESINI = { kaynakId: null, kategori: null, tahmini: false, duzeltildi: false }
@@ -221,6 +248,9 @@ function veritabaniniAc() {
           await imlec.update({ ...imlec.value, ...KENDI_BESINI })
           imlec = await imlec.continue()
         }
+      }
+      if (eskiSurum < 10) {
+        db.createObjectStore('aktiviteler', { keyPath: 'id' }).createIndex('gun', 'gun')
       }
     },
     // Uygulamanın yeni sürümü tabloları güncellemek isterse ona engel olma.
@@ -470,6 +500,27 @@ export async function antrenmanSil(id: string): Promise<void> {
   await db.delete('antrenmanlar', id)
 }
 
+export async function aktiviteleriGetir(gun: string): Promise<Aktivite[]> {
+  const db = await veritabaniniAc()
+  const aktiviteler = await db.getAllFromIndex('aktiviteler', 'gun', gun)
+  return aktiviteler.sort((a, b) => a.eklenme - b.eklenme)
+}
+
+export async function aktiviteEkle(gun: string, veri: AktiviteVerisi): Promise<void> {
+  const db = await veritabaniniAc()
+  await db.add('aktiviteler', { ...veri, gun, id: crypto.randomUUID(), eklenme: Date.now() })
+}
+
+export async function aktiviteGuncelle(aktivite: Aktivite): Promise<void> {
+  const db = await veritabaniniAc()
+  await db.put('aktiviteler', aktivite)
+}
+
+export async function aktiviteSil(id: string): Promise<void> {
+  const db = await veritabaniniAc()
+  await db.delete('aktiviteler', id)
+}
+
 /** Yedeğe giren her şey. Yeni tablo eklenince buraya, yedek.ts'ye ve testine de eklenir. */
 export interface TumVeriler {
   besinler: Besin[]
@@ -479,6 +530,7 @@ export interface TumVeriler {
   hareketler: Hareket[]
   sablonlar: Sablon[]
   antrenmanlar: Antrenman[]
+  aktiviteler: Aktivite[]
   hedefler: Hedef[]
 }
 
@@ -490,6 +542,7 @@ const TABLOLAR = [
   'hareketler',
   'sablonlar',
   'antrenmanlar',
+  'aktiviteler',
   'hedefler',
 ] as const satisfies (keyof TumVeriler)[]
 
@@ -505,6 +558,7 @@ export async function tumVerileriGetir(): Promise<TumVeriler> {
     hareketler,
     sablonlar,
     antrenmanlar,
+    aktiviteler,
     hedefler,
   ] = await Promise.all([
     islem.objectStore('besinler').getAll(),
@@ -514,6 +568,7 @@ export async function tumVerileriGetir(): Promise<TumVeriler> {
     islem.objectStore('hareketler').getAll(),
     islem.objectStore('sablonlar').getAll(),
     islem.objectStore('antrenmanlar').getAll(),
+    islem.objectStore('aktiviteler').getAll(),
     islem.objectStore('hedefler').getAll(),
   ])
   return {
@@ -524,6 +579,7 @@ export async function tumVerileriGetir(): Promise<TumVeriler> {
     hareketler,
     sablonlar,
     antrenmanlar,
+    aktiviteler,
     hedefler,
   }
 }
@@ -545,6 +601,7 @@ export async function verileriDegistir(veriler: TumVeriler): Promise<void> {
     for (const hareket of veriler.hareketler) await islem.objectStore('hareketler').add(hareket)
     for (const sablon of veriler.sablonlar) await islem.objectStore('sablonlar').add(sablon)
     for (const kayit of veriler.antrenmanlar) await islem.objectStore('antrenmanlar').add(kayit)
+    for (const kayit of veriler.aktiviteler) await islem.objectStore('aktiviteler').add(kayit)
     for (const hedef of veriler.hedefler) await islem.objectStore('hedefler').add(hedef)
     await bitti
   } catch (hata) {

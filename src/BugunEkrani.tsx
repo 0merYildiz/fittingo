@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Bardak } from './BardakCizimi'
 import type { OgunKalorileri } from './bardak'
-import { gunEkle, gunTarihi, gunYaz } from './gun'
+import { gunEkle, gunTarihi } from './gun'
 import { HedefFormu } from './HedefFormu'
 import { degerleriTopla } from './hesap'
 import { Ikon } from './Ikon'
 import { sayiGoster } from './metin'
 import { OgunDuzenle, OgunEkle } from './OgunFormu'
 import { OgunKarti } from './OgunKarti'
+import { useGun } from './useGun'
 import {
   hedefGetir,
   ogunKayitlariniGetir,
@@ -27,33 +28,6 @@ type AcikForm =
   | { tur: 'ekle'; gun: string; ogun: (typeof OGUNLER)[number] }
   | { tur: 'duzenle'; kayit: OgunKaydi }
   | { tur: 'hedef' }
-
-/** Bugünün tarihi ve görünen gün. Uygulama gece açık kalırsa yeni güne geçer. */
-function useGun() {
-  const [durum, setDurum] = useState(() => {
-    const bugun = gunYaz(new Date())
-    return { bugun, gun: bugun }
-  })
-
-  useEffect(() => {
-    function denetle() {
-      const bugun = gunYaz(new Date())
-      setDurum((onceki) =>
-        onceki.bugun === bugun
-          ? onceki
-          : { bugun, gun: onceki.gun === onceki.bugun ? bugun : onceki.gun },
-      )
-    }
-    const sayac = setInterval(denetle, 30_000)
-    document.addEventListener('visibilitychange', denetle)
-    return () => {
-      clearInterval(sayac)
-      document.removeEventListener('visibilitychange', denetle)
-    }
-  }, [])
-
-  return { ...durum, gunSec: (gun: string) => setDurum((onceki) => ({ ...onceki, gun })) }
-}
 
 export function BugunEkrani({ acik }: { acik: boolean }) {
   const { bugun, gun, gunSec } = useGun()
