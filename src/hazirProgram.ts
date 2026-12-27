@@ -3,7 +3,7 @@ import { hazirSablonlariAktar } from './veritabani'
 
 /** Uygulamayla gelen antrenman programı. Yazılışı program.ts'te anlatılır. */
 const METIN = `
-# Full Body 1
+# Full Body 1 (Ev)
 Tür: Full Body 1
 Isınma (8 dk): Tempolu yürüyüş/diz çekme 2 dk, kedi-inek 10, boş çubukla omuz çevirme 10, vücut ağırlığı squat 12, glute bridge 12.
 - Goblet squat | 4 × 10-12. Topuklar yerde, tempo 3-1-1
@@ -27,7 +27,7 @@ Karın turları arası 45 sn.
 Finisher (10 dk, 40 sn çalış / 20 sn dinlen, 3 tur): Dumbbell thruster, mountain climber, zıplamasız burpee, farmer's walk, yüksek diz çekme.
 Soğuma (5 dk): Kalça fleksörü, hamstring, göğüs ve omuz germe.
 
-# Full Body 2
+# Full Body 2 (Ev)
 Tür: Full Body 2
 Isınma (8 dk): Tempolu yürüyüş/diz çekme 2 dk, kedi-inek 10, boş çubukla omuz çevirme 10, vücut ağırlığı squat 12, glute bridge 12, boş çubukla row.
 - Statik split squat | 3 × 10 (her bacak). Dumbbell elde, ön diz ayağı çok geçmesin
@@ -61,4 +61,10 @@ export function hazirProgram(): ProgramSablonu[] {
   return sonuc.program
 }
 
-export const hazirSablonlariEkle = async () => hazirSablonlariAktar(hazirProgram())
+/** Şablonların ilk yayınlandığı adlar; telefondakiler yeni adını alır. */
+const ESKI_ADLAR = {
+  'Full Body 1 (Ev)': 'Full Body 1',
+  'Full Body 2 (Ev)': 'Full Body 2',
+}
+
+export const hazirSablonlariEkle = async () => hazirSablonlariAktar(hazirProgram(), ESKI_ADLAR)

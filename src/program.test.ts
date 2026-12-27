@@ -127,8 +127,8 @@ test('hazır şablonlar bir kez gelir; silinen geri gelmez, düzenlenen değişm
   await hazirSablonlariEkle()
   const [bir, iki] = await vt.sablonlariGetir()
   expect([bir, iki].map((x) => [x!.ad, x!.tur, x!.hareketler.length])).toEqual([
-    ['Full Body 1', 'fullbody1', 17],
-    ['Full Body 2', 'fullbody2', 19],
+    ['Full Body 1 (Ev)', 'fullbody1', 17],
+    ['Full Body 2 (Ev)', 'fullbody2', 19],
   ])
   // Dumbbell lateral raise iki günde de vardır.
   expect(await vt.hareketleriGetir()).toHaveLength(35)
@@ -157,8 +157,35 @@ test('program zaten yapıştırılmışsa ikinci kez gelmez, eski hareketin geç
 
   await hazirSablonlariEkle()
   const sablonlar = await vt.sablonlariGetir()
-  expect(sablonlar.map(({ ad }) => ad)).toEqual(['Full Body 1', 'Full Body 2'])
+  expect(sablonlar.map(({ ad }) => ad)).toEqual(['Full Body 1 (Ev)', 'Full Body 2 (Ev)'])
   expect(sablonlar[0]).toEqual(yapistirilan)
   expect(sablonlar[1]!.hareketler).toContain(id)
   expect(await vt.hareketleriGetir()).toHaveLength(35)
+})
+
+test('eski adıyla gelmiş şablon "(Ev)" adını alır; içi, silineni ve eski antrenman değişmez', async () => {
+  const vt = await import('./veritabani')
+  const { hazirProgram, hazirSablonlariEkle } = await import('./hazirProgram')
+  // İlk yayınlanan sürüm şablonları bu adlarla eklemişti.
+  await vt.hazirSablonlariAktar(
+    hazirProgram().map((sablon) => ({ ...sablon, ad: sablon.ad.replace(' (Ev)', '') })),
+  )
+  const [bir, iki] = await vt.sablonlariGetir()
+  expect(bir!.ad).toBe('Full Body 1')
+  const duzenlenen = { ...bir!, hareketler: bir!.hareketler.slice(0, 5) }
+  await vt.sablonGuncelle(duzenlenen)
+  await vt.sablonSil(iki!.id)
+  const antrenman = await vt.antrenmanBaslat(bir!.ad, [], bir!)
+  const hareketler = await vt.hareketleriGetir()
+
+  await hazirSablonlariEkle()
+  await hazirSablonlariEkle()
+  expect(await vt.sablonlariGetir()).toEqual([{ ...duzenlenen, ad: 'Full Body 1 (Ev)' }])
+  expect(await vt.antrenmanlariGetir()).toEqual([antrenman])
+  expect(await vt.hareketleriGetir()).toEqual(hareketler)
+
+  // Kullanıcı sonradan "Full Body 1" adlı salon şablonu açarsa ona dokunulmaz.
+  await vt.sablonEkle({ ad: 'Full Body 1', tur: 'fullbody1', not: '', hedefler: {}, hareketler: [] })
+  await hazirSablonlariEkle()
+  expect((await vt.sablonlariGetir()).map(({ ad }) => ad)).toEqual(['Full Body 1', 'Full Body 1 (Ev)'])
 })

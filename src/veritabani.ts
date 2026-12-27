@@ -576,22 +576,39 @@ export async function programEkle(program: ProgramSablonu[]): Promise<void> {
 /**
  * Uygulamayla gelen şablonları bir kez ekler; her açılışta çalıştırılabilir.
  * Silinen veya aynı adla zaten bulunan şablon eklenmez, aynı adlı hareket geçmişiyle kullanılır.
+ * Eski adıyla gelmiş şablonun yalnızca adı değişir.
  */
-export async function hazirSablonlariAktar(program: ProgramSablonu[]): Promise<void> {
+export async function hazirSablonlariAktar(
+  program: ProgramSablonu[],
+  eskiAdlar: Record<string, string> = {},
+): Promise<void> {
   const db = await veritabaniniAc()
   const islem = db.transaction(['hareketler', 'sablonlar', 'gelenHazirBesinler'], 'readwrite')
   // Hazır besinlerle aynı tabloda durur; böylece silinen şablon yedekten dönünce de geri gelmez.
   const gelenler = islem.objectStore('gelenHazirBesinler')
   const kimlik = ({ ad }: { ad: string }) => `sablon:${adAnahtari(ad)}`
+  const eskiKimlik = ({ ad }: { ad: string }) => kimlik({ ad: eskiAdlar[ad] ?? ad })
   const gelmis = new Set(await gelenler.getAllKeys())
   const gelecek = program.filter((sablon) => !gelmis.has(kimlik(sablon)))
-  const mevcutSablonlar = new Set((await islem.objectStore('sablonlar').getAll()).map(kimlik))
+  const mevcutSablonlar = new Map(
+    (await islem.objectStore('sablonlar').getAll()).map((sablon) => [kimlik(sablon), sablon]),
+  )
+  const adiDegisecekler = gelecek.flatMap((yeni) => {
+    const eski = mevcutSablonlar.get(eskiKimlik(yeni))
+    return eski && !mevcutSablonlar.has(kimlik(yeni)) ? [{ ...eski, ad: yeni.ad }] : []
+  })
   const mevcutHareketler = new Map(
     (await islem.objectStore('hareketler').getAll()).map((x) => [adAnahtari(x.ad), x.id]),
   )
   const { hareketler, sablonlar } = programKayitlari(
     gelecek
-      .filter((sablon) => !mevcutSablonlar.has(kimlik(sablon)))
+      .filter(
+        (sablon) =>
+          !mevcutSablonlar.has(kimlik(sablon)) &&
+          !mevcutSablonlar.has(eskiKimlik(sablon)) &&
+          // Eski adıyla gelmiş ama artık yoksa kullanıcı silmiş veya adını değiştirmiştir.
+          !gelmis.has(eskiKimlik(sablon)),
+      )
       .map((sablon) => ({
         ...sablon,
         hareketler: sablon.hareketler.map((x) => ({
@@ -603,6 +620,7 @@ export async function hazirSablonlariAktar(program: ProgramSablonu[]): Promise<v
   await Promise.all([
     ...hareketler.map((hareket) => islem.objectStore('hareketler').add(hareket)),
     ...sablonlar.map((sablon) => islem.objectStore('sablonlar').add(sablon)),
+    ...adiDegisecekler.map((sablon) => islem.objectStore('sablonlar').put(sablon)),
     ...gelecek.map((sablon) => gelenler.add({ kaynakId: kimlik(sablon) })),
     islem.done,
   ])
