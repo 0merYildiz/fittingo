@@ -1,5 +1,6 @@
 import { useRef, useState, type ChangeEvent } from 'react'
 import { hazirBesinleriEkle } from './hazirBesinler'
+import { hazirSablonlariEkle } from './hazirProgram'
 import { Pencere } from './Pencere'
 import { tumVerileriGetir, verileriDegistir, type TumVeriler } from './veritabani'
 import { veriOzeti, yedegiOku, yedekOlustur, type Yedek } from './yedek'
@@ -163,6 +164,7 @@ function GeriYukle({ yedek, mevcut, kapat, yuklendi }: GeriYukleOzellikleri) {
       await verileriDegistir(yedek.veriler)
       // Eski yedekte hazır besinler yoktur. Eklenemezse sonraki açılışta eklenir.
       await hazirBesinleriEkle().catch(() => {})
+      await hazirSablonlariEkle().catch(() => {})
       yuklendi()
     } catch {
       setHata('Yüklenemedi. Telefondaki verilerin olduğu gibi duruyor.')

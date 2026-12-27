@@ -542,33 +542,70 @@ export async function sablonSil(id: string): Promise<void> {
   await db.delete('sablonlar', id)
 }
 
-/** Programın şablonlarını ve yeni hareketlerini tek işlemde ekler; yarım kalırsa hiçbiri eklenmez. */
-export async function programEkle(program: ProgramSablonu[]): Promise<void> {
-  const db = await veritabaniniAc()
-  const islem = db.transaction(['hareketler', 'sablonlar'], 'readwrite')
-  // İki şablonda da geçen yeni hareket bir kez eklenir.
-  const yeniler = new Map<string, string>()
-  const eklemeler: Promise<unknown>[] = []
-  for (const { ad, tur, not, hareketler } of program) {
+/** Programın kaydedilecek şablonları ve yeni hareketleri. İki şablonda da geçen hareket bir kezdir. */
+function programKayitlari(program: ProgramSablonu[]): { hareketler: Hareket[]; sablonlar: Sablon[] } {
+  const yeniler = new Map<string, Hareket>()
+  const sablonlar = program.map(({ ad, tur, not, hareketler }) => {
     const idler: string[] = []
     const hedefler: Record<string, string> = {}
     for (const hareket of hareketler) {
-      let id = hareket.id ?? yeniler.get(adAnahtari(hareket.ad))
-      if (!id) {
-        id = crypto.randomUUID()
-        yeniler.set(adAnahtari(hareket.ad), id)
-        const { ad: hareketAdi, tur: hareketTuru } = hareket
-        eklemeler.push(
-          islem.objectStore('hareketler').add({ id, ad: hareketAdi, tur: hareketTuru }),
-        )
-      }
+      const anahtar = adAnahtari(hareket.ad)
+      const eskiId = hareket.id ?? yeniler.get(anahtar)?.id
+      const id = eskiId ?? crypto.randomUUID()
+      if (!eskiId) yeniler.set(anahtar, { id, ad: hareket.ad, tur: hareket.tur })
       idler.push(id)
       if (hareket.hedef) hedefler[id] = hareket.hedef
     }
-    const sablon = { id: crypto.randomUUID(), ad, tur, not, hedefler, hareketler: idler }
-    eklemeler.push(islem.objectStore('sablonlar').add(sablon))
-  }
-  await Promise.all([...eklemeler, islem.done])
+    return { id: crypto.randomUUID(), ad, tur, not, hedefler, hareketler: idler }
+  })
+  return { hareketler: [...yeniler.values()], sablonlar }
+}
+
+/** Programı tek işlemde ekler; yarım kalırsa hiçbir şey eklenmez. */
+export async function programEkle(program: ProgramSablonu[]): Promise<void> {
+  const db = await veritabaniniAc()
+  const islem = db.transaction(['hareketler', 'sablonlar'], 'readwrite')
+  const { hareketler, sablonlar } = programKayitlari(program)
+  await Promise.all([
+    ...hareketler.map((hareket) => islem.objectStore('hareketler').add(hareket)),
+    ...sablonlar.map((sablon) => islem.objectStore('sablonlar').add(sablon)),
+    islem.done,
+  ])
+}
+
+/**
+ * Uygulamayla gelen şablonları bir kez ekler; her açılışta çalıştırılabilir.
+ * Silinen veya aynı adla zaten bulunan şablon eklenmez, aynı adlı hareket geçmişiyle kullanılır.
+ */
+export async function hazirSablonlariAktar(program: ProgramSablonu[]): Promise<void> {
+  const db = await veritabaniniAc()
+  const islem = db.transaction(['hareketler', 'sablonlar', 'gelenHazirBesinler'], 'readwrite')
+  // Hazır besinlerle aynı tabloda durur; böylece silinen şablon yedekten dönünce de geri gelmez.
+  const gelenler = islem.objectStore('gelenHazirBesinler')
+  const kimlik = ({ ad }: { ad: string }) => `sablon:${adAnahtari(ad)}`
+  const gelmis = new Set(await gelenler.getAllKeys())
+  const gelecek = program.filter((sablon) => !gelmis.has(kimlik(sablon)))
+  const mevcutSablonlar = new Set((await islem.objectStore('sablonlar').getAll()).map(kimlik))
+  const mevcutHareketler = new Map(
+    (await islem.objectStore('hareketler').getAll()).map((x) => [adAnahtari(x.ad), x.id]),
+  )
+  const { hareketler, sablonlar } = programKayitlari(
+    gelecek
+      .filter((sablon) => !mevcutSablonlar.has(kimlik(sablon)))
+      .map((sablon) => ({
+        ...sablon,
+        hareketler: sablon.hareketler.map((x) => ({
+          ...x,
+          id: mevcutHareketler.get(adAnahtari(x.ad)) ?? null,
+        })),
+      })),
+  )
+  await Promise.all([
+    ...hareketler.map((hareket) => islem.objectStore('hareketler').add(hareket)),
+    ...sablonlar.map((sablon) => islem.objectStore('sablonlar').add(sablon)),
+    ...gelecek.map((sablon) => gelenler.add({ kaynakId: kimlik(sablon) })),
+    islem.done,
+  ])
 }
 
 /** En yeni antrenman başta gelir; süren antrenman da listededir. */

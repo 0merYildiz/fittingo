@@ -120,3 +120,45 @@ test('yarıda kalan program hiçbir şey eklemez', async () => {
   expect(await vt.sablonlariGetir()).toEqual([])
   expect(await vt.hareketleriGetir()).toEqual([])
 })
+
+test('hazır şablonlar bir kez gelir; silinen geri gelmez, düzenlenen değişmez', async () => {
+  const vt = await import('./veritabani')
+  const { hazirSablonlariEkle } = await import('./hazirProgram')
+  await hazirSablonlariEkle()
+  const [bir, iki] = await vt.sablonlariGetir()
+  expect([bir, iki].map((x) => [x!.ad, x!.tur, x!.hareketler.length])).toEqual([
+    ['Full Body 1', 'fullbody1', 17],
+    ['Full Body 2', 'fullbody2', 19],
+  ])
+  // Dumbbell lateral raise iki günde de vardır.
+  expect(await vt.hareketleriGetir()).toHaveLength(35)
+
+  await vt.sablonSil(iki!.id)
+  const duzenlenen = { ...bir!, ad: 'Pazartesi', not: '' }
+  await vt.sablonGuncelle(duzenlenen)
+  await hazirSablonlariEkle()
+  expect(await vt.sablonlariGetir()).toEqual([duzenlenen])
+
+  // Yedekten dönünce de geri gelmez.
+  const { yedegiOku, yedekOlustur } = await import('./yedek')
+  const sonuc = yedegiOku(yedekOlustur(await vt.tumVerileriGetir(), new Date()).icerik)
+  if ('hata' in sonuc) throw new Error(sonuc.hata)
+  await vt.verileriDegistir(sonuc.yedek.veriler)
+  await hazirSablonlariEkle()
+  expect(await vt.sablonlariGetir()).toEqual([duzenlenen])
+})
+
+test('program zaten yapıştırılmışsa ikinci kez gelmez, eski hareketin geçmişi bölünmez', async () => {
+  const vt = await import('./veritabani')
+  const { hazirProgram, hazirSablonlariEkle } = await import('./hazirProgram')
+  const id = await vt.hareketEkle({ ad: 'halter curl', tur: 'agirlikli' })
+  await vt.programEkle(hazirProgram().slice(0, 1))
+  const [yapistirilan] = await vt.sablonlariGetir()
+
+  await hazirSablonlariEkle()
+  const sablonlar = await vt.sablonlariGetir()
+  expect(sablonlar.map(({ ad }) => ad)).toEqual(['Full Body 1', 'Full Body 2'])
+  expect(sablonlar[0]).toEqual(yapistirilan)
+  expect(sablonlar[1]!.hareketler).toContain(id)
+  expect(await vt.hareketleriGetir()).toHaveLength(35)
+})

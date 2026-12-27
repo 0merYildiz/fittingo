@@ -29,7 +29,7 @@ Tek kişinin iPhone'da kullanacağı, internetsiz çalışan spor ve beslenme ta
 
 **Şimdilik yok:** barkod, yapay zekâ, bildirim.
 
-**Kişisel veri:** Öğün, antrenman, ölçü ve hedefler yalnızca telefonda durur. Koda, testlere, taslaklara ve `DESIGN.md`'ye yalnızca uydurma örnek değerler yazılır. Hazır besin listesi kişisel veri değildir, depoda durabilir.
+**Kişisel veri:** Öğün, antrenman, ölçü ve hedefler yalnızca telefonda durur. Koda, testlere, taslaklara ve `DESIGN.md`'ye yalnızca uydurma örnek değerler yazılır. Hazır besin listesi kişisel veri değildir, depoda durabilir. Kullanıcı kendi antrenman programını da (Full Body 1 ve 2) kişisel saymadı; hazır şablon olarak `src/hazirProgram.ts` dosyasındadır.
 
 ## Varsayımlar
 
@@ -162,7 +162,7 @@ Kurallar:
 | 4.2d (V, tamam) | 10 yeni spor: yüzme, bisiklet, basketbol, voleybol, tenis, doğa yürüyüşü, ip atlama, boks, yoga, kürek | Her sporun kendi alanları, hesabı ve çizimi var; eski aktiviteler aynen durur |
 | 4.3 (tamam) | Haftalık takvim (Şerit tasarımı), ikonlar, güne dokununca ayrıntı, hedefe göre kalori farkı | Ay ve yıl sınırındaki haftalar doğru; öğün girilmeyen günde kalori farkı yazmaz |
 | 4.4 (tamam) | Aylık takvim: tarih yazısına dokununca haftanın yerine ay açılır | Günler ve ikonlar haftalıkla aynı |
-| 4.5 (V, denemede) | Antrenman programını bağlama: şablona tür (itiş, çekiş, bacak, full body 1 ve 2), hareketlere hedef, ısınma notu; yazılı programı yapıştırarak ekleme | Biten antrenman takvimde türünün ikonuyla bir kez görünür, eskiler de görünür; kişisel program koda girmez |
+| 4.5 (V, denemede) | Antrenman programını bağlama: şablona tür (itiş, çekiş, bacak, full body 1 ve 2), hareketlere hedef, ısınma notu; yazılı programı yapıştırarak ekleme; Full Body 1 ve 2 hazır gelir | Biten antrenman takvimde türünün ikonuyla bir kez görünür, eskiler de görünür; silinen hazır şablon geri gelmez |
 
 ### 5. Vücut
 
