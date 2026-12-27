@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { BesinSecimi } from './BesinSecimi'
 import { miktarinDegerleri, ogunKaydiOlustur } from './hesap'
 import { MiktarFormu } from './MiktarFormu'
+import { OgunKopyala } from './OgunKopyala'
 import {
   ogunKaydiEkle,
   ogunKaydiGuncelle,
@@ -13,16 +15,32 @@ interface EklemeOzellikleri {
   gun: string
   ogun: OgunTuru
   ogunAdi: string
+  bugun: string
+  /** Kopyayla eklenen kayıtların id'leri */
+  kopyalandi: (idler: string[]) => void
   kapat: () => void
   degisti: () => void
 }
 
 /** Öğüne besin veya tarif ekleme. */
-export function OgunEkle({ gun, ogun, ogunAdi, kapat, degisti }: EklemeOzellikleri) {
+export function OgunEkle({ gun, ogun, ogunAdi, bugun, kopyalandi, kapat, degisti }: EklemeOzellikleri) {
+  const [kopyalaniyor, setKopyalaniyor] = useState(false)
+  if (kopyalaniyor) {
+    return (
+      <OgunKopyala
+        hedef={{ gun, ogun }}
+        ogunAdi={ogunAdi}
+        bugun={bugun}
+        geri={() => setKopyalaniyor(false)}
+        eklendi={kopyalandi}
+      />
+    )
+  }
   return (
     <BesinSecimi
       yer={ogunAdi}
       ogune
+      kopyala={() => setKopyalaniyor(true)}
       kapat={kapat}
       kaydet={(kaynakId, kopya, miktar) =>
         ogunKaydiEkle(ogunKaydiOlustur(gun, ogun, kaynakId, kopya, miktar))

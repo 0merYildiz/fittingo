@@ -559,6 +559,34 @@ export async function ogunKaydiEkle(veri: OgunKaydiVerisi): Promise<void> {
   await db.add('ogunKayitlari', { ...veri, id: crypto.randomUUID(), eklenme: Date.now() })
 }
 
+/** Hepsi ya birlikte eklenir ya hiç eklenmez. Eklenen kayıtların id'lerini verir. */
+export async function ogunKayitlariniEkle(veriler: OgunKaydiVerisi[]): Promise<string[]> {
+  const db = await veritabaniniAc()
+  const islem = db.transaction('ogunKayitlari', 'readwrite')
+  const simdi = Date.now()
+  // Sıraları korunsun diye eklenme anları birer milisaniye arayla yazılır.
+  const kayitlar = veriler.map((veri, i) => ({ ...veri, id: crypto.randomUUID(), eklenme: simdi + i }))
+  try {
+    for (const kayit of kayitlar) await islem.store.add(kayit)
+    await islem.done
+  } catch (hata) {
+    islem.done.catch(() => {})
+    try {
+      islem.abort()
+    } catch {
+      // İşlem kendiliğinden iptal olmuş.
+    }
+    throw hata
+  }
+  return kayitlar.map(({ id }) => id)
+}
+
+export async function ogunKayitlariniSil(idler: string[]): Promise<void> {
+  const db = await veritabaniniAc()
+  const islem = db.transaction('ogunKayitlari', 'readwrite')
+  await Promise.all([...idler.map((id) => islem.store.delete(id)), islem.done])
+}
+
 export async function ogunKaydiGuncelle(kayit: OgunKaydi): Promise<void> {
   const db = await veritabaniniAc()
   await db.put('ogunKayitlari', kayit)

@@ -1091,3 +1091,28 @@ test('gece yarısından sonra başlatılan antrenman önceki güne yazılır, sa
     vi.useRealTimers()
   }
 })
+
+test('öğünler birlikte ve sırasıyla eklenir, geri alma yalnızca onları siler; hatada hiçbiri kalmaz', async () => {
+  const vt = await import('./veritabani')
+  const { kalori, protein, karbonhidrat, yag } = yulaf.degerler!
+  const degerler = { kalori, protein, karbonhidrat, yag }
+  const veri = (ad: string) => ({
+    gun: '2026-12-27',
+    ogun: 'kahvalti' as const,
+    besinId: ad,
+    kopya: { ad, birim: 'g' as const, degerler, porsiyon: null },
+    miktar: { tur: 'birim' as const, sayi: 100 },
+    toplam: degerler,
+  })
+  const adlar = async () => (await vt.ogunKayitlariniGetir('2026-12-27')).map(({ besinId }) => besinId)
+  await vt.ogunKaydiEkle(veri('Önceki'))
+  await new Promise((bitti) => setTimeout(bitti, 5))
+  const idler = await vt.ogunKayitlariniEkle(['C', 'A', 'B'].map(veri))
+  expect(await adlar()).toEqual(['Önceki', 'C', 'A', 'B'])
+  await vt.ogunKayitlariniSil(idler)
+  expect(await adlar()).toEqual(['Önceki'])
+  // Saklanamayan kayıt işlemin tamamını iptal eder.
+  const bozuk = { ...veri('Bozuk'), miktar: (() => {}) as never }
+  await expect(vt.ogunKayitlariniEkle([veri('D'), bozuk])).rejects.toThrow()
+  expect(await adlar()).toEqual(['Önceki'])
+})

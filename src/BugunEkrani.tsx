@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { Fragment, useCallback, useEffect, useState } from 'react'
 import { Bardak } from './BardakCizimi'
 import type { OgunKalorileri } from './bardak'
 import { gunEkle, gunTarihi } from './gun'
@@ -15,6 +15,7 @@ import { KesinlestirmeKarti } from './KesinlestirmeKarti'
 import { sayiGoster } from './metin'
 import { OgunDuzenle, OgunEkle } from './OgunFormu'
 import { OgunKarti } from './OgunKarti'
+import { OGUNLER, type OgunYeri } from './ogunKopyasi'
 import { BARDAK_ML } from './su'
 import { gunSeviyeleri, seriyiHesapla, type Seri } from './seri'
 import { SeriPenceresi } from './SeriPenceresi'
@@ -29,6 +30,7 @@ import {
   haftaIsaretiniGeriAl,
   hedefGetir,
   ogunKayitlariniGetir,
+  ogunKayitlariniSil,
   seriKayitlariniGetir,
   suEkle,
   suHedefiGetir,
@@ -38,13 +40,6 @@ import {
   type OgunKaydi,
   type OgunTuru,
 } from './veritabani'
-
-const OGUNLER: { tur: OgunTuru; ad: string }[] = [
-  { tur: 'kahvalti', ad: 'Kahvaltı' },
-  { tur: 'ogle', ad: 'Öğle' },
-  { tur: 'aksam', ad: 'Akşam' },
-  { tur: 'ara', ad: 'Ara öğün' },
-]
 
 type AcikForm =
   | { tur: 'ekle'; gun: string; ogun: (typeof OGUNLER)[number] }
@@ -75,6 +70,8 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
   const [okunan, setOkunan] = useState<Okunan>()
   const [form, setForm] = useState<AcikForm>()
   const [hata, setHata] = useState('')
+  // Son kopyalama; başka bir öğün kaydı değişene kadar geri alınabilir.
+  const [kopyalanan, setKopyalanan] = useState<OgunYeri & { idler: string[] }>()
 
   const oku = useCallback(async () => {
     try {
@@ -115,6 +112,9 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
     if (acik) void oku()
   }, [acik, oku])
 
+  // Başka güne veya sekmeye geçince geri alma teklifi kalkar.
+  useEffect(() => setKopyalanan(undefined), [acik, gun])
+
   // Hızlı gün değişiminde başka günün kayıtları bir an bile görünmesin.
   const kayitlar = okunan?.gun === gun ? okunan.kayitlar : undefined
   const hedef = okunan?.gun === gun ? okunan.hedef : null
@@ -132,6 +132,7 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
   }
   const degisti = () => {
     setForm(undefined)
+    setKopyalanan(undefined)
     void oku()
   }
 
@@ -220,14 +221,31 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
           )}
           {kayitlar &&
             OGUNLER.map((ogun) => (
-              <OgunKarti
-                key={gun + ogun.tur}
-                tur={ogun.tur}
-                ad={ogun.ad}
-                kayitlar={kayitlar.filter((kayit) => kayit.ogun === ogun.tur)}
-                ekle={() => setForm({ tur: 'ekle', gun, ogun })}
-                duzenle={(kayit) => setForm({ tur: 'duzenle', kayit })}
-              />
+              <Fragment key={gun + ogun.tur}>
+                <OgunKarti
+                  tur={ogun.tur}
+                  ad={ogun.ad}
+                  kayitlar={kayitlar.filter((kayit) => kayit.ogun === ogun.tur)}
+                  ekle={() => setForm({ tur: 'ekle', gun, ogun })}
+                  duzenle={(kayit) => setForm({ tur: 'duzenle', kayit })}
+                />
+                {kopyalanan?.gun === gun && kopyalanan.ogun === ogun.tur && (
+                  <div className="kopya-sonucu">
+                    <span role="status">{kopyalanan.idler.length} besin eklendi</span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void kaydet(async () => {
+                          await ogunKayitlariniSil(kopyalanan.idler)
+                          setKopyalanan(undefined)
+                        })
+                      }
+                    >
+                      <Ikon ad="geri" boyut={20} /> Geri al
+                    </button>
+                  </div>
+                )}
+              </Fragment>
             ))}
         </div>
       </div>
@@ -237,6 +255,11 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
           gun={form.gun}
           ogun={form.ogun.tur}
           ogunAdi={form.ogun.ad}
+          bugun={bugun}
+          kopyalandi={(idler) => {
+            degisti()
+            setKopyalanan({ gun: form.gun, ogun: form.ogun.tur, idler })
+          }}
           kapat={() => setForm(undefined)}
           degisti={degisti}
         />

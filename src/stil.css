@@ -907,6 +907,108 @@ dd {
   margin-top: 0.25rem;
 }
 
+/* Öğün kopyalama */
+.kopyala-dugmesi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 3rem;
+  margin-bottom: 1rem;
+  padding: 0 0.9rem;
+  border-radius: 1rem;
+  background: var(--kart);
+  font-weight: 700;
+}
+
+.secenekler.kopya-ogunleri {
+  gap: 0.5rem;
+}
+
+.kopya-gunu {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.kopya-gunu > :last-child {
+  flex: none;
+}
+
+.kopya-icindekiler {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.kopya-besinleri li {
+  display: flex;
+  align-items: stretch;
+  border-radius: 1rem;
+  background: var(--kart);
+}
+
+.kopya-besinleri li + li {
+  margin-top: 0.45rem;
+}
+
+.kopya-besinleri button {
+  background: none;
+}
+
+.kopya-besinleri button:first-child {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+  padding: 0.65rem 0 0.65rem 0.9rem;
+  text-align: left;
+}
+
+.kopya-besinleri button:first-child > :first-child {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.kopya-besinleri button:first-child > :last-child {
+  flex: none;
+}
+
+.kopya-besinleri button:last-child {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+}
+
+.kopya-toplami {
+  margin: 1rem 0.25rem 0;
+  text-align: right;
+}
+
+.kopya-sonucu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.25rem 0 0.9rem;
+  font-weight: 600;
+}
+
+.kopya-sonucu button {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0 0.65rem;
+  background: none;
+  font-weight: 800;
+}
+
 /* Kısa yol olduğu için iki sütunda, alçak durur. */
 .son-yenenler ul {
   display: grid;

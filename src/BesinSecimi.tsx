@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { BesinFormu } from './BesinFormu'
 import { AramaKutusu, BesinListesi } from './BesinListesi'
 import { miktarinDegerleri } from './hesap'
+import { Ikon } from './Ikon'
 import { kaloriGoster } from './metin'
 import { MiktarFormu, miktarYazisi } from './MiktarFormu'
 import { Pencere } from './Pencere'
@@ -21,6 +22,8 @@ interface Ozellikler {
   yer: string
   /** Öğüne eklerken tarifler ve son yenenler de çıkar. Bir tarif başka tarifin malzemesi olamaz. */
   ogune: boolean
+  /** Verilirse listenin üstünde başka günden kopyalama düğmesi çıkar. */
+  kopyala?: () => void
   kaydetYazisi?: string
   kapat: () => void
   kaydet: (kaynakId: string, kopya: Kopya, miktar: Miktar) => Promise<void>
@@ -29,7 +32,7 @@ interface Ozellikler {
 }
 
 /** Önce besin veya tarif seçilir, sonra miktar girilir. */
-export function BesinSecimi({ yer, ogune, kaydetYazisi, kapat, kaydet, bitti }: Ozellikler) {
+export function BesinSecimi({ yer, ogune, kopyala, kaydetYazisi, kapat, kaydet, bitti }: Ozellikler) {
   const [liste, setListe] = useState<(Besin | Tarif)[]>()
   const [arama, setArama] = useState('')
   const [miktarlar, setMiktarlar] = useState(new Map<string, Miktar>())
@@ -89,6 +92,12 @@ export function BesinSecimi({ yer, ogune, kaydetYazisi, kapat, kaydet, bitti }: 
               <p className="hata" role="alert">
                 {hata}
               </p>
+            )}
+            {kopyala && liste && !arama.trim() && (
+              <button type="button" className="kopyala-dugmesi" onClick={kopyala}>
+                Başka günden kopyala
+                <Ikon ad="sag" boyut={20} />
+              </button>
             )}
             {liste && !arama.trim() && <SonYenenler sonlar={sonYenenler(liste, miktarlar)} sec={sec} />}
             <BesinListesi liste={liste} arama={arama} sec={sec} favorilerUstte />
