@@ -215,6 +215,11 @@ const vucutOlcusuMu = (x: unknown) =>
 const vucutBilgisiMi = (x: unknown) =>
   nesneMi(x) && x.kimlik === 'ben' && bosVeyaArtiMi(x.boy) && bosVeyaArtiMi(x.hedefKilo)
 
+const suKaydiMi = (x: unknown) =>
+  nesneMi(x) && yaziMi(x.id) && gunMu(x.gun) && artiMi(x.ml) && sayiMi(x.eklenme)
+
+const suHedefiMi = (x: unknown) => nesneMi(x) && gunMu(x.baslangic) && artiMi(x.ml)
+
 /** Tablodaki her kayıt geçerli ve anahtarları birbirinden farklı olmalı. */
 function tabloMu(tablo: unknown, kayitMi: (x: unknown) => boolean, anahtar: string): boolean {
   return (
@@ -258,9 +263,11 @@ function bugunkuYapiyaCevir(veriler: unknown, surum: unknown): unknown {
     }
   }
   const vucut = surum < 13 ? { vucutOlculeri: [], vucutBilgileri: [] } : {}
+  const su = surum < 14 ? { suKayitlari: [], suHedefleri: [] } : {}
   return {
     ...veriler,
     ...vucut,
+    ...su,
     besinler,
     gelenHazirBesinler,
     tarifler,
@@ -304,7 +311,9 @@ export function yedegiOku(icerik: string): { yedek: Yedek } | { hata: string } {
     tabloMu(veriler.aktiviteler, aktiviteMi, 'id') &&
     tabloMu(veriler.hedefler, hedefMi, 'baslangic') &&
     tabloMu(veriler.vucutOlculeri, vucutOlcusuMu, 'gun') &&
-    tabloMu(veriler.vucutBilgileri, vucutBilgisiMi, 'kimlik')
+    tabloMu(veriler.vucutBilgileri, vucutBilgisiMi, 'kimlik') &&
+    tabloMu(veriler.suKayitlari, suKaydiMi, 'id') &&
+    tabloMu(veriler.suHedefleri, suHedefiMi, 'baslangic')
   if (!gecerli) return { hata: 'Yedekte eksik veya hatalı kayıt var, bu yüzden yüklenmedi.' }
   return { yedek: { ...x, veriler } as unknown as Yedek }
 }
@@ -320,5 +329,6 @@ export function veriOzeti(veriler: TumVeriler): string {
     `${veriler.antrenmanlar.length} antrenman`,
     `${veriler.aktiviteler.length} aktivite`,
     `${veriler.vucutOlculeri.length} vücut ölçüsü`,
+    `${veriler.suKayitlari.length} su kaydı`,
   ].join(', ')
 }

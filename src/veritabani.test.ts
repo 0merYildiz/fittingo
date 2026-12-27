@@ -26,7 +26,8 @@ const tamamla = (v: { sablonlar: object[]; antrenmanlar?: { hareketler: object[]
 
 const KENDI = { kaynakId: null, kategori: null, tahmini: false, duzeltildi: false }
 /** Vücut ölçülerinden önceki sürümden gelen telefonda bu tablolar boştur. */
-const VUCUTSUZ = { vucutOlculeri: [], vucutBilgileri: [] }
+const SUSUZ = { suKayitlari: [], suHedefleri: [] }
+const VUCUTSUZ = { vucutOlculeri: [], vucutBilgileri: [], ...SUSUZ }
 
 // Her test boş bir telefonda, uygulama yeni açılmış gibi başlar.
 beforeEach(() => {
@@ -806,4 +807,67 @@ test('boy ve hedef kilo tek kayıttır, yenisi öncekinin yerine geçer', async 
   await vt.vucutBilgisiKaydet({ boy: 170, hedefKilo: null })
   expect(await vt.vucutBilgisiniGetir()).toEqual({ kimlik: 'ben', boy: 170, hedefKilo: null })
   expect((await vt.tumVerileriGetir()).vucutBilgileri).toHaveLength(1)
+})
+
+test('on üçüncü sürümdeki vücut ölçüleri ve öbür kayıtlar aynen korunur, su eklenebilir', async () => {
+  // Su kayıtlarından önce yayınlanan sürümün veritabanı birebir böyleydi.
+  const eski = await openDB('fittingo', 13, {
+    upgrade(db) {
+      db.createObjectStore('hedefler', { keyPath: 'baslangic' })
+      db.createObjectStore('gelenHazirBesinler', { keyPath: 'kaynakId' })
+      db.createObjectStore('vucutOlculeri', { keyPath: 'gun' })
+      db.createObjectStore('vucutBilgileri', { keyPath: 'kimlik' })
+      for (const ad of ['besinler', 'tarifler', 'hareketler', 'sablonlar', 'antrenmanlar']) {
+        db.createObjectStore(ad, { keyPath: 'id' })
+      }
+      for (const ad of ['ogunKayitlari', 'aktiviteler']) {
+        db.createObjectStore(ad, { keyPath: 'id' }).createIndex('gun', 'gun')
+      }
+    },
+  })
+  const veriler = {
+    besinler: [{ ...yulaf, ...KENDI, id: 'a', favori: true }],
+    gelenHazirBesinler: [{ kaynakId: 'sablon:full body 1 (ev)' }],
+    tarifler: [],
+    ogunKayitlari: [],
+    hedefler: [{ baslangic: '2026-12-24', kalori: 2200, protein: 150, karbonhidrat: 220, yag: 70 }],
+    hareketler: [{ id: 'h', ad: 'Şınav', tur: 'vucut' }],
+    sablonlar: [{ id: 's', ad: 'Ev', tur: null, not: '', hedefler: { h: '3 × 10' }, hareketler: ['h'] }],
+    antrenmanlar: [],
+    aktiviteler: [{ id: 'a', gun: '2026-12-27', eklenme: 1, tur: 'dinlenme', not: '' }],
+    vucutOlculeri: [{ gun: '2026-12-27', kilo: 70.4, bel: null }],
+    vucutBilgileri: [{ kimlik: 'ben', boy: 170, hedefKilo: 65 }],
+  }
+  for (const [tablo, kayitlar] of Object.entries(veriler)) {
+    for (const kayit of kayitlar) await eski.add(tablo, kayit)
+  }
+  eski.close()
+
+  const vt = await import('./veritabani')
+  expect(await vt.tumVerileriGetir()).toEqual({ ...veriler, ...SUSUZ })
+  await vt.suEkle('2026-12-27', 200)
+  const { suKayitlari, ...digerleri } = await vt.tumVerileriGetir()
+  expect(suKayitlari).toMatchObject([{ gun: '2026-12-27', ml: 200 }])
+  expect(digerleri).toEqual({ ...veriler, suHedefleri: [] })
+})
+
+test('su yalnızca kendi gününde görünür, art arda eklenen kaybolmaz, silme birini siler', async () => {
+  const vt = await import('./veritabani')
+  await Promise.all([200, 200, 330].map((ml) => vt.suEkle('2026-12-27', ml)))
+  await vt.suEkle('2026-12-26', 500)
+  const kayitlar = await vt.suKayitlariniGetir('2026-12-27')
+  expect(kayitlar.map(({ ml }) => ml).sort()).toEqual([200, 200, 330])
+  await vt.suSil(kayitlar.find(({ ml }) => ml === 200)!.id)
+  expect((await vt.suKayitlariniGetir('2026-12-27')).map(({ ml }) => ml).sort()).toEqual([200, 330])
+  expect(await vt.suKayitlariniGetir('2026-12-26')).toHaveLength(1)
+})
+
+test('su hedefi değişince geçmiş günler eski hedefiyle kalır', async () => {
+  const vt = await import('./veritabani')
+  await vt.suHedefiKaydet({ baslangic: '2026-12-20', ml: 1500 })
+  await vt.suHedefiKaydet({ baslangic: '2026-12-27', ml: 1800 })
+  await vt.suHedefiKaydet({ baslangic: '2026-12-27', ml: 1700 })
+  expect(await vt.suHedefiGetir('2026-12-19')).toBeNull()
+  expect((await vt.suHedefiGetir('2026-12-26'))!.ml).toBe(1500)
+  expect((await vt.suHedefiGetir('2027-01-05'))!.ml).toBe(1700)
 })

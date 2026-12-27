@@ -250,6 +250,20 @@ export interface VucutBilgisi {
   hedefKilo: number | null
 }
 
+/** Tek seferde içilen su */
+export interface SuKaydi {
+  id: string
+  gun: string
+  ml: number
+  eklenme: number
+}
+
+/** Başladığı günden, bir sonraki hedefin başladığı güne kadar geçerlidir. */
+export interface SuHedefi {
+  baslangic: string
+  ml: number
+}
+
 interface FittingoSemasi extends DBSchema {
   besinler: { key: string; value: Besin }
   gelenHazirBesinler: { key: string; value: GelenHazirBesin }
@@ -262,11 +276,13 @@ interface FittingoSemasi extends DBSchema {
   aktiviteler: { key: string; value: Aktivite; indexes: { gun: string } }
   vucutOlculeri: { key: string; value: VucutOlcusu }
   vucutBilgileri: { key: string; value: VucutBilgisi }
+  suKayitlari: { key: string; value: SuKaydi; indexes: { gun: string } }
+  suHedefleri: { key: string; value: SuHedefi }
 }
 
 // Tablo yapısı değişince bu sayı artırılır ve upgrade içine yeni bir adım eklenir.
 // Yayınlanmış adımlar değiştirilmez; telefondaki kayıtlar böyle korunur.
-export const SURUM = 13
+export const SURUM = 14
 
 /** Kullanıcının kendi eklediği besinin, hazır besinlerle ilgili alanları */
 export const KENDI_BESINI = { kaynakId: null, kategori: null, tahmini: false, duzeltildi: false }
@@ -354,6 +370,10 @@ function veritabaniniAc() {
       if (eskiSurum < 13) {
         db.createObjectStore('vucutOlculeri', { keyPath: 'gun' })
         db.createObjectStore('vucutBilgileri', { keyPath: 'kimlik' })
+      }
+      if (eskiSurum < 14) {
+        db.createObjectStore('suKayitlari', { keyPath: 'id' }).createIndex('gun', 'gun')
+        db.createObjectStore('suHedefleri', { keyPath: 'baslangic' })
       }
     },
     // Uygulamanın yeni sürümü tabloları güncellemek isterse ona engel olma.
@@ -761,6 +781,38 @@ export async function vucutBilgisiKaydet(bilgi: Omit<VucutBilgisi, 'kimlik'>): P
   await db.put('vucutBilgileri', { ...bilgi, kimlik: 'ben' })
 }
 
+/** İlk içilen başta gelir. */
+export async function suKayitlariniGetir(gun: string): Promise<SuKaydi[]> {
+  const db = await veritabaniniAc()
+  const kayitlar = await db.getAllFromIndex('suKayitlari', 'gun', gun)
+  return kayitlar.sort((a, b) => a.eklenme - b.eklenme)
+}
+
+export async function suEkle(gun: string, ml: number): Promise<void> {
+  const db = await veritabaniniAc()
+  await db.add('suKayitlari', { id: crypto.randomUUID(), gun, ml, eklenme: Date.now() })
+}
+
+export async function suSil(id: string): Promise<void> {
+  const db = await veritabaniniAc()
+  await db.delete('suKayitlari', id)
+}
+
+/** O gün geçerli olan su hedefi */
+export async function suHedefiGetir(gun: string): Promise<SuHedefi | null> {
+  const db = await veritabaniniAc()
+  const imlec = await db
+    .transaction('suHedefleri')
+    .store.openCursor(IDBKeyRange.upperBound(gun), 'prev')
+  return imlec?.value ?? null
+}
+
+/** Aynı gün ikinci kez kaydedilen hedef öncekinin yerine geçer. */
+export async function suHedefiKaydet(hedef: SuHedefi): Promise<void> {
+  const db = await veritabaniniAc()
+  await db.put('suHedefleri', hedef)
+}
+
 /** Yedeğe giren her şey. Yeni tablo eklenince buraya, yedek.ts'ye ve testine de eklenir. */
 export interface TumVeriler {
   besinler: Besin[]
@@ -774,6 +826,8 @@ export interface TumVeriler {
   hedefler: Hedef[]
   vucutOlculeri: VucutOlcusu[]
   vucutBilgileri: VucutBilgisi[]
+  suKayitlari: SuKaydi[]
+  suHedefleri: SuHedefi[]
 }
 
 const TABLOLAR = [
@@ -788,6 +842,8 @@ const TABLOLAR = [
   'hedefler',
   'vucutOlculeri',
   'vucutBilgileri',
+  'suKayitlari',
+  'suHedefleri',
 ] as const satisfies (keyof TumVeriler)[]
 
 export async function tumVerileriGetir(): Promise<TumVeriler> {
@@ -806,6 +862,8 @@ export async function tumVerileriGetir(): Promise<TumVeriler> {
     hedefler,
     vucutOlculeri,
     vucutBilgileri,
+    suKayitlari,
+    suHedefleri,
   ] = await Promise.all([
     islem.objectStore('besinler').getAll(),
     islem.objectStore('gelenHazirBesinler').getAll(),
@@ -818,6 +876,8 @@ export async function tumVerileriGetir(): Promise<TumVeriler> {
     islem.objectStore('hedefler').getAll(),
     islem.objectStore('vucutOlculeri').getAll(),
     islem.objectStore('vucutBilgileri').getAll(),
+    islem.objectStore('suKayitlari').getAll(),
+    islem.objectStore('suHedefleri').getAll(),
   ])
   return {
     besinler,
@@ -831,6 +891,8 @@ export async function tumVerileriGetir(): Promise<TumVeriler> {
     hedefler,
     vucutOlculeri,
     vucutBilgileri,
+    suKayitlari,
+    suHedefleri,
   }
 }
 
@@ -855,6 +917,8 @@ export async function verileriDegistir(veriler: TumVeriler): Promise<void> {
     for (const hedef of veriler.hedefler) await islem.objectStore('hedefler').add(hedef)
     for (const olcu of veriler.vucutOlculeri) await islem.objectStore('vucutOlculeri').add(olcu)
     for (const bilgi of veriler.vucutBilgileri) await islem.objectStore('vucutBilgileri').add(bilgi)
+    for (const kayit of veriler.suKayitlari) await islem.objectStore('suKayitlari').add(kayit)
+    for (const hedef of veriler.suHedefleri) await islem.objectStore('suHedefleri').add(hedef)
     await bitti
   } catch (hata) {
     try {

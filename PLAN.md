@@ -20,7 +20,11 @@ Tek kişinin iPhone'da kullanacağı, internetsiz çalışan spor ve beslenme ta
 | Aktivite ayrıntısı | Koşu: süre, km, tempo. Halı saha: skor, gol, asist. Ağırlık: bugünkü antrenman kaydı (set, ağırlık, tekrar, süre) |
 | Antrenman programı | Haftanın günlerine bağlı değil, sabit bir düzeni yok |
 | Vücut hedefi | Kilo, tarihsiz |
-| Günlük hedefler | 3 hedef; her gün aynı olmak zorunda değil, kimi sabit kalır (adım gibi). Antrenmansız günde spor hedefi olmaz. Su hedefi bu 3'ün dışında, her gün ayrıca durur |
+| Günlük hedefler | 3 hedef; her gün aynı olmak zorunda değil, kimi sabit kalır (adım gibi). Antrenmansız günde spor hedefi olmaz. 3'ün ikisi sabittir (adım ve su), biri güne göre değişir |
+| Sabit hedefler | Adım ve su her gün sabittir; miktarları uygulamada girilir |
+| Değişen hedefler | Önce hafta için seçilir; her günün hedefi bir önceki akşam 22.00'den sonra gözden geçirilip kesinleştirilir |
+| Su | Bardak bardak eklenir; dolu bardak büyük sürahiye dökülür, toplam litre sürahide birikir. Bardak 200 ml'dir; miktar elle de yazılabilir |
+| Antrenman ve kalori hedefi | Kullanıcı kendisi girer ve işaretler, kayıttan kendiliğinden işaretlenmez |
 | Seri | 3 hedefin 2'si yapılınca sürer, 3'ü yapılınca ateş işareti çıkar; 1 veya 0 seriyi bozar |
 | Görünüm | "Dolan gün" tasarımı, koyu ve açık tema; kuralları `DESIGN.md`'de |
 | Grafik | Yalnızca vücut ölçülerinde; süresi 1 haftadan tüm zamanlara kadar seçilir |
@@ -169,14 +173,16 @@ Kurallar:
 | Parça | İş | Bitti sayılması için |
 |---|---|---|
 | 5.1 (V, tamam) | Boy, kilo, bel ve hedef kaydı; Terazi ekranı | Günde tek ölçü; düzeltilir, silinir; aynı güne ikincisinde sorar |
-| 5.2 (denemede) | 7 günlük ortalama | Eksik günler testli; olmayan gün sıfır sayılmaz |
-| 5.3 (denemede) | "Değişimi gör": Basamak ekranı; 1 hafta, 1, 3 ve 6 ay, 1 yıl, tümü; kilo ve bel | Ölçüler 100 günden uzun süreye yayılıyorsa basamak haftanın, 800 günden uzunsa ayın ortalamasıdır; iki temada okunur; tek ölçüyle ve boşken de düzgün görünür |
+| 5.2 (tamam) | 7 günlük ortalama | Eksik günler testli; olmayan gün sıfır sayılmaz |
+| 5.3 (tamam) | "Değişimi gör": Basamak ekranı; 1 hafta, 1, 3 ve 6 ay, 1 yıl, tümü; kilo ve bel | Ölçüler 100 günden uzun süreye yayılıyorsa basamak haftanın, 800 günden uzunsa ayın ortalamasıdır; iki temada okunur; tek ölçüyle ve boşken de düzgün görünür |
 
 ### 6. Disiplin
 
 | Parça | İş | Bitti sayılması için |
 |---|---|---|
-| 6.1 (V) | Günde 3 hedef ve işaretleme | Geçmiş günün hedefi sonradan değişmez |
+| 6.1a (V) | Su: bardakla veya yazarak ekleme, sürahi, litre hedefi | Toplam doğru, geçmiş günün hedefi değişmez |
+| 6.1b (V) | Günde 3 hedef: adım, su, haftalık plandan gelen değişen hedef; işaretleme | Geçmiş günün hedefi sonradan değişmez |
+| 6.1c | 22.00'den sonra yarının hedefini kesinleştirme kartı | Kesinleştirilmeyen günde haftalık plan geçerli |
 | 6.2 (V) | Haftalık hedef | Hafta sınırları testli |
 | 6.3 (V) | Seri, planlı dinlenme ve hafif gün | İkisi de seriyi bozmaz; kaçırılan gün bozar |
 | 6.4 | Haftalık özet | Sayılar kayıtlarla tutar |
@@ -191,8 +197,7 @@ Tahmin edilmeyecek; ilgili parçadan önce sorulacak.
 
 | Parça | Soru |
 |---|---|
-| 6.1 | Sabit hedefler hangileri, öbürleri ne zaman seçilecek? Su bardak bardak mı işaretlenecek? Kalori ve antrenman kayıttan kendiliğinden işaretlensin mi? |
-| 6.3 | Su hedefi seriyi etkiler mi? 2/3 kuralı varken ayrı bir hafif güne gerek var mı? |
+| 6.3 | 2/3 kuralı varken ayrı bir hafif güne gerek var mı? |
 
 Yukarıdaki kararlar ilk düşüncedir; kullanıcı ilgili parçada değiştirebilir.
 

@@ -69,6 +69,7 @@
   --akt-antrenman: var(--kat-yag);
   --olcu-bel: #f3d7a0;
   --olcu-kilo: #c9e4d6;
+  --su: #7cc0ea;
   font-family: Nunito, -apple-system, system-ui, sans-serif;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -116,6 +117,7 @@
   --akt-yoga: #343f86;
   --olcu-bel: #625600;
   --olcu-kilo: #1f4a3b;
+  --su: #28709c;
 }
 
 * {
@@ -2219,4 +2221,288 @@ input[type='date'] {
 
 input::-webkit-date-and-time-value {
   text-align: left;
+}
+
+/* Su */
+.su-kutusu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-right: 0.6rem;
+  border-radius: 1.25rem;
+  background: var(--kart);
+}
+
+.su-dolgusu {
+  position: absolute;
+  inset: 0;
+  background: var(--su);
+  transform-origin: left;
+  transition: transform 0.6s ease-out;
+}
+
+.su-kutusu button {
+  position: relative;
+}
+
+.su-ozeti {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 4.25rem;
+  background: none;
+  text-align: left;
+}
+
+.su-ozeti > span {
+  display: grid;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.su-ozeti strong {
+  font-size: 1.0625rem;
+}
+
+.su-ustu {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  font-weight: 700;
+}
+
+.su-ustu p {
+  margin: 0;
+  font-weight: 500;
+}
+
+.su-ustu button {
+  min-height: 2.75rem;
+  padding: 0;
+  background: none;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.su-ici {
+  text-align: center;
+}
+
+.surahi {
+  display: block;
+  /* Kulp yüzünden sağa kayık durmasın. */
+  width: min(15.5rem, 70%);
+  margin: 0 auto;
+  translate: 5%;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cam {
+  stroke: var(--yazi);
+  stroke-width: 5;
+}
+
+.kulp {
+  stroke-width: 9;
+}
+
+.olcek {
+  stroke-width: 3;
+}
+
+.surahi text {
+  fill: var(--yazi);
+  font-size: 16px;
+  font-weight: 800;
+  text-anchor: end;
+}
+
+.surahi-boslugu {
+  fill: var(--alan);
+}
+
+.su {
+  fill: var(--su);
+}
+
+.su-hedefi {
+  stroke: var(--vurgu);
+  stroke-width: 3;
+  stroke-dasharray: 6 7;
+}
+
+/* Süreler SuPenceresi.tsx'teki sayıyla birlikte değişir: 450 ms eğilme, 750 ms dökülme. */
+.su-seviyesi {
+  transition: transform 0.3s ease-out;
+}
+
+.dokuluyor .su-seviyesi {
+  transition: transform 0.75s 0.45s linear;
+}
+
+.dokuluyor .dalga {
+  animation: dalgalan 1.5s ease-out;
+}
+
+.akan-su {
+  stroke: var(--su);
+  stroke-width: 9;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  animation: akis 1.5s linear;
+}
+
+.dokulen-bardak {
+  opacity: 0;
+  animation: bardagi-dok 1.5s ease-in-out;
+}
+
+.bardaktaki-su {
+  animation: suyu-duz-tut 1.5s ease-in-out;
+}
+
+@keyframes bardagi-dok {
+  0% {
+    opacity: 0;
+    transform: translate(20px, -26px);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(8px, -24px);
+  }
+  30% {
+    transform: rotate(-52deg);
+  }
+  80% {
+    opacity: 1;
+    transform: rotate(-100deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(20px, -10px) rotate(-60deg);
+  }
+}
+
+/* Bardağın dönüşünün tersi; suyun üstü hep yatay kalır. */
+@keyframes suyu-duz-tut {
+  0%,
+  12% {
+    transform: translateY(12px);
+  }
+  30% {
+    transform: rotate(52deg);
+  }
+  80% {
+    transform: rotate(100deg);
+  }
+  81%,
+  100% {
+    transform: rotate(100deg) translateY(120px);
+  }
+}
+
+@keyframes akis {
+  0%,
+  28% {
+    opacity: 1;
+    stroke-dashoffset: 1;
+  }
+  38%,
+  74% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  84%,
+  100% {
+    opacity: 1;
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes dalgalan {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-94px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .su-dolgusu,
+  .su-seviyesi,
+  .dokuluyor .su-seviyesi {
+    transition: none;
+  }
+
+  .dokuluyor .dalga,
+  .akan-su,
+  .dokulen-bardak,
+  .bardaktaki-su {
+    animation: none;
+  }
+}
+
+.su-ici p {
+  margin: 0;
+}
+
+.su-sayisi {
+  font-size: 1.375rem;
+  font-weight: 800;
+}
+
+.su-sayisi strong {
+  font-size: 3.5rem;
+  line-height: 1.1;
+}
+
+.su-durumu {
+  min-height: 1.5rem;
+  font-weight: 600;
+}
+
+.su-listesi {
+  margin-top: 0.9rem;
+}
+
+.su-listesi li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-left: 1rem;
+  border-radius: 1rem;
+  background: var(--kart);
+}
+
+.su-listesi li + li {
+  margin-top: 0.4rem;
+}
+
+.su-listesi .soluk {
+  flex: 1;
+  text-align: right;
+}
+
+.su-listesi button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  padding: 0;
+  background: none;
+}
+
+.su-dugmeleri {
+  grid-template-columns: 3fr 2fr;
+}
+
+.yazi-dugmesi {
+  margin-top: 0.35rem;
+  background: none;
+  font-weight: 700;
 }

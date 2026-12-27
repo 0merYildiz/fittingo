@@ -8,13 +8,21 @@ import { Ikon } from './Ikon'
 import { sayiGoster } from './metin'
 import { OgunDuzenle, OgunEkle } from './OgunFormu'
 import { OgunKarti } from './OgunKarti'
+import { BARDAK_ML } from './su'
+import { SuKutusu } from './SuKutusu'
+import { SuPenceresi } from './SuPenceresi'
 import { useGun } from './useGun'
 import {
   hedefGetir,
   ogunKayitlariniGetir,
+  suEkle,
+  suHedefiGetir,
+  suKayitlariniGetir,
   type Hedef,
   type OgunKaydi,
   type OgunTuru,
+  type SuHedefi,
+  type SuKaydi,
 } from './veritabani'
 
 const OGUNLER: { tur: OgunTuru; ad: string }[] = [
@@ -28,17 +36,31 @@ type AcikForm =
   | { tur: 'ekle'; gun: string; ogun: (typeof OGUNLER)[number] }
   | { tur: 'duzenle'; kayit: OgunKaydi }
   | { tur: 'hedef' }
+  | { tur: 'su' }
+
+interface Okunan {
+  gun: string
+  kayitlar: OgunKaydi[]
+  hedef: Hedef | null
+  su: SuKaydi[]
+  suHedefi: SuHedefi | null
+}
 
 export function BugunEkrani({ acik }: { acik: boolean }) {
   const { bugun, gun, gunSec } = useGun()
-  const [okunan, setOkunan] = useState<{ gun: string; kayitlar: OgunKaydi[]; hedef: Hedef | null }>()
+  const [okunan, setOkunan] = useState<Okunan>()
   const [form, setForm] = useState<AcikForm>()
   const [hata, setHata] = useState('')
 
   const oku = useCallback(async () => {
     try {
-      const [kayitlar, hedef] = await Promise.all([ogunKayitlariniGetir(gun), hedefGetir(gun)])
-      setOkunan({ gun, kayitlar, hedef })
+      const [kayitlar, hedef, su, suHedefi] = await Promise.all([
+        ogunKayitlariniGetir(gun),
+        hedefGetir(gun),
+        suKayitlariniGetir(gun),
+        suHedefiGetir(gun),
+      ])
+      setOkunan({ gun, kayitlar, hedef, su, suHedefi })
       setHata('')
     } catch {
       setHata('Kayıtlar okunamadı. Uygulamayı kapatıp yeniden aç.')
@@ -55,6 +77,7 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
   const hedef = okunan?.gun === gun ? okunan.hedef : null
   const toplam = kayitlar && degerleriTopla(kayitlar.map((kayit) => kayit.toplam))
   const baslik = gun === bugun ? 'Bugün' : gun === gunEkle(bugun, -1) ? 'Dün' : 'Geçmiş gün'
+  const su = okunan?.gun === gun ? okunan : undefined
   const degisti = () => {
     setForm(undefined)
     void oku()
@@ -103,6 +126,22 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
               <Makro ad="Yağ" yenen={toplam.yag} hedef={hedef?.yag} />
             </dl>
           )}
+          {su && (
+            <SuKutusu
+              kayitlar={su.su}
+              hedefMl={su.suHedefi?.ml}
+              bugunMu={gun === bugun}
+              ac={() => setForm({ tur: 'su' })}
+              bardakEkle={async () => {
+                try {
+                  await suEkle(gun, BARDAK_ML)
+                  await oku()
+                } catch {
+                  setHata('Su kaydedilemedi. Yeniden dene.')
+                }
+              }}
+            />
+          )}
           {gun !== bugun && (
             <button type="button" className="ikincil" onClick={() => gunSec(bugun)}>
               Bugüne dön
@@ -138,6 +177,17 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
       )}
       {form?.tur === 'duzenle' && (
         <OgunDuzenle kayit={form.kayit} kapat={() => setForm(undefined)} degisti={degisti} />
+      )}
+      {su && form?.tur === 'su' && (
+        <SuPenceresi
+          key={gun}
+          gun={gun}
+          bugun={bugun}
+          kayitlar={su.su}
+          hedefMl={su.suHedefi?.ml}
+          degisti={oku}
+          kapat={() => setForm(undefined)}
+        />
       )}
       {form?.tur === 'hedef' && (
         <HedefFormu hedef={null} kapat={() => setForm(undefined)} degisti={degisti} />
