@@ -1,6 +1,7 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
 import type { HazirBesin } from '../araclar/besinler/besinler'
 import { hareketKopyala } from './antrenmanKaydi'
+import { adAnahtari, type ProgramSablonu } from './program'
 
 export type Birim = 'g' | 'ml'
 
@@ -118,8 +119,16 @@ export interface Hareket extends HareketVerisi {
   id: string
 }
 
+export type AntrenmanTuru = 'itis' | 'cekis' | 'bacak' | 'fullbody1' | 'fullbody2'
+
 export interface SablonVerisi {
   ad: string
+  /** null: seçilmedi */
+  tur: AntrenmanTuru | null
+  /** Isınma ve bitiriş gibi, setle girilmeyen notlar; boş olabilir */
+  not: string
+  /** Hareketin id'sine göre hedef, örneğin "3 × 10, yavaş"; hedefi olmayan yazılmaz */
+  hedefler: Record<string, string>
   /** Hareketlerin id'leri, antrenmandaki sırayla. Aynı hareket iki kez bulunmaz. */
   hareketler: string[]
 }
@@ -141,13 +150,17 @@ export interface AntrenmanHareketi {
   hareketId: string
   ad: string
   tur: HareketTuru
+  /** Şablondaki hedefin o anki kopyası; boş olabilir */
+  hedef: string
   setler: SetKaydi[]
 }
 
 export interface Antrenman {
   id: string
-  /** Şablonun o anki adı */
+  /** Ad, tür ve not, şablonun o anki kopyasıdır. */
   ad: string
+  tur: AntrenmanTuru | null
+  not: string
   baslangic: number
   /** null: sürüyor. Aynı anda en çok bir antrenman sürebilir. */
   bitis: number | null
@@ -233,10 +246,24 @@ interface FittingoSemasi extends DBSchema {
 
 // Tablo yapısı değişince bu sayı artırılır ve upgrade içine yeni bir adım eklenir.
 // Yayınlanmış adımlar değiştirilmez; telefondaki kayıtlar böyle korunur.
-export const SURUM = 11
+export const SURUM = 12
 
 /** Kullanıcının kendi eklediği besinin, hazır besinlerle ilgili alanları */
 export const KENDI_BESINI = { kaynakId: null, kategori: null, tahmini: false, duzeltildi: false }
+
+/** Tür, not ve hedeften önce kaydedilmiş şablona ve antrenmana, boş hâlleriyle bu alanları ekler. */
+export const sablonuTamamla = <T extends object>(eski: T) => ({
+  ...eski,
+  tur: null,
+  not: '',
+  hedefler: {},
+})
+export const antrenmaniTamamla = <T extends { hareketler: object[] }>(eski: T) => ({
+  ...eski,
+  tur: null,
+  not: '',
+  hareketler: eski.hareketler.map((hareket) => ({ ...hareket, hedef: '' })),
+})
 
 let baglanti: Promise<IDBPDatabase<FittingoSemasi>> | undefined
 
@@ -292,6 +319,18 @@ function veritabaniniAc() {
       }
       // 11: yeni spor türleri. Tablolar ve eski kayıtlar aynı; sayı, eski uygulamanın
       // yeni yedeği tanıyıp güncelleme istemesi için arttı.
+      if (eskiSurum < 12) {
+        let sablon = await islem.objectStore('sablonlar').openCursor()
+        while (sablon) {
+          await sablon.update(sablonuTamamla(sablon.value))
+          sablon = await sablon.continue()
+        }
+        let antrenman = await islem.objectStore('antrenmanlar').openCursor()
+        while (antrenman) {
+          await antrenman.update(antrenmaniTamamla(antrenman.value) as Antrenman)
+          antrenman = await antrenman.continue()
+        }
+      }
     },
     // Uygulamanın yeni sürümü tabloları güncellemek isterse ona engel olma.
     blocking(_eski, _yeni, olay) {
@@ -475,7 +514,9 @@ export async function hareketSil(id: string): Promise<void> {
   for (const sablon of await sablonlar.getAll()) {
     if (!sablon.hareketler.includes(id)) continue
     const hareketler = sablon.hareketler.filter((diger) => diger !== id)
-    await sablonlar.put({ ...sablon, hareketler })
+    const hedefler = { ...sablon.hedefler }
+    delete hedefler[id]
+    await sablonlar.put({ ...sablon, hareketler, hedefler })
   }
   await islem.done
 }
@@ -501,6 +542,35 @@ export async function sablonSil(id: string): Promise<void> {
   await db.delete('sablonlar', id)
 }
 
+/** Programın şablonlarını ve yeni hareketlerini tek işlemde ekler; yarım kalırsa hiçbiri eklenmez. */
+export async function programEkle(program: ProgramSablonu[]): Promise<void> {
+  const db = await veritabaniniAc()
+  const islem = db.transaction(['hareketler', 'sablonlar'], 'readwrite')
+  // İki şablonda da geçen yeni hareket bir kez eklenir.
+  const yeniler = new Map<string, string>()
+  const eklemeler: Promise<unknown>[] = []
+  for (const { ad, tur, not, hareketler } of program) {
+    const idler: string[] = []
+    const hedefler: Record<string, string> = {}
+    for (const hareket of hareketler) {
+      let id = hareket.id ?? yeniler.get(adAnahtari(hareket.ad))
+      if (!id) {
+        id = crypto.randomUUID()
+        yeniler.set(adAnahtari(hareket.ad), id)
+        const { ad: hareketAdi, tur: hareketTuru } = hareket
+        eklemeler.push(
+          islem.objectStore('hareketler').add({ id, ad: hareketAdi, tur: hareketTuru }),
+        )
+      }
+      idler.push(id)
+      if (hareket.hedef) hedefler[id] = hareket.hedef
+    }
+    const sablon = { id: crypto.randomUUID(), ad, tur, not, hedefler, hareketler: idler }
+    eklemeler.push(islem.objectStore('sablonlar').add(sablon))
+  }
+  await Promise.all([...eklemeler, islem.done])
+}
+
 /** En yeni antrenman başta gelir; süren antrenman da listededir. */
 export async function antrenmanlariGetir(): Promise<Antrenman[]> {
   const db = await veritabaniniAc()
@@ -509,7 +579,11 @@ export async function antrenmanlariGetir(): Promise<Antrenman[]> {
 }
 
 /** Yeni antrenman başlatır. Süren antrenman varsa hata verir. */
-export async function antrenmanBaslat(ad: string, hareketler: Hareket[]): Promise<Antrenman> {
+export async function antrenmanBaslat(
+  ad: string,
+  hareketler: Hareket[],
+  { tur, not, hedefler }: Omit<SablonVerisi, 'ad' | 'hareketler'> = sablonuTamamla({}),
+): Promise<Antrenman> {
   const db = await veritabaniniAc()
   const islem = db.transaction('antrenmanlar', 'readwrite')
   const suren = (await islem.store.getAll()).some(({ bitis }) => bitis === null)
@@ -517,9 +591,14 @@ export async function antrenmanBaslat(ad: string, hareketler: Hareket[]): Promis
   const antrenman: Antrenman = {
     id: crypto.randomUUID(),
     ad,
+    tur,
+    not,
     baslangic: Date.now(),
     bitis: null,
-    hareketler: hareketler.map(hareketKopyala),
+    hareketler: hareketler.map((hareket) => ({
+      ...hareketKopyala(hareket),
+      hedef: hedefler[hareket.id] ?? '',
+    })),
   }
   await islem.store.add(antrenman)
   await islem.done

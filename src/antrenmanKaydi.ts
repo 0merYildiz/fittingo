@@ -70,7 +70,7 @@ export const setSayisi = ({ hareketler }: Antrenman): number =>
 
 /** Hareketin o anki adını ve türünü kopyalar; sonradan değişse de kayıt aynı kalır. */
 export function hareketKopyala({ id, ad, tur }: Hareket): AntrenmanHareketi {
-  return { hareketId: id, ad, tur, setler: [] }
+  return { hareketId: id, ad, tur, hedef: '', setler: [] }
 }
 
 export function hareketleriEkle(antrenman: Antrenman, yeniler: Hareket[]): Antrenman {

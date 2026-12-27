@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { aktiviteAdi, aktiviteOzeti } from './aktivite'
+import { ANTRENMAN_TURLERI } from './antrenman'
 import { setSayisi, sureYazisi } from './antrenmanKaydi'
 import { Ikon } from './Ikon'
 import { SPORLAR, sporMu } from './sporlar'
@@ -139,17 +140,20 @@ export function AktiviteKarti({ aktivite, sec }: { aktivite: Aktivite; sec: () =
 
 /** Bitmiş ağırlık antrenmanı; ayrıca girilmez, antrenman kaydından gelir. */
 export function AntrenmanKarti({ antrenman, sec }: { antrenman: Antrenman; sec: () => void }) {
+  const turAdi = antrenman.tur && ANTRENMAN_TURLERI[antrenman.tur]
   return (
     <button type="button" className="akt akt-antrenman aktivite-karti" onClick={sec}>
       <AktiviteCizimi tur="antrenman" />
       <span className="aktivite-adi">
-        <Ikon ad="antrenman" boyut={22} />
+        <Ikon ad={antrenman.tur ?? 'antrenman'} boyut={22} />
         {antrenman.ad}
       </span>
       <span>
         {sureYazisi(antrenman.bitis! - antrenman.baslangic)}, {setSayisi(antrenman)} set
       </span>
-      <span className="aktivite-notu">Antrenman kaydından geldi</span>
+      <span className="aktivite-notu">
+        {turAdi && turAdi !== antrenman.ad ? turAdi : 'Antrenman kaydından geldi'}
+      </span>
     </button>
   )
 }

@@ -87,6 +87,9 @@ function kayitAdi(kayit: GunKaydi): string {
   return kayit.aktivite.tur === 'ozel' ? kayit.aktivite.ad : AKTIVITE_ADLARI[kayit.tur]
 }
 
+export const kayitIkonu = (kayit: GunKaydi) =>
+  kayit.tur === 'antrenman' ? (kayit.antrenman.tur ?? 'antrenman') : kayit.tur
+
 /** Ekran okuyucu için: "24 Aralık Perşembe, Koşu, hedefe göre −200 kcal" */
 export function gunEtiketi({ gun, kayitlar, kaloriFarki }: GunOzeti, bugun: string): string {
   return [

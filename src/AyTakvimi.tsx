@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { gunOku, haftaGunuSirasi } from './gun'
-import { gunEtiketi } from './hafta'
+import { gunEtiketi, kayitIkonu } from './hafta'
 import type { TakvimOzellikleri } from './HaftaSeridi'
 import { Ikon } from './Ikon'
 
@@ -35,7 +35,7 @@ export function AyTakvimi({ gunler, secili, bugun, sec }: TakvimOzellikleri) {
             <strong>{gunOku(gun).getDate()}</strong>
             {ilk && (
               <span className={`gun-ikonu akt-${ilk.tur}`}>
-                <Ikon ad={ilk.tur} boyut={18} />
+                <Ikon ad={kayitIkonu(ilk)} boyut={18} />
                 {kayitlar.length > 1 && <span className="gun-sayisi">{kayitlar.length}</span>}
               </span>
             )}

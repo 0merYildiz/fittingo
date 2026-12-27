@@ -62,13 +62,22 @@ function ornek(): TumVeriler {
       { id: 'h2', ad: 'Şınav', tur: 'vucut' },
     ],
     sablonlar: [
-      { id: 's1', ad: 'İtiş günü', hareketler: ['h2', 'h1'] },
-      { id: 's2', ad: 'Boş kalan', hareketler: [] },
+      {
+        id: 's1',
+        ad: 'İtiş günü',
+        tur: 'itis',
+        not: 'Isınma: 5 dk',
+        hedefler: { h1: '3 × 10' },
+        hareketler: ['h2', 'h1'],
+      },
+      { id: 's2', ad: 'Boş kalan', tur: null, not: '', hedefler: {} as Record<string, string>, hareketler: [] },
     ],
     antrenmanlar: [
       {
         id: 'a1',
         ad: 'İtiş günü',
+        tur: 'itis',
+        not: 'Isınma: 5 dk',
         baslangic: 1000,
         bitis: 5000,
         hareketler: [
@@ -76,17 +85,19 @@ function ornek(): TumVeriler {
             hareketId: 'silinmis-hareket',
             ad: 'Eski adıyla press',
             tur: 'agirlikli',
+            hedef: '3 × 10',
             setler: [{ agirlik: 22.5, tekrar: 8, zaman: 2000 }],
           },
           {
             hareketId: 'h2',
             ad: 'Şınav',
             tur: 'vucut',
+            hedef: '',
             setler: [{ agirlik: null, tekrar: 12, zaman: 3000 }],
           },
         ],
       },
-      { id: 'a2', ad: 'Süren', baslangic: 9000, bitis: null, hareketler: [] },
+      { id: 'a2', ad: 'Süren', tur: null, not: '', baslangic: 9000, bitis: null, hareketler: [] },
     ],
     aktiviteler: [
       { id: 'k1', gun: '2026-12-24', eklenme: 1, tur: 'kosu', sure: 1872, mesafe: 5.2, not: 'Sahilde' },
@@ -252,6 +263,11 @@ test('tek hatalı kayıt bile yedeğin tamamını reddettirir', async () => {
     // Şablondaki hareket yedekte yok.
     (d) => d.veriler.hareketler.pop(),
     (d) => (d.veriler.sablonlar[0].hareketler = ['h1', 'h1']),
+    (d) => (d.veriler.sablonlar[0].tur = 'yuzme'),
+    (d) => (d.veriler.sablonlar[0].hedefler = { yok: '3 × 10' }),
+    (d) => delete d.veriler.sablonlar[0].not,
+    (d) => (d.veriler.antrenmanlar[0].tur = 'toString'),
+    (d) => delete d.veriler.antrenmanlar[0].hareketler[0].hedef,
     (d) => delete d.veriler.antrenmanlar,
     (d) => (d.veriler.antrenmanlar[0].bitis = 999),
     // İki antrenman aynı anda süremez.
@@ -285,7 +301,26 @@ test('tek hatalı kayıt bile yedeğin tamamını reddettirir', async () => {
 function hazirsizOrnek(): TumVeriler {
   const veriler = ornek()
   veriler.besinler.pop()
-  return { ...veriler, gelenHazirBesinler: [], aktiviteler: [] }
+  return turlerBos({ ...veriler, gelenHazirBesinler: [], aktiviteler: [] })
+}
+
+/** Türden önceki dosyada bulunmayan alanları çıkarır. */
+function turleriSil(veriler: any) {
+  for (const sablon of veriler.sablonlar) for (const alan of ['tur', 'not', 'hedefler']) delete sablon[alan]
+  for (const antrenman of veriler.antrenmanlar) {
+    for (const alan of ['tur', 'not']) delete antrenman[alan]
+    for (const hareket of antrenman.hareketler) delete hareket.hedef
+  }
+}
+
+/** Türden önce alınmış yedek yüklenince beklenen: yeni alanlar boş, gerisi aynı */
+function turlerBos(veriler: ReturnType<typeof ornek>) {
+  for (const sablon of veriler.sablonlar) Object.assign(sablon, { tur: null, not: '', hedefler: {} })
+  for (const antrenman of veriler.antrenmanlar) {
+    Object.assign(antrenman, { tur: null, not: '' })
+    for (const hareket of antrenman.hareketler) hareket.hedef = ''
+  }
+  return veriler
 }
 
 /** Önceki bir sürümün yazdığı dosyayı yükler; sonradan eklenen her şey dosyadan çıkarılır. */
@@ -293,6 +328,7 @@ async function eskiYedegiYukle(surum: number, eskit: (veriler: any) => void) {
   const { vt, y } = await yukle()
   const eski = JSON.parse(y.yedekOlustur(hazirsizOrnek(), simdi).icerik)
   eski.surum = surum
+  turleriSil(eski.veriler)
   delete eski.veriler.gelenHazirBesinler
   delete eski.veriler.aktiviteler
   for (const besin of eski.veriler.besinler) {
@@ -361,20 +397,31 @@ test('aktivitelerden önce alınmış yedek bütün kayıtlarıyla yüklenir', a
   const { vt, y } = await yukle()
   const eski = JSON.parse(y.yedekOlustur(ornek(), simdi).icerik)
   eski.surum = 9
+  turleriSil(eski.veriler)
   delete eski.veriler.aktiviteler
   const sonuc = y.yedegiOku(JSON.stringify(eski))
   if ('hata' in sonuc) throw new Error(sonuc.hata)
   await vt.verileriDegistir(sonuc.yedek.veriler)
-  expect(await vt.tumVerileriGetir()).toEqual({ ...ornek(), aktiviteler: [] })
+  expect(await vt.tumVerileriGetir()).toEqual({ ...turlerBos(ornek()), aktiviteler: [] })
 })
 
 test('yeni sporlardan önce alınmış yedek aktiviteleriyle birlikte yüklenir', async () => {
   const { y } = await yukle()
-  const veriler = { ...ornek(), aktiviteler: ornek().aktiviteler.slice(0, 5) }
+  const veriler = { ...turlerBos(ornek()), aktiviteler: ornek().aktiviteler.slice(0, 5) }
   const eski = { ...JSON.parse(y.yedekOlustur(veriler, simdi).icerik), surum: 10 }
+  turleriSil(eski.veriler)
   const sonuc = y.yedegiOku(JSON.stringify(eski))
   if ('hata' in sonuc) throw new Error(sonuc.hata)
   expect(sonuc.yedek.veriler).toEqual(veriler)
+})
+
+test('antrenman türlerinden önce alınmış yedek bütün kayıtlarıyla yüklenir', async () => {
+  const { y } = await yukle()
+  const eski = { ...JSON.parse(y.yedekOlustur(ornek(), simdi).icerik), surum: 11 }
+  turleriSil(eski.veriler)
+  const sonuc = y.yedegiOku(JSON.stringify(eski))
+  if ('hata' in sonuc) throw new Error(sonuc.hata)
+  expect(sonuc.yedek.veriler).toEqual(turlerBos(ornek()))
 })
 
 test('silinen hazır besin, yedekten dönünce de geri gelmez', async () => {

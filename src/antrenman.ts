@@ -1,5 +1,21 @@
 import { sadelestir } from './metin'
-import type { Hareket, HareketTuru, HareketVerisi, Sablon, SablonVerisi } from './veritabani'
+import type {
+  AntrenmanTuru,
+  Hareket,
+  HareketTuru,
+  HareketVerisi,
+  Sablon,
+  SablonVerisi,
+} from './veritabani'
+
+/** Şablona ve antrenmana verilen tür. Takvimde her birinin kendi ikonu vardır. */
+export const ANTRENMAN_TURLERI: Record<AntrenmanTuru, string> = {
+  itis: 'İtiş',
+  cekis: 'Çekiş',
+  bacak: 'Bacak',
+  fullbody1: 'Full Body 1',
+  fullbody2: 'Full Body 2',
+}
 
 export const TUR_ADLARI: Record<HareketTuru, string> = {
   agirlikli: 'Ağırlıklı',
@@ -46,7 +62,14 @@ export function sablonuDenetle(
   if (adinHatasi) hatalar.ad = adinHatasi
   if (taslak.hareketler.length === 0) hatalar.hareketler = 'En az bir hareket ekle.'
   if (Object.keys(hatalar).length > 0) return { hatalar }
-  return { veri: { ad, hareketler: taslak.hareketler } }
+  // Çıkarılan hareketin hedefi de gider.
+  const hedefler = Object.fromEntries(
+    taslak.hareketler.flatMap((id) => {
+      const hedef = taslak.hedefler[id]?.trim()
+      return hedef ? [[id, hedef]] : []
+    }),
+  )
+  return { veri: { ...taslak, ad, not: taslak.not.trim(), hedefler } }
 }
 
 /** Listedeki bir satırı yukarı (-1) veya aşağı (1) taşır. Uçtaysa liste aynı kalır. */

@@ -11,6 +11,19 @@ const yulaf: BesinVerisi = {
   porsiyon: { ad: 'kase', miktar: 40 },
 }
 
+const SABLON = { tur: null, not: '', hedefler: {} }
+
+/** Türden önceki sürümlerin şablon ve antrenmanları, yeni alanları boş gelmiş hâliyle */
+const tamamla = (v: { sablonlar: object[]; antrenmanlar?: { hareketler: object[] }[] }) => ({
+  sablonlar: v.sablonlar.map((sablon) => ({ ...sablon, ...SABLON })),
+  antrenmanlar: (v.antrenmanlar ?? []).map((antrenman) => ({
+    ...antrenman,
+    tur: null,
+    not: '',
+    hareketler: antrenman.hareketler.map((hareket) => ({ ...hareket, hedef: '' })),
+  })),
+})
+
 const KENDI = { kaynakId: null, kategori: null, tahmini: false, duzeltildi: false }
 
 // Her test boş bir telefonda, uygulama yeni açılmış gibi başlar.
@@ -354,9 +367,9 @@ test('şablon sırası kalıcıdır; hareket silinince yalnızca onu içeren şa
   const bench = await vt.hareketEkle({ ad: 'Bench press', tur: 'agirlikli' })
   const sinav = await vt.hareketEkle({ ad: 'Şınav', tur: 'vucut' })
   const barfiks = await vt.hareketEkle({ ad: 'Barfiks', tur: 'vucut' })
-  await vt.sablonEkle({ ad: 'İtiş', hareketler: [sinav, bench] })
-  await vt.sablonEkle({ ad: 'Çekiş', hareketler: [barfiks] })
-  await vt.sablonEkle({ ad: 'Yalnız şınav', hareketler: [sinav] })
+  await vt.sablonEkle({ ...SABLON, ad: 'İtiş', hareketler: [sinav, bench] })
+  await vt.sablonEkle({ ...SABLON, ad: 'Çekiş', hareketler: [barfiks] })
+  await vt.sablonEkle({ ...SABLON, ad: 'Yalnız şınav', hareketler: [sinav] })
 
   vi.resetModules()
   const sonra = await import('./veritabani')
@@ -426,10 +439,10 @@ test('yedinci sürümdeki bütün kayıtlar korunur', async () => {
   const vt = await import('./veritabani')
   expect(await vt.tumVerileriGetir()).toEqual({
     ...veriler,
+    ...tamamla(veriler),
     besinler: [{ ...veriler.besinler[0], ...KENDI }],
     gelenHazirBesinler: [],
     aktiviteler: [],
-    antrenmanlar: [],
   })
 })
 
@@ -460,7 +473,7 @@ test('hareket ve şablon değişse de silinse de eski antrenman aynı kalır', a
   const vt = await import('./veritabani')
   const { antrenmaniBitir, setEkle } = await import('./antrenmanKaydi')
   const id = await vt.hareketEkle({ ad: 'Şınav', tur: 'vucut' })
-  await vt.sablonEkle({ ad: 'Ev', hareketler: [id] })
+  await vt.sablonEkle({ ...SABLON, ad: 'Ev', hareketler: [id] })
   const { id: antrenmanId } = await vt.antrenmanBaslat('Ev', await vt.hareketleriGetir())
   const biten = await vt.antrenmanDegistir(antrenmanId, (onceki) =>
     antrenmaniBitir(
@@ -544,7 +557,7 @@ test('sekizinci sürümdeki bütün kayıtlar korunur, hazır besinler yanların
     await import('./veritabani')
   ).tumVerileriGetir()
   const { besinler: eskiBesinler, ...eskiDigerleri } = veriler
-  expect(digerleri).toEqual(eskiDigerleri)
+  expect(digerleri).toEqual({ ...eskiDigerleri, ...tamamla(veriler) })
   expect(aktiviteler).toEqual([])
   expect(besinler.filter((besin) => besin.kaynakId === null)).toEqual(
     eskiBesinler.map((besin) => ({ ...besin, ...KENDI })),
@@ -594,11 +607,15 @@ test('dokuzuncu sürümdeki bütün kayıtlar aynen korunur, aktivite eklenebili
   eski.close()
 
   const vt = await import('./veritabani')
-  expect(await vt.tumVerileriGetir()).toEqual({ ...veriler, aktiviteler: [] })
+  expect(await vt.tumVerileriGetir()).toEqual({
+    ...veriler,
+    ...tamamla(veriler),
+    aktiviteler: [],
+  })
   await vt.aktiviteEkle('2026-12-27', { tur: 'dinlenme', not: '' })
   const { aktiviteler, ...digerleri } = await vt.tumVerileriGetir()
   expect(aktiviteler).toHaveLength(1)
-  expect(digerleri).toEqual(veriler)
+  expect(digerleri).toEqual({ ...veriler, ...tamamla(veriler) })
 })
 
 test('aynı güne birden çok aktivite girilir; düzenleme ve silme yalnızca seçileni etkiler', async () => {
@@ -671,4 +688,50 @@ test('haftanın kayıtları, uçtaki günler dahil ve başka hafta karışmadan 
   expect(aktiviteler.map(({ gun }) => gun).sort()).toEqual(beklenen)
   const ogunler = await vt.ogunKayitlariniGetir('2026-12-28', '2027-01-03')
   expect(ogunler.map(({ gun }) => gun).sort()).toEqual(beklenen)
+})
+
+test('on birinci sürümdeki şablonlar ve setler korunur; tür, not ve hedef boş gelir', async () => {
+  // Antrenman türlerinden önce yayınlanan sürümün veritabanı birebir böyleydi.
+  const eski = await openDB('fittingo', 11, {
+    upgrade(db) {
+      db.createObjectStore('hedefler', { keyPath: 'baslangic' })
+      db.createObjectStore('gelenHazirBesinler', { keyPath: 'kaynakId' })
+      for (const ad of ['besinler', 'tarifler', 'hareketler', 'sablonlar', 'antrenmanlar']) {
+        db.createObjectStore(ad, { keyPath: 'id' })
+      }
+      for (const ad of ['ogunKayitlari', 'aktiviteler']) {
+        db.createObjectStore(ad, { keyPath: 'id' }).createIndex('gun', 'gun')
+      }
+    },
+  })
+  const setler = [
+    { agirlik: 40, tekrar: 8, zaman: 2000 },
+    { agirlik: 42.5, tekrar: 6, zaman: 3000 },
+  ]
+  const veriler = {
+    hareketler: [{ id: 'h', ad: 'Bench press', tur: 'agirlikli' }],
+    sablonlar: [
+      { id: 's', ad: 'İtiş günü', hareketler: ['h'] },
+      { id: 'u', ad: 'Boş kalan', hareketler: [] },
+    ],
+    antrenmanlar: [
+      { id: 'm', ad: 'İtiş günü', baslangic: 1000, bitis: 5000, hareketler: [{ hareketId: 'h', ad: 'Bench press', tur: 'agirlikli', setler }] },
+      { id: 'n', ad: 'Süren', baslangic: 9000, bitis: null, hareketler: [] },
+    ],
+    aktiviteler: [{ id: 'a', gun: '2026-12-27', eklenme: 1, tur: 'kosu', sure: 1872, mesafe: 5.2, not: '' }],
+  }
+  for (const [tablo, kayitlar] of Object.entries(veriler)) {
+    for (const kayit of kayitlar) await eski.add(tablo, kayit)
+  }
+  eski.close()
+
+  const vt = await import('./veritabani')
+  const bos = { besinler: [], gelenHazirBesinler: [], tarifler: [], ogunKayitlari: [], hedefler: [] }
+  const beklenen = { ...bos, ...veriler, ...tamamla(veriler) }
+  expect(await vt.tumVerileriGetir()).toEqual(beklenen)
+
+  // Eski antrenmana tür verilince başka hiçbir şeyi değişmez.
+  await vt.antrenmanDegistir('m', (onceki) => ({ ...onceki, tur: 'itis' }))
+  const { antrenmanlar } = await vt.tumVerileriGetir()
+  expect(antrenmanlar).toEqual([{ ...beklenen.antrenmanlar[0], tur: 'itis' }, beklenen.antrenmanlar[1]])
 })

@@ -239,6 +239,7 @@ main,
 
 /* Kutular ve düğmeler */
 input,
+textarea,
 button {
   min-height: 3rem;
   border-radius: 0.75rem;
@@ -247,7 +248,8 @@ button {
   font-size: 1.0625rem;
 }
 
-input {
+input,
+textarea {
   min-width: 0;
   padding: 0 0.9rem;
   border: 1px solid var(--kenar);
@@ -1633,6 +1635,73 @@ h1:focus {
   right: -0.5rem;
   bottom: -0.6rem;
   stroke-width: 1.5;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  line-height: 1.4;
+  resize: vertical;
+}
+
+/* Antrenman programı */
+.sirali.hedefli li {
+  flex-wrap: wrap;
+}
+
+.sirali.hedefli li > :first-child {
+  /* Taşıma düğmeleri adla aynı satırda kalsın. */
+  flex: 1 1 calc(100% - 9rem);
+}
+
+.sirali.hedefli input {
+  flex: 1 1 100%;
+  min-height: 2.75rem;
+  margin: 0.2rem 0.6rem 0.35rem 0;
+}
+
+.hareket-hedefi {
+  margin: 0 0 0.4rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.antrenman-notu {
+  margin: 0 0 0.6rem;
+  padding: 0 1rem;
+}
+
+.antrenman-notu summary {
+  padding: 0.8rem 0;
+  font-weight: 700;
+}
+
+.antrenman-notu p {
+  margin: 0 0 0.9rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.sablon-ozeti {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.program-yapistir {
+  width: 100%;
+  margin-top: 0.9rem;
+}
+
+.program-hareketleri,
+.program-ornegi {
+  margin: 0.3rem 0 0;
+  font: inherit;
+  font-size: 0.9375rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 /* Haftalık takvim */

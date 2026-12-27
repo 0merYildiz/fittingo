@@ -25,6 +25,8 @@ const baslangic = new Date(2026, 11, 27, 18, 0).getTime()
 const bos: Antrenman = {
   id: 'a',
   ad: 'İtiş günü',
+  tur: 'itis',
+  not: 'Isınma',
   baslangic,
   bitis: null,
   hareketler: [bench, sinav].map(hareketKopyala),

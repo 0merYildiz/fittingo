@@ -67,6 +67,8 @@ const dinlenme = (gun: string, eklenme: number): Aktivite => ({
 const antrenman = (baslangic: Date, bitti: boolean): Antrenman => ({
   id: String(baslangic),
   ad: 'İtiş günü',
+  tur: null,
+  not: '',
   baslangic: baslangic.getTime(),
   bitis: bitti ? baslangic.getTime() + 3_600_000 : null,
   hareketler: [],

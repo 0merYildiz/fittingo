@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { sablonunHareketleri, TUR_ADLARI } from './antrenman'
+import { ANTRENMAN_TURLERI, sablonunHareketleri, TUR_ADLARI } from './antrenman'
 import { setSayisi, sureYazisi } from './antrenmanKaydi'
+import { AntrenmanNotu } from './AntrenmanNotu'
 import { AntrenmanPenceresi } from './AntrenmanPenceresi'
 import { AramaKutusu } from './BesinListesi'
 import { BosListe } from './BosListe'
@@ -9,6 +10,7 @@ import { HareketFormu } from './HareketFormu'
 import { HareketListesi } from './HareketListesi'
 import { Ikon } from './Ikon'
 import { Pencere } from './Pencere'
+import { ProgramFormu } from './ProgramFormu'
 import { SablonFormu } from './SablonFormu'
 import {
   antrenmanBaslat,
@@ -27,6 +29,7 @@ type AcikForm =
   | { tur: 'sablonSecildi'; sablon: Sablon }
   // null: yeni kayıt
   | { tur: 'sablon'; sablon: Sablon | null }
+  | { tur: 'program' }
   | { tur: 'hareket'; hareket: Hareket | null }
   | { tur: 'antrenman'; antrenman: Antrenman }
 
@@ -69,9 +72,9 @@ export function AntrenmanEkrani({ acik }: { acik: boolean }) {
     void yenile()
   }
 
-  async function baslat(ad: string, hareketler: Hareket[]) {
+  async function baslat(ad: string, hareketler: Hareket[], sablon?: Sablon) {
     try {
-      setForm({ tur: 'antrenman', antrenman: await antrenmanBaslat(ad, hareketler) })
+      setForm({ tur: 'antrenman', antrenman: await antrenmanBaslat(ad, hareketler, sablon) })
       setHata('')
     } catch {
       setForm(undefined)
@@ -116,6 +119,7 @@ export function AntrenmanEkrani({ acik }: { acik: boolean }) {
           <SablonListesi
             {...okunan}
             sec={(sablon) => setForm({ tur: 'sablonSecildi', sablon })}
+            yapistir={() => setForm({ tur: 'program' })}
           />
         )}
         {okunan && bolum === 'hareket' && (
@@ -185,6 +189,9 @@ export function AntrenmanEkrani({ acik }: { acik: boolean }) {
           degisti={degisti}
         />
       )}
+      {okunan && form?.tur === 'program' && (
+        <ProgramFormu {...okunan} kapat={kapat} degisti={degisti} />
+      )}
       {okunan && form?.tur === 'hareket' && (
         <HareketFormu {...okunan} hareket={form.hareket} kapat={kapat} degisti={degisti} />
       )}
@@ -221,26 +228,36 @@ interface ListeOzellikleri {
   sablonlar: Sablon[]
   hareketler: Hareket[]
   sec: (sablon: Sablon) => void
+  yapistir: () => void
 }
 
-function SablonListesi({ sablonlar, hareketler, sec }: ListeOzellikleri) {
-  if (sablonlar.length === 0) {
-    return <BosListe ikon="antrenman" yazi="Henüz şablon yok. İlkini aşağıdan ekle." />
-  }
+function SablonListesi({ sablonlar, hareketler, sec, yapistir }: ListeOzellikleri) {
   return (
-    <ul>
-      {sablonlar.map((sablon) => {
-        const adlar = sablonunHareketleri(sablon.hareketler, hareketler).map(({ ad }) => ad)
-        return (
-          <li key={sablon.id}>
-            <button type="button" className="besin" onClick={() => sec(sablon)}>
-              <span className="besin-adi">{sablon.ad}</span>
-              <span className="soluk">{adlar.join(', ') || 'İçinde hareket kalmadı'}</span>
-            </button>
-          </li>
-        )
-      })}
-    </ul>
+    <>
+      {sablonlar.length === 0 && (
+        <BosListe ikon="antrenman" yazi="Henüz şablon yok. İlkini aşağıdan ekle." />
+      )}
+      <ul>
+        {sablonlar.map((sablon) => {
+          const adlar = sablonunHareketleri(sablon.hareketler, hareketler).map(({ ad }) => ad)
+          const turAdi = sablon.tur && ANTRENMAN_TURLERI[sablon.tur]
+          return (
+            <li key={sablon.id}>
+              <button type="button" className="besin" onClick={() => sec(sablon)}>
+                <span className="besin-adi">{sablon.ad}</span>
+                <span className="soluk sablon-ozeti">
+                  {turAdi && turAdi !== sablon.ad && `${turAdi}: `}
+                  {adlar.join(', ') || 'İçinde hareket kalmadı'}
+                </span>
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+      <button type="button" className="ikincil program-yapistir" onClick={yapistir}>
+        Program yapıştır
+      </button>
+    </>
   )
 }
 
@@ -250,7 +267,7 @@ interface SablonOzellikleri {
   suren: Antrenman | undefined
   kapat: () => void
   duzenle: () => void
-  baslat: (ad: string, hareketler: Hareket[]) => Promise<void>
+  baslat: (ad: string, hareketler: Hareket[], sablon: Sablon) => Promise<void>
 }
 
 /** Şablona dokununca açılır: antrenman başlatılır veya şablon düzenlenir. */
@@ -270,12 +287,15 @@ function SablonPenceresi({
           <h1 id="sablon-basligi">{sablon.ad}</h1>
         </header>
         <div className="kaydirilan">
+          <AntrenmanNotu not={sablon.not} />
           <ol className="sirali">
             {hareketler.map((hareket) => (
               <li key={hareket.id}>
                 <span>
                   <span className="besin-adi">{hareket.ad}</span>
-                  <span className="soluk">{TUR_ADLARI[hareket.tur]}</span>
+                  <span className="soluk">
+                    {sablon.hedefler[hareket.id] ?? TUR_ADLARI[hareket.tur]}
+                  </span>
                 </span>
               </li>
             ))}
@@ -296,7 +316,7 @@ function SablonPenceresi({
               disabled={!!suren || basliyor}
               onClick={() => {
                 setBasliyor(true)
-                void baslat(sablon.ad, hareketler)
+                void baslat(sablon.ad, hareketler, sablon)
               }}
             >
               Başlat

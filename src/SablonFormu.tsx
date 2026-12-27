@@ -6,6 +6,7 @@ import {
   TUR_ADLARI,
   type SablonHatalari,
 } from './antrenman'
+import { AntrenmanTuruSecimi } from './AntrenmanTuruSecimi'
 import { FormAlti, useFormIslemi } from './FormAlti'
 import { HareketSecimi } from './HareketSecimi'
 import { Ikon } from './Ikon'
@@ -36,6 +37,9 @@ export function SablonFormu(ozellikler: Ozellikler) {
   const pencere = useRef<HTMLDialogElement>(null)
   const [ilkTaslak] = useState<SablonVerisi>({
     ad: sablon?.ad ?? '',
+    tur: sablon?.tur ?? null,
+    not: sablon?.not ?? '',
+    hedefler: sablon?.hedefler ?? {},
     hareketler: sablon?.hareketler ?? [],
   })
   const [taslak, setTaslak] = useState(ilkTaslak)
@@ -107,8 +111,13 @@ export function SablonFormu(ozellikler: Ozellikler) {
               )}
             </div>
 
+            <AntrenmanTuruSecimi
+              secili={taslak.tur}
+              sec={(tur) => setTaslak((onceki) => ({ ...onceki, tur }))}
+            />
+
             <h2>Hareketler</h2>
-            <ol className="sirali">
+            <ol className="sirali hedefli">
               {secilenler.map((hareket, sira) => (
                 <li key={hareket.id}>
                   <span>
@@ -141,6 +150,20 @@ export function SablonFormu(ozellikler: Ozellikler) {
                   >
                     <Ikon ad="carpi" boyut={20} />
                   </button>
+                  <input
+                    aria-label={`${hareket.ad}, hedef`}
+                    placeholder="Hedef, örneğin 3 × 10"
+                    value={taslak.hedefler[hareket.id] ?? ''}
+                    onChange={(olay) => {
+                      const hedef = olay.target.value
+                      setTaslak((onceki) => ({
+                        ...onceki,
+                        hedefler: { ...onceki.hedefler, [hareket.id]: hedef },
+                      }))
+                    }}
+                    maxLength={200}
+                    autoComplete="off"
+                  />
                 </li>
               ))}
             </ol>
@@ -159,6 +182,20 @@ export function SablonFormu(ozellikler: Ozellikler) {
                   {hatalar.hareketler}
                 </p>
               )}
+            </div>
+
+            <div className="alan">
+              <label htmlFor="sablon-not">Isınma ve notlar (isteğe bağlı)</label>
+              <textarea
+                id="sablon-not"
+                rows={4}
+                value={taslak.not}
+                onChange={(olay) => {
+                  const not = olay.target.value
+                  setTaslak((onceki) => ({ ...onceki, not }))
+                }}
+                maxLength={2000}
+              />
             </div>
 
             {sablon && (

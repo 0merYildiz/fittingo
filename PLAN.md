@@ -161,8 +161,8 @@ Kurallar:
 | 4.2 (V, tamam) | Spor ekranı (Saha tasarımı); aktivite ekleme, düzenleme, silme; hazır türler ve özel tür | Aynı güne birden çok aktivite girilir |
 | 4.2d (V, tamam) | 10 yeni spor: yüzme, bisiklet, basketbol, voleybol, tenis, doğa yürüyüşü, ip atlama, boks, yoga, kürek | Her sporun kendi alanları, hesabı ve çizimi var; eski aktiviteler aynen durur |
 | 4.3 (tamam) | Haftalık takvim (Şerit tasarımı), ikonlar, güne dokununca ayrıntı, hedefe göre kalori farkı | Ay ve yıl sınırındaki haftalar doğru; öğün girilmeyen günde kalori farkı yazmaz |
-| 4.4 (denemede) | Aylık takvim: tarih yazısına dokununca haftanın yerine ay açılır | Günler ve ikonlar haftalıkla aynı |
-| 4.5 (V) | Antrenman programını bağlama: şablona push, pull veya bacak türü verme | Biten antrenman takvimde kendiliğinden görünür; iki kez girilmez, eskiler de görünür |
+| 4.4 (tamam) | Aylık takvim: tarih yazısına dokununca haftanın yerine ay açılır | Günler ve ikonlar haftalıkla aynı |
+| 4.5 (V, denemede) | Antrenman programını bağlama: şablona tür (itiş, çekiş, bacak, full body 1 ve 2), hareketlere hedef, ısınma notu; yazılı programı yapıştırarak ekleme | Biten antrenman takvimde türünün ikonuyla bir kez görünür, eskiler de görünür; kişisel program koda girmez |
 
 ### 5. Vücut
 

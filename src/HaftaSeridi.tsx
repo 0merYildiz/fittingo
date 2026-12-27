@@ -1,5 +1,5 @@
 import { gunOku } from './gun'
-import { farkYazisi, gunEtiketi, sigdir, type GunOzeti } from './hafta'
+import { farkYazisi, gunEtiketi, kayitIkonu, sigdir, type GunOzeti } from './hafta'
 import { Ikon } from './Ikon'
 
 export interface TakvimOzellikleri {
@@ -34,7 +34,7 @@ export function HaftaSeridi({ gunler, secili, bugun, sec }: TakvimOzellikleri) {
             <strong>{tarih.getDate()}</strong>
             {gorunen.map((kayit, i) => (
               <span key={i} className={`gun-ikonu akt-${kayit.tur}`}>
-                <Ikon ad={kayit.tur} boyut={22} />
+                <Ikon ad={kayitIkonu(kayit)} boyut={22} />
               </span>
             ))}
             {kalan > 0 && <span className="gun-ikonu">+{kalan}</span>}

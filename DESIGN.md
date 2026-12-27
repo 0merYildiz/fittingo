@@ -124,6 +124,7 @@ Seçilen tasarım: **Saha.** Üstte iki bölüm bulunur: Spor (günün aktivitel
 - Günün altında yenen ile hedefin farkı yazar: "−200" veya "+200". Renkle iyi veya kötü denmez. Kartların altındaki dipnot da yalnızca seçili günün farkıdır. Öğün ya da hedef yoksa ikisi de yazmaz.
 - **Ay takvimi** hafta yazısına dokununca şeridin yerine açılır. Aynı renk ve ikonlar kullanılır; hücrede tek ikon, birden çok kayıtta köşede sayı bulunur. Kalori farkı hücreye yazılmaz, seçili günün dipnotunda durur.
 - Kartta en önemli değer büyüktür: skor 60 px, mesafe veya süre 46 px.
+- Ağırlık antrenmanının her türünün kendi ikonu vardır, rengi hep `--akt-antrenman` kalır. Türü olmayan eski ikonu kullanır.
 - Biten ağırlık antrenmanı kart olarak kendiliğinden görünür, ikinci kez girilmez.
 - Formun üstü aktivitenin rengindedir. Skor, sahanın üstündeki artı ve eksiyle girilir; sayıya dokununca yazılabilir. Tempo ve hız yazarken görünür.
 - Tür seçimi üç sütun renkli kutudur; bütün türler kaydırmadan görünür.

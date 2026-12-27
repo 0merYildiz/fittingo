@@ -1,6 +1,14 @@
+import { ANTRENMAN_TURLERI } from './antrenman'
 import { gunYaz } from './gun'
 import { SPORLAR, sporMu } from './sporlar'
-import { KENDI_BESINI, SURUM, type Olcu, type TumVeriler } from './veritabani'
+import {
+  antrenmaniTamamla,
+  KENDI_BESINI,
+  sablonuTamamla,
+  SURUM,
+  type Olcu,
+  type TumVeriler,
+} from './veritabani'
 
 export interface Yedek {
   uygulama: 'fittingo'
@@ -109,6 +117,9 @@ const turMu = (x: unknown) => x === 'agirlikli' || x === 'vucut'
 
 const hareketMi = (x: unknown) => nesneMi(x) && yaziMi(x.id) && yaziMi(x.ad) && turMu(x.tur)
 
+const antrenmanTuruMu = (x: unknown) =>
+  x === null || (typeof x === 'string' && Object.hasOwn(ANTRENMAN_TURLERI, x))
+
 /** Şablondaki hareketler yedekte bulunmalı ve tekrarlanmamalı. */
 function sablonlarMi(sablonlar: unknown, hareketler: unknown): boolean {
   if (!tabloMu(hareketler, hareketMi, 'id')) return false
@@ -119,6 +130,10 @@ function sablonlarMi(sablonlar: unknown, hareketler: unknown): boolean {
     yaziMi(x.ad) &&
     Array.isArray(x.hareketler) &&
     x.hareketler.every((id) => idler.has(id)) &&
+    antrenmanTuruMu(x.tur) &&
+    typeof x.not === 'string' &&
+    nesneMi(x.hedefler) &&
+    Object.entries(x.hedefler).every(([id, hedef]) => idler.has(id) && yaziMi(hedef)) &&
     new Set(x.hareketler).size === x.hareketler.length
   return tabloMu(sablonlar, sablonMu, 'id')
 }
@@ -135,6 +150,7 @@ const antrenmanHareketiMi = (x: unknown) =>
   yaziMi(x.hareketId) &&
   yaziMi(x.ad) &&
   turMu(x.tur) &&
+  typeof x.hedef === 'string' &&
   Array.isArray(x.setler) &&
   x.setler.every((set) => setMi(set, x.tur))
 
@@ -142,6 +158,8 @@ const antrenmanMi = (x: unknown) =>
   nesneMi(x) &&
   yaziMi(x.id) &&
   yaziMi(x.ad) &&
+  antrenmanTuruMu(x.tur) &&
+  typeof x.not === 'string' &&
   sayiMi(x.baslangic) &&
   (x.bitis === null || (sayiMi(x.bitis) && x.bitis >= x.baslangic)) &&
   tabloMu(x.hareketler, antrenmanHareketiMi, 'hareketId')
@@ -219,6 +237,18 @@ function bugunkuYapiyaCevir(veriler: unknown, surum: unknown): unknown {
     }
   }
   if (surum < 10) aktiviteler = []
+  if (surum < 12) {
+    if (Array.isArray(sablonlar)) {
+      sablonlar = sablonlar.map((x) => (nesneMi(x) ? sablonuTamamla(x) : x))
+    }
+    if (Array.isArray(antrenmanlar)) {
+      antrenmanlar = antrenmanlar.map((x) =>
+        nesneMi(x) && Array.isArray(x.hareketler) && x.hareketler.every(nesneMi)
+          ? antrenmaniTamamla(x as { hareketler: Nesne[] })
+          : x,
+      )
+    }
+  }
   return {
     ...veriler,
     besinler,

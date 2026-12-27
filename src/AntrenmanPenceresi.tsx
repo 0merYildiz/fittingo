@@ -16,6 +16,8 @@ import {
   sureYazisi,
   type SetTaslagi,
 } from './antrenmanKaydi'
+import { AntrenmanNotu } from './AntrenmanNotu'
+import { AntrenmanTuruSecimi } from './AntrenmanTuruSecimi'
 import { FormAlti, useFormIslemi } from './FormAlti'
 import { BosListe } from './BosListe'
 import { gunTarihi, gunYaz, tarihVeSaat } from './gun'
@@ -107,6 +109,7 @@ export function AntrenmanPenceresi({
           </header>
 
           <div className="kaydirilan">
+            <AntrenmanNotu not={antrenman.not} />
             {antrenman.hareketler.length === 0 && (
               <BosListe ikon="antrenman" yazi="Henüz hareket yok. İlkini aşağıdan ekle." />
             )}
@@ -147,6 +150,10 @@ export function AntrenmanPenceresi({
                 Hareket ekle
               </button>
             )}
+            <AntrenmanTuruSecimi
+              secili={antrenman.tur}
+              sec={(tur) => void calistir(() => degistir((onceki) => ({ ...onceki, tur })))}
+            />
             <button type="button" className="sil-dugmesi" onClick={() => setSoru({ tur: 'sil' })}>
               Antrenmanı sil
             </button>
@@ -288,7 +295,7 @@ interface KartOzellikleri {
 
 /** Hareketin girilen setleri ve yeni setin kutuları. */
 function HareketKarti({ hareket, gecen, mesgul, setSec, cikar, ekle }: KartOzellikleri) {
-  const { hareketId, ad, tur, setler } = hareket
+  const { hareketId, ad, tur, hedef, setler } = hareket
   // Yeni set, bu antrenmandaki son setin sayılarıyla dolu gelir; ilk set geçen seferin ilk setiyle.
   const [taslak, setTaslak] = useState(() => setTaslagiOlustur(setler.at(-1) ?? gecen?.setler[0]))
   const [hata, setHata] = useState<{ alan: keyof SetTaslagi; hata: string }>()
@@ -310,6 +317,7 @@ function HareketKarti({ hareket, gecen, mesgul, setSec, cikar, ekle }: KartOzell
           </button>
         )}
       </div>
+      {hedef && <p className="hareket-hedefi">{hedef}</p>}
       <p className="gecen-sefer">
         {gecen ? (
           <>
