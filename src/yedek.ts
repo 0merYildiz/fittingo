@@ -1,5 +1,5 @@
 import { ANTRENMAN_TURLERI } from './antrenman'
-import { gunYaz } from './gun'
+import { gunYaz, haftaGunuSirasi } from './gun'
 import { SPORLAR, sporMu } from './sporlar'
 import {
   antrenmaniTamamla,
@@ -230,6 +230,17 @@ const gunHedefiMi = (x: unknown) =>
   typeof x.yapildi === 'boolean' &&
   (x.metin !== '' || !x.yapildi)
 
+const haftaHedefiMi = (x: unknown) =>
+  nesneMi(x) &&
+  yaziMi(x.id) &&
+  gunMu(x.hafta) &&
+  haftaGunuSirasi(x.hafta as string) === 0 &&
+  yaziMi(x.ad) &&
+  artiMi(x.kez) &&
+  Array.isArray(x.isaretler) &&
+  x.isaretler.every(gunMu) &&
+  sayiMi(x.eklenme)
+
 /** Tablodaki her kayıt geçerli ve anahtarları birbirinden farklı olmalı. */
 function tabloMu(tablo: unknown, kayitMi: (x: unknown) => boolean, anahtar: string): boolean {
   return (
@@ -275,11 +286,13 @@ function bugunkuYapiyaCevir(veriler: unknown, surum: unknown): unknown {
   const vucut = surum < 13 ? { vucutOlculeri: [], vucutBilgileri: [] } : {}
   const su = surum < 14 ? { suKayitlari: [], suHedefleri: [] } : {}
   const gunluk = surum < 15 ? { adimHedefleri: [], gunHedefleri: [] } : {}
+  const haftalik = surum < 16 ? { haftaHedefleri: [] } : {}
   return {
     ...veriler,
     ...vucut,
     ...su,
     ...gunluk,
+    ...haftalik,
     besinler,
     gelenHazirBesinler,
     tarifler,
@@ -327,7 +340,8 @@ export function yedegiOku(icerik: string): { yedek: Yedek } | { hata: string } {
     tabloMu(veriler.suKayitlari, suKaydiMi, 'id') &&
     tabloMu(veriler.suHedefleri, suHedefiMi, 'baslangic') &&
     tabloMu(veriler.adimHedefleri, adimHedefiMi, 'baslangic') &&
-    tabloMu(veriler.gunHedefleri, gunHedefiMi, 'gun')
+    tabloMu(veriler.gunHedefleri, gunHedefiMi, 'gun') &&
+    tabloMu(veriler.haftaHedefleri, haftaHedefiMi, 'id')
   if (!gecerli) return { hata: 'Yedekte eksik veya hatalı kayıt var, bu yüzden yüklenmedi.' }
   return { yedek: { ...x, veriler } as unknown as Yedek }
 }

@@ -153,6 +153,9 @@ function ornek(): TumVeriler {
       { gun: '2026-12-24', adimYapildi: true, metin: '5 km koşu', yapildi: true },
       { gun: '2026-12-25', adimYapildi: true, metin: '', yapildi: false },
     ],
+    haftaHedefleri: [
+      { id: 'hh', hafta: '2026-12-21', ad: 'Antrenman', kez: 3, isaretler: ['2026-12-22', '2026-12-24'], eklenme: 7 },
+    ],
   } satisfies TumVeriler)
 }
 
@@ -202,6 +205,7 @@ test('yedek, boş uygulamaya yüklenince bütün kayıtlar birebir döner', asyn
     suHedefleri: [],
     adimHedefleri: [],
     gunHedefleri: [],
+    haftaHedefleri: [],
   }
   expect(await yeni.vt.tumVerileriGetir()).toEqual(bos)
   const sonuc = yeni.y.yedegiOku(icerik)
@@ -334,6 +338,10 @@ test('tek hatalı kayıt bile yedeğin tamamını reddettirir', async () => {
     (d) => delete d.veriler.gunHedefleri,
     (d) => (d.veriler.gunHedefleri[0].yapildi = 'evet'),
     (d) => (d.veriler.gunHedefleri[1].yapildi = true),
+    (d) => delete d.veriler.haftaHedefleri,
+    (d) => (d.veriler.haftaHedefleri[0].hafta = '2026-12-22'),
+    (d) => (d.veriler.haftaHedefleri[0].kez = 0),
+    (d) => (d.veriler.haftaHedefleri[0].isaretler = ['dün']),
     (d) => (d.veriler.suHedefleri[0].ml = '1500'),
   ]
   for (const boz of bozmalar) expect(await hataVer(boz), boz.toString()).toContain('hatalı kayıt')
@@ -358,7 +366,8 @@ function turleriSil(veriler: any) {
   }
 }
 
-const HEDEFSIZ = { adimHedefleri: [], gunHedefleri: [] }
+const HAFTASIZ = { haftaHedefleri: [] }
+const HEDEFSIZ = { adimHedefleri: [], gunHedefleri: [], ...HAFTASIZ }
 const SUSUZ = { suKayitlari: [], suHedefleri: [], ...HEDEFSIZ }
 
 /** Türden önce alınmış yedek yüklenince beklenen: yeni alanlar boş, gerisi aynı */
@@ -504,6 +513,15 @@ test('üç hedeften önce alınmış yedek su kayıtlarıyla birlikte yüklenir'
   const sonuc = y.yedegiOku(JSON.stringify(eski))
   if ('hata' in sonuc) throw new Error(sonuc.hata)
   expect(sonuc.yedek.veriler).toEqual({ ...ornek(), ...HEDEFSIZ })
+})
+
+test('haftalık hedeften önce alınmış yedek günlük hedeflerle birlikte yüklenir', async () => {
+  const { y } = await yukle()
+  const eski = { ...JSON.parse(y.yedekOlustur(ornek(), simdi).icerik), surum: 15 }
+  delete eski.veriler.haftaHedefleri
+  const sonuc = y.yedegiOku(JSON.stringify(eski))
+  if ('hata' in sonuc) throw new Error(sonuc.hata)
+  expect(sonuc.yedek.veriler).toEqual({ ...ornek(), ...HAFTASIZ })
 })
 
 test('silinen hazır besin, yedekten dönünce de geri gelmez', async () => {

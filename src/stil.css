@@ -2409,6 +2409,96 @@ input::-webkit-date-and-time-value {
   overflow-wrap: anywhere;
 }
 
+.hafta-hedefleri h2 {
+  margin: 0.35rem 0.25rem 0.45rem;
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+
+.hafta-hedefi {
+  display: flex;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--kart);
+}
+
+.hafta-hedefi + .hafta-hedefi {
+  margin-top: 0.4rem;
+}
+
+.hafta-hedefi.tamam {
+  background: var(--kat-bakla);
+}
+
+.hafta-hedefi button {
+  min-height: 3.75rem;
+  padding-block: 0.6rem;
+  background: none;
+}
+
+.hafta-hedefi button:first-child {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  gap: 0.35rem 0.75rem;
+  text-align: left;
+}
+
+.hafta-hedefi button + button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  padding-inline: 0;
+}
+
+.hafta-hedefi strong {
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.hafta-sayisi {
+  font-weight: 700;
+}
+
+.noktalar {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 0.35rem;
+}
+
+.noktalar > span {
+  box-sizing: border-box;
+  flex: 1;
+  max-width: 2.5rem;
+  height: 0.6rem;
+  border: 2px solid var(--kenar);
+  border-radius: 0.3rem;
+}
+
+.noktalar > .dolu {
+  border-color: var(--yazi);
+  background: var(--yazi);
+}
+
+.hafta-satirlari h3 {
+  margin: 0.8rem 0 0.4rem;
+  color: var(--soluk);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.hedef-satiri > .hafta-adi:first-child {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hafta-satirlari .hedef-satiri strong {
+  flex: none;
+}
+
 .kesin-kart {
   margin: 0;
   padding: 0.85rem 1rem;

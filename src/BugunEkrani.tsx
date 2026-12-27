@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 import { Bardak } from './BardakCizimi'
 import type { OgunKalorileri } from './bardak'
 import { gunEkle, gunTarihi } from './gun'
+import { HaftaHedefleri } from './HaftaHedefleri'
+import { haftaninGunleri } from './hafta'
 import { HedefFormu } from './HedefFormu'
 import type { GununHedefleri } from './hedefler'
 import { HedeflerPenceresi } from './HedeflerPenceresi'
@@ -20,11 +22,15 @@ import {
   adimHedefiGetir,
   gunHedefiGetir,
   gunHedefiniDegistir,
+  haftaHedefiniIsaretle,
+  haftaHedefleriniGetir,
+  haftaIsaretiniGeriAl,
   hedefGetir,
   ogunKayitlariniGetir,
   suEkle,
   suHedefiGetir,
   suKayitlariniGetir,
+  type HaftaHedefi,
   type Hedef,
   type OgunKaydi,
   type OgunTuru,
@@ -52,6 +58,8 @@ interface Okunan extends GununHedefleri {
   /** Yarına seçilen hedef; seçilmediyse boş */
   yarinMetni: string
   yarinKesin: boolean
+  /** Görünen günün haftasındaki hedefler */
+  haftalik: HaftaHedefi[]
 }
 
 export function BugunEkrani({ acik }: { acik: boolean }) {
@@ -63,7 +71,7 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
 
   const oku = useCallback(async () => {
     try {
-      const [kayitlar, hedef, su, suHedefi, adimHedefi, gunHedefi, yarinki] = await Promise.all([
+      const [kayitlar, hedef, su, suHedefi, adimHedefi, gunHedefi, yarinki, haftalar] = await Promise.all([
         ogunKayitlariniGetir(gun),
         hedefGetir(gun),
         suKayitlariniGetir(gun),
@@ -71,6 +79,7 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
         adimHedefiGetir(gun),
         gunHedefiGetir(gun),
         gunHedefiGetir(yarin),
+        haftaHedefleriniGetir(),
       ])
       setOkunan({
         gun,
@@ -82,6 +91,7 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
         gunHedefi,
         yarinMetni: yarinki?.metin ?? '',
         yarinKesin: kesinGunler().includes(yarin),
+        haftalik: haftalar.filter((hedef) => hedef.hafta === haftaninGunleri(gun)[0]),
       })
       setHata('')
     } catch {
@@ -175,6 +185,14 @@ export function BugunEkrani({ acik }: { acik: boolean }) {
               kesin={gunluk.yarinKesin}
               kesinlestir={() => void kaydet(async () => yariniKesinlestir(bugun))}
               hedefSec={() => setForm({ tur: 'gun-hedefi', gun: yarin })}
+            />
+          )}
+          {gunluk && gunluk.haftalik.length > 0 && (
+            <HaftaHedefleri
+              baslik={haftaninGunleri(bugun).includes(gun) ? 'Bu hafta' : 'O hafta'}
+              hedefler={gunluk.haftalik}
+              isaretle={(id) => void kaydet(() => haftaHedefiniIsaretle(id, gun))}
+              geriAl={(id) => void kaydet(() => haftaIsaretiniGeriAl(id))}
             />
           )}
           {gun !== bugun && (

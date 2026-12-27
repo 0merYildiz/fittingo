@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 import { gunEkle, gunOku } from './gun'
 import { GunHedefiFormu } from './GunHedefiFormu'
 import { haftaninGunleri, haftaYazisi } from './hafta'
+import { HAFTADA_EN_COK } from './haftaHedefi'
+import { HaftaHedefiFormu } from './HaftaHedefiFormu'
 import { adimiOku, oncekiMetinler } from './hedefler'
 import { Ikon, type IkonAdi } from './Ikon'
 import { sayiGoster, sayiYaz } from './metin'
@@ -12,10 +14,12 @@ import {
   adimHedefiGetir,
   adimHedefiKaydet,
   gunHedefleriniGetir,
+  haftaHedefleriniGetir,
   suHedefiGetir,
   suHedefiKaydet,
   type AdimHedefi,
   type GunHedefi,
+  type HaftaHedefi,
   type SuHedefi,
 } from './veritabani'
 
@@ -32,24 +36,32 @@ interface Okunan {
   adim: AdimHedefi | null
   su: SuHedefi | null
   gunler: GunHedefi[]
+  haftalik: HaftaHedefi[]
 }
+
+type AcikForm =
+  | 'adim'
+  | 'su'
+  | { gun: string }
+  | { hafta: string; haftaAdi: string; hedef?: HaftaHedefi }
 
 /** Her gün sabit kalan hedefler ve bu haftayla gelecek haftanın planı */
 export function HedeflerPenceresi({ bugun, tekGun, kapat, degisti }: Ozellikler) {
   const [okunan, setOkunan] = useState<Okunan>()
   const [hata, setHata] = useState('')
-  const [form, setForm] = useState<'adim' | 'su' | { gun: string } | undefined>(
+  const [form, setForm] = useState<AcikForm | undefined>(
     tekGun ? { gun: tekGun } : undefined,
   )
 
   const oku = useCallback(async () => {
     try {
-      const [adim, su, gunler] = await Promise.all([
+      const [adim, su, gunler, haftalik] = await Promise.all([
         adimHedefiGetir(bugun),
         suHedefiGetir(bugun),
         gunHedefleriniGetir(),
+        haftaHedefleriniGetir(),
       ])
-      setOkunan({ adim, su, gunler })
+      setOkunan({ adim, su, gunler, haftalik })
       setHata('')
     } catch {
       setHata('Hedefler okunamadı. Uygulamayı kapatıp yeniden aç.')
@@ -70,7 +82,7 @@ export function HedeflerPenceresi({ bugun, tekGun, kapat, degisti }: Ozellikler)
     { ad: 'Gelecek hafta', gunler: haftaninGunleri(gunEkle(bugun, 7)) },
   ]
 
-  const gunFormu = okunan && typeof form === 'object' && (
+  const gunFormu = okunan && typeof form === 'object' && 'gun' in form && (
     <GunHedefiFormu
       gun={form.gun}
       bugun={bugun}
@@ -137,6 +149,10 @@ export function HedeflerPenceresi({ bugun, tekGun, kapat, degisti }: Ozellikler)
                         )}
                       </button>
                     ))}
+                  <HaftaSatirlari
+                    hedefler={okunan.haftalik.filter((hedef) => hedef.hafta === gunler[0])}
+                    ac={(hedef) => setForm({ hafta: gunler[0]!, haftaAdi: ad, hedef })}
+                  />
                 </section>
               ))}
             </>
@@ -150,6 +166,15 @@ export function HedeflerPenceresi({ bugun, tekGun, kapat, degisti }: Ozellikler)
       </div>
 
       {gunFormu}
+      {okunan && typeof form === 'object' && 'hafta' in form && (
+        <HaftaHedefiFormu
+          {...form}
+          hedef={form.hedef}
+          hepsi={okunan.haftalik}
+          degisti={kaydedildi}
+          kapat={() => setForm(undefined)}
+        />
+      )}
       {form === 'adim' && (
         <SayiFormu
           baslik="Adım hedefi"
@@ -180,6 +205,33 @@ export function HedeflerPenceresi({ bugun, tekGun, kapat, degisti }: Ozellikler)
         />
       )}
     </Pencere>
+  )
+}
+
+interface HaftaSatirlariOzellikleri {
+  hedefler: HaftaHedefi[]
+  /** Hedef verilmezse yenisi eklenir. */
+  ac: (hedef?: HaftaHedefi) => void
+}
+
+function HaftaSatirlari({ hedefler, ac }: HaftaSatirlariOzellikleri) {
+  return (
+    <div className="hafta-satirlari">
+      <h3>Hafta boyunca</h3>
+      {hedefler.map((hedef) => (
+        <button type="button" className="hedef-satiri" key={hedef.id} onClick={() => ac(hedef)}>
+          <span className="hafta-adi">{hedef.ad}</span>
+          <strong>{hedef.kez} kez</strong>
+        </button>
+      ))}
+      {hedefler.length < HAFTADA_EN_COK && (
+        <button type="button" className="hedef-satiri" onClick={() => ac()}>
+          <span>
+            <Ikon ad="arti" boyut={20} /> Haftalık hedef ekle
+          </span>
+        </button>
+      )}
+    </div>
   )
 }
 

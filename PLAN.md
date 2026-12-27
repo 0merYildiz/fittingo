@@ -24,6 +24,7 @@ Tek kişinin iPhone'da kullanacağı, internetsiz çalışan spor ve beslenme ta
 | Sabit hedefler | Adım ve su her gün sabittir; miktarları uygulamada girilir |
 | Değişen hedefler | Her hafta yeniden seçilir, plan kendiliğinden tekrarlanmaz; her günün hedefi bir önceki akşam 22.00'den sonra gözden geçirilip kesinleştirilir. Kesinleşen hedef sorularak değiştirilebilir. Kesinlik bilgisi telefonda ayrı durur, yedeğe girmez |
 | Su | Bardak bardak eklenir; dolu bardak büyük sürahiye dökülür, toplam litre sürahide birikir. Bardak 200 ml'dir; miktar elle de yazılabilir |
+| Haftalık hedef | "Haftada 3 antrenman" gibi güne bağlı olmayan hedef. Her hafta yeniden seçilir, seriyi etkilemez |
 | Antrenman ve kalori hedefi | Kullanıcı kendisi girer ve işaretler, kayıttan kendiliğinden işaretlenmez |
 | Seri | 3 hedefin 2'si yapılınca sürer, 3'ü yapılınca ateş işareti çıkar; 1 veya 0 seriyi bozar |
 | Görünüm | "Dolan gün" tasarımı, koyu ve açık tema; kuralları `DESIGN.md`'de |
@@ -182,8 +183,8 @@ Kurallar:
 |---|---|---|
 | 6.1a (tamam) | Su: bardakla veya yazarak ekleme, sürahi, litre hedefi | Toplam doğru, geçmiş günün hedefi değişmez |
 | 6.1b (tamam) | Günde 3 hedef: adım, su, haftalık plandan gelen değişen hedef; işaretleme | Geçmiş günün hedefi sonradan değişmez |
-| 6.1c | 22.00'den sonra yarının hedefini kesinleştirme kartı | Kesinleştirilmeyen günde haftalık planda seçilen hedef geçerli |
-| 6.2 (V) | Haftalık hedef | Hafta sınırları testli |
+| 6.1c (tamam) | 22.00'den sonra yarının hedefini kesinleştirme kartı | Kesinleştirilmeyen günde haftalık planda seçilen hedef geçerli |
+| 6.2 (V) | Haftalık hedef: haftada en çok 3, ad ve kaç kez; elle işaretlenir | Hafta sınırları testli; biten haftaya yeni hedef eklenmez |
 | 6.3 (V) | Seri, planlı dinlenme ve hafif gün | İkisi de seriyi bozmaz; kaçırılan gün bozar |
 | 6.4 | Haftalık özet | Sayılar kayıtlarla tutar |
 
